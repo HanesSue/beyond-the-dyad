@@ -1,0 +1,331 @@
+\documentclass[sigconf,nonacm]{acmart}
+
+\hypersetup{
+  pdfsubject={Computational Cognitive Modeling final project},
+}
+
+\usepackage{amsmath}
+\usepackage{enumitem}
+
+% Placeholders for results that require running the analyses
+\newcommand{\TBD}[1]{\textcolor{orange!75!black}{[TBD: #1]}}
+\newcommand{\tbd}{\textcolor{orange!75!black}{--}}
+\newcommand{\figplaceholder}[2]{%
+  \fbox{\parbox[c][#1][c]{0.94\columnwidth}{\centering\small
+    \textcolor{orange!75!black}{Figure to be generated.}\\[2pt] #2}}}
+
+\newcommand{\Normal}{\mathcal{N}}
+\newcommand{\mask}[1]{\texttt{<#1>}}
+% acmart already defines the proposition environment
+
+\begin{document}
+
+\title{Beyond the Dyad: Linguistic Style Transfer\texorpdfstring{\\}{ }Across Conversational Partners}
+
+\author{Eric Wu}
+\author{Hao Su}
+\author{Luis Zhang}
+
+\begin{abstract}
+People adapt their way of speaking to their conversational partners. We ask how people organize linguistic experience gathered from several partners: do they keep a separate record for each partner, pool everything into one expectation about how people talk, or maintain both? We study this in the Diplomacy corpus (12 games, 17,289 private messages), where each player's inbox can be reconstructed in order. After masking game content, each message is represented as a vector of interpretable style features with feature-specific denominators and length-dependent observation noise. A hierarchical Bayesian learner maintains partner-level and shared expectations. A single parameter $c$, the prior correlation between expectations about different partners, spans partner-specific learning ($c=0$), partial pooling, and full pooling ($c=1$); a second parameter $\rho$ captures how strongly learned expectations shape production. We use the model to explain behavior rather than to forecast it: the fitted parameters answer the cognitive questions directly, the model yields behavioral signatures that we test in the human data, and the fitted degree of generalization is compared with that of an ideal learner. \TBD{estimates of $c$ and $\rho$; which signatures appear; comparison with the ideal learner.}
+\end{abstract}
+
+\maketitle
+
+% ============================================================
+\section{Introduction}
+
+People converge on the words, structures, and stylistic habits of their conversational partners~\citep{Pickering_2004,Giles_1991}. This raises a question about how linguistic experience is organized. If experience with each partner is stored separately, what a player $P$ picks up from partner $A$ should surface only when $P$ talks to $A$. If experience is pooled, it should surface whenever $P$ talks to anyone. The evidence points both ways. Referential conventions are partner-specific: a term established with one partner is more readily abandoned with a new one~\citep{Brennan_1996}. Syntactic alignment is not: in a controlled production task it followed the overall input rather than its source~\citep{Ostrand_2019}. In multiparty conversation, \citet{Kronm_ller_2026} separated adaptation to individual speakers from adaptation to the wider context.
+
+Hierarchical Bayesian accounts can reconcile these findings. The learner maintains expectations about each partner and about people in general, and distributes evidence between the two levels according to its reliability~\citep{Hawkins_2023,Kleinschmidt_2015,xu2024hierarchicalbayesianmodelsyntactic}. We bring this account to naturally interleaved multiparty conversation and to multidimensional style, and ask three questions:
+\begin{description}[leftmargin=1.6em,labelwidth=1.3em,itemsep=1pt]
+\item[Q1] \emph{Generalization.} When $P$ is exposed to $A$'s way of writing, does $P$ treat it as how people write, so that it appears in $P$'s messages to another partner $B$?
+\item[Q2] \emph{Evidence weighting.} If so, how does $P$ weigh what $B$ has shown about $B$ against what $P$ has learned about people in general?
+\item[Q3] \emph{Production.} How strongly do learned expectations shape $P$'s own messages, as opposed to immediate echoes of the message $P$ has just received?
+\end{description}
+
+The Diplomacy corpus~\citep{peskov-etal-2020-takes} suits these questions. Seven players negotiate in private messages, and every message in a game is preserved with its order, so each player's inbox can be reconstructed. Before 97.8\% of messages, the sender had already received messages from both the current recipient and other partners, and 42.4\% of consecutive messages by the same player go to different recipients. The same person writes to different people over the same period, which is what is needed to tell separate from pooled experience apart.
+
+We use the learning model to explain cognition rather than to forecast messages. Its parameters have psychological meaning, and it makes qualitative predictions about when transfer should and should not occur. Following the view that cognitive models should be judged by the behavioral patterns they reproduce and not only by their fit~\citep{Palminteri_2017,Wilson_2019}, we (i) read the answers to Q1--Q3 off the fitted parameters, (ii) derive behavioral signatures that distinguish the hypotheses and test them in the human data, and (iii) compare players' degree of generalization with that of an ideal learner of the same environment. Sections~\ref{sec:data}--\ref{sec:model} describe the data processing, the style measure, and the learning model; Section~\ref{sec:explain} describes how the model is used to explain behavior.
+
+% ============================================================
+\section{Data}\label{sec:data}
+
+\subsection{Corpus}
+
+The corpus contains 17,289 messages from 12 games; 83 players sent at least one message, along 484 directed pairs. Messages are short (median 14 whitespace tokens; 27.2\% have at most 7), and 37.6\% mention a country or its abbreviation. Games differ in size: games 1 and 2 hold 34.2\% of all messages.
+
+Exposure is asymmetric in a way that matters for modeling. The latest input from the current recipient $B$ is usually closer to $P$'s message (median 3 positions back in the game's global order) than the latest input from any other partner (median 12), and 66.5\% of messages directly follow a message from $B$. In an exploratory regression on these data, $B$'s last message clearly predicted $P$'s use of laughter, emoticons, exclamation marks, and first-person plural pronouns, whereas other partners' last messages did not. Because the peer inputs were closer and often prompted direct replies, that contrast does not show that third-party input has no effect. We therefore record distance and reply structure for every observation and let the model separate them (Section~\ref{sec:production}).
+
+\subsection{Reconstructing Exposure}
+
+We merge the 21 dyadic records of each game into one stream ordered by the absolute message index, which is contiguous within each game. A player is a role within a game, since identities cannot be linked across games. For player $P$ at position $i$, $P$'s experience is the set of messages $P$ received before $i$, grouped by sender. The corpus has no timestamps, so we assume a message is read as soon as it is sent.
+
+Replaying the stream in order is what makes the model a model of experience: when a message is explained, the learner may use only what its sender had received by then. Counting later messages, or messages $P$ never saw, would let shared circumstances pass for learning. This is how incremental learners are fit to behavioral sequences in cognitive modeling~\citep{Chang_2006,Reitter_2011,Jaeger_2013}, and it follows Dawid's prequential principle~\citep{Dawid_1984}. Each message is both an output of its sender and an input to its recipient, so it is first explained from the sender's current state and then added to the recipient's history.
+
+\subsection{Observations}
+
+Every message from $P$ to $B$ is an observation. $P$'s first $K=10$ messages, to anyone, estimate $P$'s baseline style and are not themselves explained; 16,354 observations remain at which $P$ has received messages from both $B$ and others. For each observation we record the evidence $P$ has received from $B$; the amount and number of other sources; the distance to the latest input from $B$ and from others; whether it is a direct reply (the last message $P$ received came from $B$, and $P$ has not written since); whether $P$ has yet heard from $B$ at all; and game phase and message length.
+
+\subsection{Content Masking}
+
+Before measuring style we replace game content with category tokens: move orders such as \texttt{A PAR - BUR} with \mask{ORDER}; provinces and seas with \mask{LOC}; countries, their adjectives, and abbreviations with \mask{POW}; game terms (army, fleet, support, convoy) with \mask{GAME}; and numbers, years, and seasons with \mask{NUM} and \mask{SEASON}. Longer patterns are matched first, and province codes that double as English words (war, con, par) are masked only when capitalized or adjacent to order syntax. Mask tokens count toward message length but never as a style feature.
+
+Content can pass for style, and here the danger is specific: content is correlated with partners. If $P$ discusses France with England and then mentions France to Germany, traces of ``France'' in the style vector would make $P$'s message to $B$ look like $A$'s, although only a topic moved. POSNoise counters topic bias in authorship analysis by replacing content words with part-of-speech tags~\citep{Halvani_2021}, and learned style representations are known to absorb topic~\citep{wegmann-etal-2022-author}. We mask only game entities and terms rather than all content words. Our features are predefined lexical and orthographic markers, so content can enter only through a few predictable routes (capitalization, numbers, order syntax), and full replacement would erase words such as \emph{lol} or \emph{maybe} that are themselves being measured.
+
+% ============================================================
+\section{Measuring Style}\label{sec:style}
+
+\subsection{Features}
+
+\begin{table}[t]
+\caption{Style features and the opportunity each is counted over. The curly apostrophe is a negative control and is not part of the style vector.}
+\label{tab:features}
+\small
+\begin{tabular}{@{}p{0.2\columnwidth}p{0.74\columnwidth}@{}}
+\toprule
+Group & Features (opportunity) \\
+\midrule
+Person & first-person singular, first-person plural, second person (words) \\
+Stance & negation, hedges, boosters (words) \\
+Interaction & indirect requests (requests); politeness markers, emoticons, sentence-initial discourse markers (sentences); laughter (words) \\
+Orthography & contraction rate (contractible positions); questions, exclamations, ellipses, lowercase sentence starts (sentences); lowercase \emph{i} (first-person pronouns) \\
+Syntax & conditional clauses (sentences) \\
+\midrule
+Control & curly apostrophe (apostrophes) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:features} lists 18 features in five groups. Each feature $k$ in message $i$ has a count $c_{ik}$ and an opportunity count $n_{ik}$: questions are counted per sentence, contractions per contractible position, lowercase \emph{i} per first-person pronoun. When $n_{ik}=0$ the feature is missing rather than zero. The curly apostrophe is set by the input device and should not respond to partners, so it serves as a negative control.
+
+We use interpretable features because the conclusions must say \emph{where} $P$ moved toward $A$, and because 12 games of short, unlabeled messages are too little to train a reliable style encoder. Directed coordination measures compare $P$'s use of a marker after a partner used it with $P$'s baseline use~\citep{DanescuNiculescuMizil_2011}, and WHAM models marker counts jointly with the opportunity to use them, separating having no chance from choosing not to~\citep{Doyle_2016}. We keep WHAM's count-plus-opportunity structure but give each feature its own denominator: normalizing everything by word count would mistake more sentences for more questions.
+
+\subsection{From Counts to Observations}
+
+With $p_{ik}=c_{ik}/n_{ik}$, we remove variation expected from game phase and message length and standardize,
+\begin{equation}\label{eq:x}
+x_{ik}=\bigl(p_{ik}-\mu_k(\mathrm{phase}_i,\mathrm{len}_i)\bigr)/s_k,
+\end{equation}
+where $\mu_k$ is additive in phase and length bins. Messages differ in how much evidence they carry. If the per-opportunity rate varies across a sender's messages with variance $\sigma^2_{w,k}$ around a context mean $\bar\pi_k$, binomial sampling gives the observation variance (Appendix~\ref{app:derivations})
+\begin{equation}\label{eq:noise}
+r_{ik}=\Bigl[\sigma^2_{w,k}\bigl(1-\tfrac{1}{n_{ik}}\bigr)+\tfrac{\bar\pi_k(1-\bar\pi_k)}{n_{ik}}\Bigr]\Big/s_k^2 .
+\end{equation}
+A message with few opportunities therefore counts for little in learning, which matters when a quarter of the messages have seven words or fewer. We approximate the binomial likelihood by a Gaussian with this variance, keeping the $1/n$ dependence while gaining closed-form hierarchical updates (Section~\ref{sec:updates}). The context model contains only phase and length; any input-related variable there would subtract the very adaptation under study.
+
+\subsection{Validation}
+
+There is no ground truth for style, so the measure must pass three checks. (1) \emph{Paired rewrites.} For about 35 anchor messages per feature group, we write one rewrite that keeps the content and changes only that group's expression, and one that changes the action, target, or location while keeping the expression. Following STEL and its content-controlled variant~\citep{Wegmann_2021,wegmann-etal-2022-author}, a group passes if the style rewrite lies farther from the anchor than the content rewrite for at least 80\% of anchors. (2) \emph{Individual stability.} The split-half reliability of player means must reach 0.5; a feature that is unstable within a person cannot support the baseline from which adaptation is measured. (3) \emph{Content leakage.} After masking, features should not track topic proxies such as the number of \mask{LOC} and \mask{ORDER} tokens. Features with hit rates below 2\% or low reliability are merged into predefined groups (for instance, indirect requests into politeness) before any learning model is fit. The negative control should be highly stable within players yet show no adaptation (Section~\ref{sec:checks}).
+
+% ============================================================
+\section{A Hierarchical Learner}\label{sec:model}
+
+\subsection{What the Learner Assumes}
+
+For each player $P$ and feature (indices dropped), the learner assumes
+\begin{equation}\label{eq:hier}
+g\sim\Normal(b_P,v_0),\quad
+\theta_j\mid g\sim\Normal(g,\tau^2),\quad
+x_i\mid\theta_j\sim\Normal(\theta_j,r_i),
+\end{equation}
+where $g$ is $P$'s shared expectation about how people in this game write, $\theta_j$ its expectation about partner $j$, and $x_i$ a message from $j$. With no evidence, $P$ expects others to write as $P$ does.
+
+Q1 and Q2 ask how evidence about one partner changes expectations about another, which is exactly what a hierarchical prior formalizes. CHAI draws partner-specific lexicons from a population-level distribution to explain how conventions spread from partners to communities~\citep{Hawkins_2023}; \citet{xu2024hierarchicalbayesianmodelsyntactic} explain syntactic priming with verb-specific and shared statistics; and the ideal adapter explains talker adaptation and generalization in speech perception the same way~\citep{Kleinschmidt_2015}. Those models observe discrete choices. Our observations are continuous, so we use Gaussians, which are conjugate and make belief updating closed form. With only 12 games, features are treated as independent.
+
+\subsection{Belief Updating}\label{sec:updates}
+
+On receiving a message from $j$, $P$ accumulates $W_j\mathrel{+}=1/r_i$ and $S_j\mathrel{+}=x_i/r_i$. At any moment, with $\bar x_j=S_j/W_j$, the posterior means are (Appendix~\ref{app:derivations})
+\begin{gather}
+\lambda_j=\frac{W_j}{1+\tau^2W_j},\qquad
+\hat g=\frac{b_P/v_0+\sum_j\lambda_j\bar x_j}{1/v_0+\sum_j\lambda_j},\label{eq:g}\\
+\hat\theta_j=\kappa_j\hat g+(1-\kappa_j)\bar x_j,\qquad
+\kappa_j=\frac{1}{1+\tau^2W_j}.\label{eq:theta}
+\end{gather}
+These quantities are the formal content of Q2. $\lambda_j$ is partner $j$'s say in how people write: it grows with $j$'s messages but is capped at $1/\tau^2$, because many messages from one person still come from one person. $\kappa_j$ is the share of $P$'s expectation about $j$ that comes from the shared level: it is 1 before $P$ hears from $j$ and shrinks as $j$'s own evidence accumulates. $A$'s messages therefore move $\hat g$, which moves $P$'s expectation about $B$ in proportion to $\kappa_B$: the more $B$ has shown, the less $A$ matters.
+
+\subsection{One Parameter for Three Hypotheses}\label{sec:c}
+
+We fix each partner's total prior variance $V=v_0+\tau^2$ and write
+\begin{equation}
+c=v_0/V\in[0,1],
+\end{equation}
+the prior correlation between expectations about two partners, that is, how similar $P$ takes partners to be. $c=0$ gives a partner-specific learner, each partner learned separately under the prior $\Normal(b_P,V)$; $c=1$ gives full pooling, all sources treated as one person; intermediate values give partial pooling. For example, with $V=2$, $r=1$, and three messages from each of $A$ and $B$, shifting $A$'s style by one unit moves $P$'s expectation about $B$ by 0, 0.075, and 0.46 for $c=0$, 0.5, and 1.
+
+\begin{proposition}\label{prop:equiv}
+If $P$ has received messages only from $B$, $P$'s expectation about $B$ is the same for every $c$.
+\end{proposition}
+
+Hence $c$ affects behavior only through information from other partners, and an estimate of $c$ measures cross-partner generalization and nothing else. This is why $V$ is held fixed. If the partner-specific learner instead had the tighter prior $\Normal(b_P,v_0)$, as in our earlier design, the hypotheses would differ in prior strength as well as in pooling. Writing the hierarchy as a total variance and a within-group correlation is the compound-symmetry form familiar from multilevel models~\citep{Gelman_2007}; it replaces the question of which model wins with the question of where the data place $c$.
+
+\subsection{Production}\label{sec:production}
+
+$P$'s message to $B$ at observation $t$ has expected style
+\begin{equation}\label{eq:prod}
+\hat y_t=b_P+\rho\,(\hat\theta_{B,t}-b_P)+\eta\,e_t,\qquad y_t\sim\Normal(\hat y_t,\phi\,r_t),
+\end{equation}
+where $\rho\in[-1,1]$ is the influence of learned expectations on production (positive for convergence, negative for divergence) and $e_t$ is the deviation of $B$'s last message from $b_P$ if $t$ is a direct reply, and zero otherwise. The baseline $b_P$ is the precision-weighted mean of $P$'s first $K$ messages, shrunk toward the population mean because some players sent as few as 14 messages.
+
+The rule has the linear, baseline-relative form of directed coordination measures~\citep{DanescuNiculescuMizil_2011} and of expectation adaptation, in which production follows updated expectations~\citep{Jaeger_2013}. CHAI produces utterances through a rational speech act model~\citep{Hawkins_2023}; there is no referential task here, so a single coefficient takes its place. All hypotheses share the rule and differ only in how $\hat\theta_B$ is formed, so $c$ is not confounded with production. The echo term $\eta$ separates turn-level responses (answering a question, returning a joke) from learned expectations, which is the confound in the exploratory regression. It applies only to the current recipient's last message; the effect of other partners' recent messages is what Q1 asks about and is left to the learning rule.
+
+Two variants each address a further question. Discounting all $W_j$ and $S_j$ by $\gamma\in(0,1]$ at every received message gives recent experience more weight, as memory decay would~\citep{Anderson_1991,Reitter_2011}. Splitting production into $b_P+\rho_g(\hat g-b_P)+\rho_\theta(\hat\theta_B-\hat g)$ asks whether $P$ uses what it knows about $B$ when writing: $\rho_\theta\approx0$ would mean that $P$ tracks who writes how but writes from the shared expectation, the distinction between source knowledge and production drawn by \citet{Ostrand_2019}.
+
+\subsection{Estimation}
+
+We fit all 12 games. $V$ is estimated from how far partners' mean styles deviate from $P$'s baseline, net of sampling noise, and does not depend on $c$. For each $c$ on a grid from 0 to 1, $(\rho,\eta)$ has a closed-form weighted least-squares solution and $\phi$ is the mean squared standardized residual. The resulting profile likelihood over $c$ is itself a result: it shows where the data place $c$ and how sharply. Uncertainty comes from resampling whole games, the only independent units, and refitting with each game left out shows whether a single game drives the estimates.
+
+% ============================================================
+\section{Explaining Cognition with the Model}\label{sec:explain}
+
+\subsection{Questions and Quantities}
+
+\begin{table}[t]
+\caption{Cognitive questions and the model quantities that answer them.}
+\label{tab:questions}
+\small
+\begin{tabular}{@{}p{0.27\columnwidth}p{0.17\columnwidth}p{0.48\columnwidth}@{}}
+\toprule
+Question & Quantity & Reading \\
+\midrule
+Q1 generalization & $c$ & 0: partners kept separate; 1: pooled; between: both levels \\
+Q2 evidence weighting & $\kappa_B$, $\lambda_j$ & signatures 1 and 2 (Section~\ref{sec:signatures}) \\
+Q3 production & $\rho$ vs.\ $\eta$ & $\rho\approx0$ with $\eta>0$: adaptation stays at the turn level \\
+Q3 recency & $\gamma$ & $\gamma<1$: recent experience weighs more \\
+Q3 source use & $\rho_\theta$ vs.\ $\rho_g$ & $\rho_\theta\approx0$: sources tracked but not used in writing \\
+Calibration & $\hat c$ vs.\ $c_{\mathrm{env}}$ & over- or under-generalization (Section~\ref{sec:ideal}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:questions} maps each question onto the model. The first three rows are read directly from the fitted parameters; the remaining sections explain how the parameters are tied to observable behavior and to the environment.
+
+\subsection{Behavioral Signatures}\label{sec:signatures}
+
+Differentiating $\hat y_B$ with respect to $A$'s mean style gives the transfer coefficient
+\begin{equation}\label{eq:transfer}
+T_{A\to B}=\rho\,\kappa_B\,\lambda_A\,G,\qquad G=\Bigl(\frac{1}{v_0}+\sum_j\lambda_j\Bigr)^{-1}.
+\end{equation}
+It implies three signatures that separate the hypotheses (Table~\ref{tab:signatures}).
+
+\emph{Signature 1: transfer decays with $B$'s own evidence.} Both pooling learners transfer less as $B$ provides more messages, but the partial pooler declines much faster: after three messages from $B$ its transfer falls from 0.43 to 0.08, while the full pooler's falls only from 0.86 to 0.46.
+
+\emph{Signature 2: transfer grows with the number of sources.} With the total evidence from others held fixed, spreading it over more people raises $\sum_{j\neq B}\lambda_j$: six messages from one person show how that person writes, whereas six messages from six people show how people write. Only partial pooling predicts this; full pooling responds to total exposure, and partner-specific learning to nothing. The signature mirrors the distinction between total exposure and its distribution across partners in Experiment~4 of \citet{Ostrand_2019}.
+
+\emph{Signature 3: different styles for different addressees at the same time.} Full pooling predicts that at any moment $P$ writes alike to everyone; the other two learners predict that $P$ writes more like $A$ to $A$ and more like $B$ to $B$.
+
+\begin{table}[t]
+\caption{Signatures implied by Eq.~\ref{eq:transfer} ($V=2$, $r=1$). (a) Transfer $T_{A\to B}/\rho$ after three messages from $A$, by the number of messages from $B$. (b) Shift in $P$'s expectation about $B$ when all other partners shift by one unit, with six messages from others split among $m$ people and three from $B$.}
+\label{tab:signatures}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+(a) messages from $B$ & 0 & 1 & 3 & 10 & 30 \\
+\midrule
+partner-specific ($c=0$) & 0 & 0 & 0 & 0 & 0 \\
+partial pooling ($c=0.5$) & .429 & .167 & .075 & .026 & .009 \\
+full pooling ($c=1$) & .857 & .667 & .462 & .222 & .090 \\
+\midrule
+(b) number of sources $m$ & 1 & 2 & 3 & 6 & \\
+\midrule
+partner-specific & 0 & 0 & 0 & 0 & \\
+partial pooling & .082 & .115 & .133 & .158 & \\
+full pooling & .632 & .632 & .632 & .632 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Testing the signatures.} For every observation we compute $d_B$, the deviation of $B$'s mean style from $P$'s baseline, and $d_O$, the same quantity for the other partners pooled. Within bins of $B$'s evidence (signature~1), and within bins of the number of other sources at matched total evidence from others (signature~2), we regress the deviation of $P$'s message from its baseline on $d_B$ and $d_O$; the coefficient on $d_O$ is an empirical transfer coefficient $\beta_O$. Signature~3 uses $P$'s messages to different addressees within the same stretch of the game. The same statistics are computed on the human data, on data generated by the fitted learner, and on data generated by the best-fitting learners with $c$ fixed at 0 and at 1. We say the model explains a pattern if it reproduces the human curve while the alternatives cannot. A good fit alone would not license this claim, since a more flexible model fits better without capturing the mechanism; following \citet{Palminteri_2017} and \citet{Wilson_2019}, the signatures are derived in advance and compared by shape rather than by a single score.
+
+\subsection{Comparison with an Ideal Learner}\label{sec:ideal}
+
+The parameter $c$ is a belief: how similar $P$ takes partners to be. The environment has an actual counterpart, $c_{\mathrm{env}}$, the correlation between different partners' deviations from $P$'s baseline, net of sampling noise. An ideal learner of this environment would set $c=c_{\mathrm{env}}$. $\hat c\approx c_{\mathrm{env}}$ indicates generalization matched to the environment; $\hat c>c_{\mathrm{env}}$ indicates that players treat individual habits as more general than they are; $\hat c<c_{\mathrm{env}}$ indicates more caution than the environment warrants. This is rational analysis in Anderson's sense~\citep{Anderson_1990}: the optimum given the environment's statistics turns a parameter value into a claim about people. Partners who converge on $P$ would inflate $c_{\mathrm{env}}$, so we also compute it from partners' messages to players other than $P$.
+
+\subsection{Checks Before Interpretation}\label{sec:checks}
+
+Parameters must be trustworthy before they are interpreted. (1) \emph{Recovery.} We generate styles from known $c$ and $\rho$ on the corpus's real exposure structure (senders, recipients, order, and opportunity counts) and refit. Whether $c$ is identifiable depends on how interleaved the conversations are (only 37.7\% of $P$'s successive messages to $B$ have input from others in between), not on an idealized design~\citep{Wilson_2019}. (2) \emph{Learning versus shared circumstances.} Replacing other partners' messages with messages $P$ never saw (between other players, nearby in the game) should remove cross-partner transfer; such inputs share the circumstances but cannot have been learned from, which makes them a negative-control exposure~\citep{Lipsitch_2010}. Likewise, the curly apostrophe should yield $\hat\rho\approx0$. (3) \emph{Stability.} Estimates should hold when any one game is left out.
+
+\subsection{Interpreting Outcomes}
+
+\begin{table}[t]
+\caption{Outcome patterns and their interpretation, read after the checks in Section~\ref{sec:checks} pass.}
+\label{tab:interpret}
+\small
+\begin{tabular}{@{}p{0.42\columnwidth}p{0.52\columnwidth}@{}}
+\toprule
+Outcome & Interpretation \\
+\midrule
+$\hat c$ near 0; only signature 3 & partner-specific expectations, as for referential conventions~\citep{Brennan_1996} \\
+$\hat c$ intermediate; signatures 1--3 & two-level expectations with Bayesian weighting of evidence \\
+$\hat c$ near 1; no signature 3 & source-free learning, as for syntactic alignment~\citep{Ostrand_2019} \\
+$\hat\eta$ large, $\hat\rho\approx0$ & adaptation only at the turn level \\
+same result with unseen messages & shared circumstances, not learning \\
+$\hat c$ far from $c_{\mathrm{env}}$ & generalization miscalibrated to the environment \\
+recovery fails & the corpus cannot answer Q1; signature 2 suggests a controlled test \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:interpret} fixes, before the data are fit, what each pattern of results would mean.
+
+% ============================================================
+\section{Results}\label{sec:results}
+
+\begin{table}[t]
+\caption{Parameter estimates from all 12 games. Intervals resample games; the last column gives the range of estimates when any one game is left out.}
+\label{tab:results}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Parameter & Estimate & 95\% CI & Leave one out \\
+\midrule
+$c$ & \tbd & \tbd & \tbd \\
+$\rho$ & \tbd & \tbd & \tbd \\
+$\eta$ & \tbd & \tbd & \tbd \\
+$\gamma$ (variant) & \tbd & \tbd & \tbd \\
+$\rho_g$ / $\rho_\theta$ (variant) & \tbd & \tbd & \tbd \\
+$c_{\mathrm{env}}$ & \tbd & \tbd & \tbd \\
+\midrule
+$c$ with unseen messages & \tbd & \tbd & -- \\
+$\rho$ for curly apostrophe & \tbd & \tbd & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\TBD{Measurement checks: which feature groups passed the paired-rewrite, stability, and leakage checks.} \TBD{Parameter recovery: range of $\rho$ over which $c$ is identifiable.} \TBD{Estimates in Table~\ref{tab:results}, the profile likelihood over $c$, and whether signatures 1--3 appear in the human data and are reproduced by the fitted learner (Figure~\ref{fig:signatures}).}
+
+\begin{figure}[t]
+\centering
+\figplaceholder{3.4cm}{Empirical transfer coefficient $\beta_O$ by messages from $B$ (left) and by number of other sources (right). Points: human data with game-resampled intervals. Lines: data generated by learners with $c=0$, $\hat c$, and $c=1$.}
+\caption{Behavioral signatures in human and model-generated data.}
+\label{fig:signatures}
+\end{figure}
+
+% ============================================================
+\section{Discussion}
+
+\TBD{Which row of Table~\ref{tab:interpret} the results fall in, and the answers to Q1--Q3.}
+
+\emph{Limitations.} With 12 games, intervals are wide. The data are observational: alliances, game state, and partner choice can drive both $A$'s input and $P$'s output, and the unseen-message control addresses only part of this, so conclusions concern which learner the structure of experience resembles beyond players' baselines and observable context. The exploratory regression already used all 12 games, so the analysis is exploratory, and confirmation requires new data or a controlled experiment; signature~2 specifies one, in which the same input is either concentrated on one partner or spread over several. Messages are short, so the Gaussian approximation may be strained for the shortest ones; reading times are unknown; and the results concern English text negotiation in a strategy game.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\appendix
+\section{Derivations}\label{app:derivations}
+
+Fix $P$ and one feature. Partner $j$'s messages give $W_j=\sum_i 1/r_i$, $S_j=\sum_i x_i/r_i$, $\bar x_j=S_j/W_j$.
+
+\emph{Posterior.} Given $\theta_j$, the likelihood is proportional to $\exp[-\tfrac{W_j}{2}(\theta_j-\bar x_j)^2]$, so $(W_j,S_j)$ is sufficient and equivalent to one observation $\bar x_j\mid\theta_j\sim\Normal(\theta_j,1/W_j)$. Integrating out $\theta_j$, $\bar x_j\mid g\sim\Normal(g,\tau^2+1/W_j)$ with precision $\lambda_j$; combining these with the prior on $g$ gives Eq.~\ref{eq:g} and posterior variance $G$. Given $g$, $\theta_j$ has precision $1/\tau^2+W_j$ and mean $\kappa_jg+(1-\kappa_j)\bar x_j$; this is linear in $g$, so Eq.~\ref{eq:theta} is the exact posterior mean.
+
+\emph{Limits.} With $v_0=cV$ and $\tau^2=(1-c)V$: as $c\to0$, $\hat g\to b_P$ and $\hat\theta_j=(b_P/V+S_j)/(1/V+W_j)$; at $c=1$, $\kappa_j=1$ and $\hat\theta_j=\hat g=(b_P/V+\sum_jS_j)/(1/V+\sum_jW_j)$.
+
+\emph{Proposition~\ref{prop:equiv}.} Let only $B$ have data and set $b_P=0$. Since $\lambda_B=W_B\kappa_B$, $1-\kappa_B=\tau^2W_B\kappa_B$, and $1+v_0W_B\kappa_B=(1+VW_B)\kappa_B$,
+\[
+\frac{\hat\theta_B}{\bar x_B}=\kappa_BW_B\Bigl[\tau^2+\frac{v_0}{1+VW_B}\Bigr]=\frac{VW_B}{1+VW_B},
+\]
+which does not depend on $c$.
+
+\emph{Signatures.} $\partial\hat g/\partial\bar x_A=G\lambda_A$, hence $\partial\hat\theta_B/\partial\bar x_A=\kappa_BG\lambda_A$ and Eq.~\ref{eq:transfer}. Spreading total precision $W$ from others over $m$ sources gives $\sum_{j\ne B}\lambda_j=W/(1+\tau^2W/m)$, which increases with $m$; a unit shift of all other sources moves $\hat\theta_B$ by $\kappa_B\Lambda/(1/v_0+\lambda_B+\Lambda)$ with $\Lambda=\sum_{j\ne B}\lambda_j$, increasing in $\Lambda$. At $c=1$, $\Lambda=W$ for every $m$ and $\hat\theta_A=\hat\theta_B$, so signatures 2 and 3 vanish.
+
+\emph{Observation noise.} If $c_i\mid\pi_i\sim\mathrm{Bin}(n_i,\pi_i)$ with $\pi_i$ of mean $\bar\pi$ and variance $\sigma^2_w$, the law of total variance gives $\mathrm{Var}(c_i/n_i)=\sigma^2_w(1-1/n_i)+\bar\pi(1-\bar\pi)/n_i$, which is Eq.~\ref{eq:noise} before scaling.
+
+\end{document}
