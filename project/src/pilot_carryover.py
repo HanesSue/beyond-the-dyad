@@ -120,26 +120,49 @@ def fit_marker(F: dict[str, np.ndarray], X: np.ndarray, loglen: np.ndarray, k: i
     return y.mean(), fit, separated
 
 
-def main() -> None:
-    df = Processor().load()
+def run_pilot(df: pd.DataFrame) -> tuple[dict[str, np.ndarray], pd.DataFrame]:
+    """对 ``Processor().load()`` 读出的消息表跑完整个先导分析。
+
+    返回 ``build_features`` 的试次特征，以及系数长表：每个标记 × 每个预测变量一行，列为
+    marker、rate（出现率）、separated（是否完全分离）、term、coef、lo、hi（95% 置信区间）、p，
+    以及该标记 O_in 与 U_unseen 系数相等的检验 p 值 p_O_eq_U。
+    """
     M = marker_matrix(df["messages"])
     X = M.to_numpy().astype(float)
     loglen = np.log1p(df["messages"].str.split().str.len().to_numpy())
     F = build_features(df, X)
+
+    records = []
+    for k, name in enumerate(M.columns):
+        rate, fit, separated = fit_marker(F, X, loglen, k)
+        ci = fit.conf_int()
+        p_eq = float(np.asarray(fit.t_test("O_in - U_unseen = 0").pvalue))
+        for term in PREDICTORS:
+            records.append({
+                "marker": name, "rate": rate, "separated": separated, "term": term,
+                "coef": fit.params[term], "lo": ci.loc[term, 0], "hi": ci.loc[term, 1],
+                "p": fit.pvalues[term], "p_O_eq_U": p_eq,
+            })
+    return F, pd.DataFrame(records)
+
+
+def main() -> None:
+    df = Processor().load()
+    F, coefs = run_pilot(df)
 
     print(f"可分析的 P->B 消息：{len(F['i'])} / {len(df)}")
     print(f"距 B 最近一条输入的序号差中位数：{np.median(F['gap_B']):g}；"
           f"距第三方最近一条输入：{np.median(F['gap_O']):g}")
 
     rows = []
-    for k, name in enumerate(M.columns):
-        rate, fit, separated = fit_marker(F, X, loglen, k)
-        ci = fit.conf_int()
-        rec = {"marker": name, "label": LABELS[name], "rate": round(rate, 3)}
+    for name, g in coefs.groupby("marker", sort=False):
+        g = g.set_index("term")
+        first = g.iloc[0]
+        rec = {"marker": name, "label": LABELS[name], "rate": round(first["rate"], 3)}
         for v in ["B_in", "O_in", "U_unseen", "self_prev"]:
-            rec[v] = f"{fit.params[v]:+.2f} [{ci.loc[v, 0]:+.2f}, {ci.loc[v, 1]:+.2f}]"
-        rec["p(O_in=U_unseen)"] = f"{float(np.asarray(fit.t_test('O_in - U_unseen = 0').pvalue)):.3f}"
-        rec["note"] = "完全分离，无法估计" if separated else ""
+            rec[v] = f"{g.at[v, 'coef']:+.2f} [{g.at[v, 'lo']:+.2f}, {g.at[v, 'hi']:+.2f}]"
+        rec["p(O_in=U_unseen)"] = f"{first['p_O_eq_U']:.3f}"
+        rec["note"] = "完全分离，无法估计" if first["separated"] else ""
         rows.append(rec)
 
     print("\n对数胜算系数与 95% 置信区间（按玩家—局聚类）")
