@@ -1,0 +1,49 @@
+probe_id,family,target,review_status,method,style_distance,content_distance,margin,diagnostic_score,common_style_dimensions,common_content_dimensions
+stance-content-001,stance,certainty strength,basic_requirements_accepted,baseline,0.026666666666666665,0.0,0.026666666666666665,1.0,15,15
+stance-content-001,stance,certainty strength,basic_requirements_accepted,cisr,0.052303433418273926,0.007043302059173584,0.04526013135910034,1.0,,
+stance-content-001,stance,certainty strength,basic_requirements_accepted,styledistance,0.07601034641265869,0.001559913158416748,0.07445043325424194,1.0,,
+stance-002,stance,tentative vs certain,unreviewed_development_example,baseline,0.026666666666666665,0.0,0.026666666666666665,1.0,15,15
+stance-002,stance,tentative vs certain,unreviewed_development_example,cisr,0.34458839893341064,0.0060263872146606445,0.33856201171875,1.0,,
+stance-002,stance,tentative vs certain,unreviewed_development_example,styledistance,0.1007988452911377,0.0019224286079406738,0.09887641668319702,1.0,,
+contraction-001,orthography,contraction choice,unreviewed_development_example,baseline,0.03333333333333333,0.0,0.03333333333333333,1.0,17,17
+contraction-001,orthography,contraction choice,unreviewed_development_example,cisr,0.25715506076812744,0.015765488147735596,0.24138957262039185,1.0,,
+contraction-001,orthography,contraction choice,unreviewed_development_example,styledistance,0.14185744524002075,0.0007402896881103516,0.1411171555519104,1.0,,
+lowercase-001,orthography,lowercase i and start,unreviewed_development_example,baseline,0.08,0.0,0.08,1.0,16,16
+lowercase-001,orthography,lowercase i and start,unreviewed_development_example,cisr,0.7618134021759033,0.000521242618560791,0.7612921595573425,1.0,,
+lowercase-001,orthography,lowercase i and start,unreviewed_development_example,styledistance,0.28088563680648804,0.00040978193283081055,0.2804758548736572,1.0,,
+exclamation-001,orthography,exclamation use,unreviewed_development_example,baseline,0.05,0.0,0.05,1.0,16,16
+exclamation-001,orthography,exclamation use,unreviewed_development_example,cisr,0.7082189321517944,0.012187540531158447,0.696031391620636,1.0,,
+exclamation-001,orthography,exclamation use,unreviewed_development_example,styledistance,0.10304689407348633,0.0021602511405944824,0.10088664293289185,1.0,,
+ellipsis-001,orthography,ellipsis use,unreviewed_development_example,baseline,0.04,0.0,0.04,1.0,16,16
+ellipsis-001,orthography,ellipsis use,unreviewed_development_example,cisr,0.6333352327346802,0.0029537081718444824,0.6303815245628357,1.0,,
+ellipsis-001,orthography,ellipsis use,unreviewed_development_example,styledistance,0.18267011642456055,0.0015593767166137695,0.18111073970794678,1.0,,
+please-001,interaction,please marker,unreviewed_development_example,baseline,0.04,0.0,0.04,1.0,16,16
+please-001,interaction,please marker,unreviewed_development_example,cisr,0.021748900413513184,0.017116665840148926,0.004632234573364258,1.0,,
+please-001,interaction,please marker,unreviewed_development_example,styledistance,0.051818132400512695,0.004115939140319824,0.04770219326019287,1.0,,
+request-001,syntax,request formulation,unreviewed_development_example,baseline,0.14666666666666667,0.0,0.14666666666666667,1.0,16,16
+request-001,syntax,request formulation,unreviewed_development_example,cisr,0.4898749589920044,0.021110355854034424,0.46876460313796997,1.0,,
+request-001,syntax,request formulation,unreviewed_development_example,styledistance,0.21868377923965454,0.013386845588684082,0.20529693365097046,1.0,,
+dative-001,syntax,double object vs prepositional dative,unreviewed_development_example,baseline,0.0,0.0,0.0,0.5,14,14
+dative-001,syntax,double object vs prepositional dative,unreviewed_development_example,cisr,0.019825756549835205,0.008421063423156738,0.011404693126678467,1.0,,
+dative-001,syntax,double object vs prepositional dative,unreviewed_development_example,styledistance,0.09079968929290771,0.010068893432617188,0.08073079586029053,1.0,,
+lexical-001,lexical,help vs assist,unreviewed_development_example,baseline,0.0,0.0,0.0,0.5,15,15
+lexical-001,lexical,help vs assist,unreviewed_development_example,cisr,0.09503048658370972,0.01532435417175293,0.07970613241195679,1.0,,
+lexical-001,lexical,help vs assist,unreviewed_development_example,styledistance,0.010453343391418457,0.002794921398162842,0.007658421993255615,1.0,,
+negation-001,lexical,implicit vs explicit negation,unreviewed_development_example,baseline,0.013333333333333332,0.0,0.013333333333333332,1.0,15,15
+negation-001,lexical,implicit vs explicit negation,unreviewed_development_example,cisr,0.005075037479400635,0.00698089599609375,-0.0019058585166931152,0.0,,
+negation-001,lexical,implicit vs explicit negation,unreviewed_development_example,styledistance,0.17050737142562866,0.020528197288513184,0.14997917413711548,1.0,,
+laughter-001,interaction,laughter marker,unreviewed_development_example,baseline,0.05333333333333333,0.0,0.05333333333333333,1.0,16,16
+laughter-001,interaction,laughter marker,unreviewed_development_example,cisr,0.7504711151123047,0.00033605098724365234,0.750135064125061,1.0,,
+laughter-001,interaction,laughter marker,unreviewed_development_example,styledistance,0.26580893993377686,0.0005401372909545898,0.26526880264282227,1.0,,
+conditional-order-001,syntax,conditional clause position,unreviewed_development_example,baseline,0.0,0.0,0.0,0.5,15,15
+conditional-order-001,syntax,conditional clause position,unreviewed_development_example,cisr,0.2899717092514038,0.003116309642791748,0.28685539960861206,1.0,,
+conditional-order-001,syntax,conditional clause position,unreviewed_development_example,styledistance,0.2279186248779297,0.006607532501220703,0.22131109237670898,1.0,,
+emoticon-001,interaction,emoticon use,unreviewed_development_example,baseline,0.05,0.0,0.05,1.0,16,16
+emoticon-001,interaction,emoticon use,unreviewed_development_example,cisr,0.5648813247680664,0.005559444427490234,0.5593218803405762,1.0,,
+emoticon-001,interaction,emoticon use,unreviewed_development_example,styledistance,0.22437065839767456,0.0010205507278442383,0.22335010766983032,1.0,,
+question-mark-001,orthography,question-mark use,unreviewed_development_example,baseline,0.05,0.0,0.05,1.0,16,16
+question-mark-001,orthography,question-mark use,unreviewed_development_example,cisr,0.29823237657546997,0.021110355854034424,0.27712202072143555,1.0,,
+question-mark-001,orthography,question-mark use,unreviewed_development_example,styledistance,0.24136775732040405,0.013386845588684082,0.22798091173171997,1.0,,
+discourse-001,interaction,initial discourse marker,unreviewed_development_example,baseline,0.05333333333333333,0.0,0.05333333333333333,1.0,16,16
+discourse-001,interaction,initial discourse marker,unreviewed_development_example,cisr,0.28827178478240967,0.002022981643676758,0.2862488031387329,1.0,,
+discourse-001,interaction,initial discourse marker,unreviewed_development_example,styledistance,0.028406381607055664,0.00030177831649780273,0.02810460329055786,1.0,,

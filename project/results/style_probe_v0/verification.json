@@ -1,0 +1,12 @@
+{
+  "official_cisr_demo_cosine": 0.0776614174246788,
+  "official_readme_rounded_reference": 0.078,
+  "official_demo_matches_within_0_002": true,
+  "official_demo_source": "https://github.com/nlpsoc/Style-Embeddings",
+  "f12_possessive_not_contraction": true,
+  "f17_without_i_is_missing": true,
+  "f17_capital_i_is_observed_zero": true,
+  "contraction_pair_lexical_denominator_equal": true,
+  "cisr_vector_checks_passed": true,
+  "styledistance_vector_checks_passed": true
+}

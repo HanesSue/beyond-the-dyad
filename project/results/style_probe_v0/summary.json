@@ -1,0 +1,36 @@
+{
+  "records": 108,
+  "constructed": 48,
+  "human": 60,
+  "triplets": 16,
+  "human_games": 12,
+  "truncated_rows": 0,
+  "comparison": {
+    "baseline": {
+      "positive": 13,
+      "ties": 3,
+      "negative": 0,
+      "mean_diagnostic_score": 0.90625,
+      "note": "Development diagnostic only; not independent accuracy or a significance test."
+    },
+    "cisr": {
+      "positive": 15,
+      "ties": 0,
+      "negative": 1,
+      "mean_diagnostic_score": 0.9375,
+      "note": "Development diagnostic only; not independent accuracy or a significance test."
+    },
+    "styledistance": {
+      "positive": 16,
+      "ties": 0,
+      "negative": 0,
+      "mean_diagnostic_score": 1.0,
+      "note": "Development diagnostic only; not independent accuracy or a significance test."
+    }
+  },
+  "human_length_distribution": {
+    "medium": 19,
+    "long": 23,
+    "short": 18
+  }
+}

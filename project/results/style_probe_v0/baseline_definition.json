@@ -1,0 +1,166 @@
+{
+  "version": "development_v0",
+  "features": [
+    [
+      "F01",
+      "first_person_singular",
+      "人称"
+    ],
+    [
+      "F02",
+      "first_person_plural",
+      "人称"
+    ],
+    [
+      "F03",
+      "second_person",
+      "人称"
+    ],
+    [
+      "F04",
+      "negation",
+      "立场"
+    ],
+    [
+      "F05",
+      "tentative_markers",
+      "立场"
+    ],
+    [
+      "F06",
+      "certainty_markers",
+      "立场"
+    ],
+    [
+      "F07",
+      "indirect_request_candidates",
+      "互动"
+    ],
+    [
+      "F08",
+      "politeness_marker_sentences",
+      "互动"
+    ],
+    [
+      "F09",
+      "emoticon_sentences",
+      "互动"
+    ],
+    [
+      "F10",
+      "initial_discourse_marker_sentences",
+      "互动"
+    ],
+    [
+      "F11",
+      "laughter_markers",
+      "互动"
+    ],
+    [
+      "F12",
+      "contraction_choice_candidates",
+      "书写"
+    ],
+    [
+      "F13",
+      "question_mark_sentences",
+      "书写"
+    ],
+    [
+      "F14",
+      "exclamation_mark_sentences",
+      "书写"
+    ],
+    [
+      "F15",
+      "ellipsis_sentences",
+      "书写"
+    ],
+    [
+      "F16",
+      "lowercase_sentence_starts",
+      "书写"
+    ],
+    [
+      "F17",
+      "lowercase_first_person_i",
+      "书写"
+    ],
+    [
+      "F18",
+      "conditional_construction_candidates",
+      "句式"
+    ]
+  ],
+  "lexica": {
+    "F01": [
+      "i",
+      "me",
+      "my",
+      "mine",
+      "myself"
+    ],
+    "F02": [
+      "we",
+      "us",
+      "our",
+      "ours",
+      "ourselves"
+    ],
+    "F03": [
+      "you",
+      "your",
+      "yours",
+      "yourself",
+      "yourselves"
+    ],
+    "F04": [
+      "not",
+      "no",
+      "never",
+      "nothing",
+      "nobody",
+      "neither",
+      "nor"
+    ],
+    "F05": [
+      "maybe",
+      "perhaps",
+      "probably",
+      "possibly",
+      "might",
+      "may",
+      "apparently",
+      "i think",
+      "i guess",
+      "i suppose",
+      "i believe"
+    ],
+    "F06": [
+      "definitely",
+      "certainly",
+      "surely",
+      "absolutely",
+      "clearly",
+      "obviously",
+      "undoubtedly"
+    ],
+    "F08": [
+      "please",
+      "pls",
+      "plz",
+      "thanks",
+      "thank you",
+      "thx",
+      "ty",
+      "sorry",
+      "apologies"
+    ]
+  },
+  "distance": "Group-balanced L1 of common-valid unstandardized rates. Not a calibrated style scale.",
+  "complex_features": [
+    "F07",
+    "F12",
+    "F18"
+  ]
+}

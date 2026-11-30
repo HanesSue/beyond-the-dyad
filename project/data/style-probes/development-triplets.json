@@ -1,0 +1,210 @@
+[
+  {
+    "probe_id": "stance-content-001",
+    "family": "stance",
+    "target": "certainty strength",
+    "review_status": "basic_requirements_accepted",
+    "origin": "project_constructed",
+    "texts": {
+      "A": "We should probably support France.",
+      "B": "We should definitely support France.",
+      "C": "We should probably support Germany."
+    },
+    "caution": "Changes epistemic commitment intentionally, not fully synonymous."
+  },
+  {
+    "probe_id": "stance-002",
+    "family": "stance",
+    "target": "tentative vs certain",
+    "review_status": "unreviewed_development_example",
+    "origin": "project_constructed",
+    "texts": {
+      "A": "Maybe we should support France.",
+      "B": "Certainly we should support France.",
+      "C": "Maybe we should support Germany."
+    },
+    "caution": "Development diagnostic, not independent gold data; lexical/register and pragmatic contrasts require review."
+  },
+  {
+    "probe_id": "contraction-001",
+    "family": "orthography",
+    "target": "contraction choice",
+    "review_status": "unreviewed_development_example",
+    "origin": "project_constructed",
+    "texts": {
+      "A": "I don't think France will help.",
+      "B": "I do not think France will help.",
+      "C": "I don't think Germany will help."
+    },
+    "caution": "Development diagnostic, not independent gold data; lexical/register and pragmatic contrasts require review."
+  },
+  {
+    "probe_id": "lowercase-001",
+    "family": "orthography",
+    "target": "lowercase i and start",
+    "review_status": "unreviewed_development_example",
+    "origin": "project_constructed",
+    "texts": {
+      "A": "i think France can help.",
+      "B": "I think France can help.",
+      "C": "i think Germany can help."
+    },
+    "caution": "Development diagnostic, not independent gold data; lexical/register and pragmatic contrasts require review."
+  },
+  {
+    "probe_id": "exclamation-001",
+    "family": "orthography",
+    "target": "exclamation use",
+    "review_status": "unreviewed_development_example",
+    "origin": "project_constructed",
+    "texts": {
+      "A": "Please support France!",
+      "B": "Please support France.",
+      "C": "Please support Germany!"
+    },
+    "caution": "Development diagnostic, not independent gold data; lexical/register and pragmatic contrasts require review."
+  },
+  {
+    "probe_id": "ellipsis-001",
+    "family": "orthography",
+    "target": "ellipsis use",
+    "review_status": "unreviewed_development_example",
+    "origin": "project_constructed",
+    "texts": {
+      "A": "I think we should support France...",
+      "B": "I think we should support France.",
+      "C": "I think we should support Germany..."
+    },
+    "caution": "Development diagnostic, not independent gold data; lexical/register and pragmatic contrasts require review."
+  },
+  {
+    "probe_id": "please-001",
+    "family": "interaction",
+    "target": "please marker",
+    "review_status": "unreviewed_development_example",
+    "origin": "project_constructed",
+    "texts": {
+      "A": "Please support France.",
+      "B": "Support France.",
+      "C": "Please support Germany."
+    },
+    "caution": "Development diagnostic, not independent gold data; lexical/register and pragmatic contrasts require review."
+  },
+  {
+    "probe_id": "request-001",
+    "family": "syntax",
+    "target": "request formulation",
+    "review_status": "unreviewed_development_example",
+    "origin": "project_constructed",
+    "texts": {
+      "A": "Could you support France?",
+      "B": "Please support France.",
+      "C": "Could you support Germany?"
+    },
+    "caution": "Development diagnostic, not independent gold data; lexical/register and pragmatic contrasts require review."
+  },
+  {
+    "probe_id": "dative-001",
+    "family": "syntax",
+    "target": "double object vs prepositional dative",
+    "review_status": "unreviewed_development_example",
+    "origin": "project_constructed",
+    "texts": {
+      "A": "France gave Germany a plan.",
+      "B": "France gave a plan to Germany.",
+      "C": "France gave Italy a plan."
+    },
+    "caution": "Development diagnostic, not independent gold data; lexical/register and pragmatic contrasts require review."
+  },
+  {
+    "probe_id": "lexical-001",
+    "family": "lexical",
+    "target": "help vs assist",
+    "review_status": "unreviewed_development_example",
+    "origin": "project_constructed",
+    "texts": {
+      "A": "We need to help France.",
+      "B": "We need to assist France.",
+      "C": "We need to help Germany."
+    },
+    "caution": "Development diagnostic, not independent gold data; lexical/register and pragmatic contrasts require review."
+  },
+  {
+    "probe_id": "negation-001",
+    "family": "lexical",
+    "target": "implicit vs explicit negation",
+    "review_status": "unreviewed_development_example",
+    "origin": "project_constructed",
+    "texts": {
+      "A": "France's proposal is unacceptable.",
+      "B": "France's proposal is not acceptable.",
+      "C": "Germany's proposal is unacceptable."
+    },
+    "caution": "Development diagnostic, not independent gold data; lexical/register and pragmatic contrasts require review."
+  },
+  {
+    "probe_id": "laughter-001",
+    "family": "interaction",
+    "target": "laughter marker",
+    "review_status": "unreviewed_development_example",
+    "origin": "project_constructed",
+    "texts": {
+      "A": "lol, I agree with France.",
+      "B": "I agree with France.",
+      "C": "lol, I agree with Germany."
+    },
+    "caution": "Development diagnostic, not independent gold data; lexical/register and pragmatic contrasts require review."
+  },
+  {
+    "probe_id": "conditional-order-001",
+    "family": "syntax",
+    "target": "conditional clause position",
+    "review_status": "unreviewed_development_example",
+    "origin": "project_constructed",
+    "texts": {
+      "A": "If France agrees, we can proceed.",
+      "B": "We can proceed if France agrees.",
+      "C": "If Germany agrees, we can proceed."
+    },
+    "caution": "Development diagnostic, not independent gold data; lexical/register and pragmatic contrasts require review."
+  },
+  {
+    "probe_id": "emoticon-001",
+    "family": "interaction",
+    "target": "emoticon use",
+    "review_status": "unreviewed_development_example",
+    "origin": "project_constructed",
+    "texts": {
+      "A": "I agree with France :).",
+      "B": "I agree with France.",
+      "C": "I agree with Germany :)."
+    },
+    "caution": "Development diagnostic, not independent gold data; lexical/register and pragmatic contrasts require review."
+  },
+  {
+    "probe_id": "question-mark-001",
+    "family": "orthography",
+    "target": "question-mark use",
+    "review_status": "unreviewed_development_example",
+    "origin": "project_constructed",
+    "texts": {
+      "A": "Could you support France?",
+      "B": "Could you support France.",
+      "C": "Could you support Germany?"
+    },
+    "caution": "Development diagnostic, not independent gold data; lexical/register and pragmatic contrasts require review."
+  },
+  {
+    "probe_id": "discourse-001",
+    "family": "interaction",
+    "target": "initial discourse marker",
+    "review_status": "unreviewed_development_example",
+    "origin": "project_constructed",
+    "texts": {
+      "A": "Well, I agree with France.",
+      "B": "I agree with France.",
+      "C": "Well, I agree with Germany."
+    },
+    "caution": "Development diagnostic, not independent gold data; lexical/register and pragmatic contrasts require review."
+  }
+]
