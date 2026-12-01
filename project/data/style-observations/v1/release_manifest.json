@@ -1,0 +1,83 @@
+{
+  "version": "style-observations-v1",
+  "verified_on": "2026-12-01",
+  "status": "Complete human-derived observation handoff; not an estimate of cognitive style influence",
+  "messages": 17289,
+  "features": 18,
+  "feature_rows": 311202,
+  "methods": [
+    "baseline_v1",
+    "cisr",
+    "styledistance"
+  ],
+  "convokit_active": false,
+  "all_target_history_boundaries_verified": true,
+  "all_feature_evidence_frames_verified": true,
+  "unit_test_cases": 4,
+  "artifact_sha256": {
+    "leave_one_game_out.json": "eb5bf977c02f03a38770c25fc95e5e5c06d10cc0950f16ff2503044214c40e7f",
+    "messages.jsonl": "66f7d4f045a4d063a61f4c30f67f789a64a982ce33baace53d12803360e98be7",
+    "embedding_index.jsonl": "00e94325c9829f064c084b2344e91ccc94e3445464339d446ff76735a9115a02",
+    "support_summary.json": "b458fc34ee60fc739b9614fa9cbd2a234840ee01a19846bc819a40134f08af06",
+    "baseline.npz": "a3431a582b96d074dcd363b7c9a0539deeae26025811a4633a66d9054a6f9be2",
+    "README.md": "93ce31577f48690c4f8f52b6078e14ebb1a24126628596db71422785070f30ac",
+    "summary_manifest.json": "9f75794390e607b833530b92ec545e37dda39345db54bd55ca782741ef8a98c8",
+    "consistency_blocks.jsonl": "914ea85010e844565d51a8b286100dd876eaa8a87bfb3507c7d2ccda5c947ada",
+    "streams.jsonl": "cb8101e8a1e0eaad8f633933910f20ad0346acec8217f41e8f700126150ff993",
+    "participants.json": "8f17576073780fe6a020870c4b5928d3b2b094c37219630db2282b51d22eb5de",
+    "preparation_manifest.json": "d784e24d684f7c7dcc9bd62633375b460f2ae24ce820507982c0fecfbf58c666",
+    "phase_cells.jsonl": "ff95b923315f0ec661e7560ff646f7e9671f9a7e4dc672f8c1523195f8437552",
+    "encoding_manifest.json": "178632a136930da9bda807181d0d905450fcb74bdc3c84ec88d76c479a53dc1f",
+    "feature_schema.json": "3cc5cc3c1d24764da8a2db49dcfcc25a12f806822f6d5be8a1f6f9b7f398e8a7",
+    "consistency_summary.json": "220081f28d48fec34dbae4175f4d843f778fe8e9c6a423398f2b7b0ece49b3bc",
+    "worked_example.json": "25862961eba9c8339e0439022b08b096d333733b0e726464db6de016dbf9bb29",
+    "annotations_not_model_inputs.jsonl": "633421c814f174768be7ff7082401e62407cef89473a365ca5918a6a35b7831a",
+    "history_index.jsonl": "cde2c00826a18bf1cd5fb4711202cf9d97a2e3f8b25826cf32a48d26f5a35bdd"
+  },
+  "cached_assets": {
+    "cisr": {
+      "path": ".cache/style-probe/observations-v1/cisr_unit_vectors.npz",
+      "sha256": "1dc44218c4ee085b1bde0d6ad7a5e0728cc6b272291daf732d3dd2ba154e70fc",
+      "shape": [
+        17289,
+        768
+      ],
+      "revision": "d7d0f5ca829316a8f5695e49dfce80b86db5e76c",
+      "reused_rows": 5920,
+      "newly_encoded_rows": 11369
+    },
+    "styledistance": {
+      "path": ".cache/style-probe/observations-v1/styledistance_unit_vectors.npz",
+      "sha256": "e0a79ba574f445aeeaf18aa2981e6839d6df991cf567bb581e42e118102e9c8f",
+      "shape": [
+        17289,
+        768
+      ],
+      "revision": "b7df5f0b0480773c097ba3121d83ca32b71015ca",
+      "reused_rows": 5920,
+      "newly_encoded_rows": 11369
+    },
+    "sqlite": {
+      "path": ".cache/style-probe/observations-v1/observations.sqlite",
+      "sha256": "863f9e55d322e133347adb4e268ca0bde675a21e728e33367539afe2a4af8a5c",
+      "feature_rows": 311202
+    }
+  },
+  "inspection_notebook": {
+    "path": "project/notebooks/01-inspect-style-observations.ipynb",
+    "sha256": "2629be9a9620b9d273fe17fcb250bd52b0ba2b62a8415bf5b507187281d8c3bb",
+    "executed_read_only_code_cells": 7
+  },
+  "code_sha256": {
+    "project/experiments/style_observations/test_contracts.py": "fd23818e052464c48c0f4e42562625d643b0db6a4a1f777fe8128b8bdfff819b",
+    "project/experiments/style_observations/store.py": "6bf2e245f0743a4ad559c35a007aadc2b01363fa8b66aa964e87c5c1e9af7e9a",
+    "project/experiments/style_observations/encode.py": "124f98a63d43991ba43fa35b7ec8d016412147c5d72d7816e6ce818f64916d3f",
+    "project/experiments/style_observations/summarize.py": "8db0903a784b031458041291b08183ec5d59a6db31f6f9d1d6dc7de1d4db4453",
+    "project/experiments/style_observations/transfer.py": "7acab8642c1182cd4bab2a0d6cc8b8b2093faa0f2477ea3f34fc8a8398c70a83",
+    "project/experiments/style_observations/common.py": "d0befa1eedb4525aef05084458b24517a81f2835bfb033d499bd072d9e69b927",
+    "project/experiments/style_observations/verify.py": "e24c89d973faf9515778dcb72a5b02a70dde4be27781262965cb4598d9cd106f",
+    "project/experiments/style_observations/prepare.py": "df3c2ee483bc2dc758a060ad3247307842f4b0a20f42aa50716f9a1f06d03a34",
+    "project/experiments/style_observations/make_notebook.py": "350883acbb2b50dec2af978cf81fafa8c0598370730207e0bb5bdbe7cfbc0395"
+  },
+  "limitation": "Baseline rules retain manual-review limits; embeddings retain content/length sensitivity. No causal learning claim or fitted cognitive model."
+}

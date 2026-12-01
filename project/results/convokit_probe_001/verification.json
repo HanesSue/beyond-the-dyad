@@ -1,0 +1,13 @@
+{
+  "verified": true,
+  "checks": [
+    "source and output hashes",
+    "6078 unique IDs and exact original text sets",
+    "binary native schemas",
+    "20/16 scoring roles and tie handling",
+    "same 74-cell multi-message cohort",
+    "chronological availability and denominators"
+  ],
+  "verification_code_sha256": "f9ac290eded70db8e71437e3b50641db591c545b4b3435eaf4be5eb3df15f381",
+  "unit_checks": "Separate test_probe.py: identity/reply edges, unsigned distance, binary denominator, coordination baseline/missingness, strategy extraction"
+}

@@ -1,0 +1,4534 @@
+{
+  "all_eligible": {
+    "1": {
+      "cells": 838,
+      "by_game_counts": {
+        "1": 460,
+        "2": 378
+      },
+      "baseline": [
+        {
+          "feature_id": "F01",
+          "valid_blocks": 834,
+          "blocks_with_hit": 503,
+          "median_opportunity": 14.0,
+          "split_usable_blocks": 0,
+          "median_joint_split_valid_fraction": null,
+          "median_split_abs_difference": null,
+          "rate_std_across_valid_blocks": 0.07972822194100715
+        },
+        {
+          "feature_id": "F02",
+          "valid_blocks": 834,
+          "blocks_with_hit": 142,
+          "median_opportunity": 14.0,
+          "split_usable_blocks": 0,
+          "median_joint_split_valid_fraction": null,
+          "median_split_abs_difference": null,
+          "rate_std_across_valid_blocks": 0.029242403514004832
+        },
+        {
+          "feature_id": "F03",
+          "valid_blocks": 834,
+          "blocks_with_hit": 429,
+          "median_opportunity": 14.0,
+          "split_usable_blocks": 0,
+          "median_joint_split_valid_fraction": null,
+          "median_split_abs_difference": null,
+          "rate_std_across_valid_blocks": 0.06591016902974108
+        },
+        {
+          "feature_id": "F04",
+          "valid_blocks": 834,
+          "blocks_with_hit": 251,
+          "median_opportunity": 14.0,
+          "split_usable_blocks": 0,
+          "median_joint_split_valid_fraction": null,
+          "median_split_abs_difference": null,
+          "rate_std_across_valid_blocks": 0.04412531716071187
+        },
+        {
+          "feature_id": "F05",
+          "valid_blocks": 834,
+          "blocks_with_hit": 130,
+          "median_opportunity": 14.0,
+          "split_usable_blocks": 0,
+          "median_joint_split_valid_fraction": null,
+          "median_split_abs_difference": null,
+          "rate_std_across_valid_blocks": 0.059345480620847796
+        },
+        {
+          "feature_id": "F06",
+          "valid_blocks": 834,
+          "blocks_with_hit": 15,
+          "median_opportunity": 14.0,
+          "split_usable_blocks": 0,
+          "median_joint_split_valid_fraction": null,
+          "median_split_abs_difference": null,
+          "rate_std_across_valid_blocks": 0.03544883129881215
+        },
+        {
+          "feature_id": "F07",
+          "valid_blocks": 34,
+          "blocks_with_hit": 18,
+          "median_opportunity": 0.0,
+          "split_usable_blocks": 0,
+          "median_joint_split_valid_fraction": null,
+          "median_split_abs_difference": null,
+          "rate_std_across_valid_blocks": 0.4991341984846218
+        },
+        {
+          "feature_id": "F08",
+          "valid_blocks": 838,
+          "blocks_with_hit": 66,
+          "median_opportunity": 2.0,
+          "split_usable_blocks": 0,
+          "median_joint_split_valid_fraction": null,
+          "median_split_abs_difference": null,
+          "rate_std_across_valid_blocks": 0.1768115987268684
+        },
+        {
+          "feature_id": "F09",
+          "valid_blocks": 838,
+          "blocks_with_hit": 37,
+          "median_opportunity": 2.0,
+          "split_usable_blocks": 0,
+          "median_joint_split_valid_fraction": null,
+          "median_split_abs_difference": null,
+          "rate_std_across_valid_blocks": 0.1388940042392482
+        },
+        {
+          "feature_id": "F10",
+          "valid_blocks": 838,
+          "blocks_with_hit": 102,
+          "median_opportunity": 2.0,
+          "split_usable_blocks": 0,
+          "median_joint_split_valid_fraction": null,
+          "median_split_abs_difference": null,
+          "rate_std_across_valid_blocks": 0.2313613508106055
+        },
+        {
+          "feature_id": "F11",
+          "valid_blocks": 834,
+          "blocks_with_hit": 14,
+          "median_opportunity": 14.0,
+          "split_usable_blocks": 0,
+          "median_joint_split_valid_fraction": null,
+          "median_split_abs_difference": null,
+          "rate_std_across_valid_blocks": 0.035492556819152296
+        },
+        {
+          "feature_id": "F12",
+          "valid_blocks": 384,
+          "blocks_with_hit": 325,
+          "median_opportunity": 0.0,
+          "split_usable_blocks": 0,
+          "median_joint_split_valid_fraction": null,
+          "median_split_abs_difference": null,
+          "rate_std_across_valid_blocks": 0.3699519302340925
+        },
+        {
+          "feature_id": "F13",
+          "valid_blocks": 838,
+          "blocks_with_hit": 282,
+          "median_opportunity": 2.0,
+          "split_usable_blocks": 0,
+          "median_joint_split_valid_fraction": null,
+          "median_split_abs_difference": null,
+          "rate_std_across_valid_blocks": 0.35419271409703207
+        },
+        {
+          "feature_id": "F14",
+          "valid_blocks": 838,
+          "blocks_with_hit": 107,
+          "median_opportunity": 2.0,
+          "split_usable_blocks": 0,
+          "median_joint_split_valid_fraction": null,
+          "median_split_abs_difference": null,
+          "rate_std_across_valid_blocks": 0.1910831666862486
+        },
+        {
+          "feature_id": "F15",
+          "valid_blocks": 838,
+          "blocks_with_hit": 35,
+          "median_opportunity": 2.0,
+          "split_usable_blocks": 0,
+          "median_joint_split_valid_fraction": null,
+          "median_split_abs_difference": null,
+          "rate_std_across_valid_blocks": 0.12249100385053208
+        },
+        {
+          "feature_id": "F16",
+          "valid_blocks": 832,
+          "blocks_with_hit": 31,
+          "median_opportunity": 2.0,
+          "split_usable_blocks": 0,
+          "median_joint_split_valid_fraction": null,
+          "median_split_abs_difference": null,
+          "rate_std_across_valid_blocks": 0.14194559012155264
+        },
+        {
+          "feature_id": "F17",
+          "valid_blocks": 437,
+          "blocks_with_hit": 8,
+          "median_opportunity": 1.0,
+          "split_usable_blocks": 0,
+          "median_joint_split_valid_fraction": null,
+          "median_split_abs_difference": null,
+          "rate_std_across_valid_blocks": 0.10314783331204162
+        },
+        {
+          "feature_id": "F18",
+          "valid_blocks": 838,
+          "blocks_with_hit": 111,
+          "median_opportunity": 2.0,
+          "split_usable_blocks": 0,
+          "median_joint_split_valid_fraction": null,
+          "median_split_abs_difference": null,
+          "rate_std_across_valid_blocks": 0.19302037997091948
+        }
+      ],
+      "embeddings": {
+        "cisr": {
+          "by_game_medians": {
+            "1": {
+              "split_distance_raw": null,
+              "split_distance_centered": null,
+              "reference_distance_raw": null,
+              "reference_distance_centered": null,
+              "discrimination_gain_raw": null,
+              "discrimination_gain_centered": null,
+              "ordered_distance_raw": null,
+              "ordered_distance_centered": null,
+              "resultant_norm": 1.0000000019542317
+            },
+            "2": {
+              "split_distance_raw": null,
+              "split_distance_centered": null,
+              "reference_distance_raw": null,
+              "reference_distance_centered": null,
+              "discrimination_gain_raw": null,
+              "discrimination_gain_centered": null,
+              "ordered_distance_raw": null,
+              "ordered_distance_centered": null,
+              "resultant_norm": 0.9999999988542825
+            }
+          },
+          "equal_game_mean_of_medians": {
+            "split_distance_raw": null,
+            "split_distance_centered": null,
+            "reference_distance_raw": null,
+            "reference_distance_centered": null,
+            "discrimination_gain_raw": null,
+            "discrimination_gain_centered": null,
+            "ordered_distance_raw": null,
+            "ordered_distance_centered": null,
+            "resultant_norm": 1.000000000404257
+          },
+          "reference_matched_blocks": 831,
+          "reference_counts_by_game": {
+            "1": 459,
+            "2": 372
+          },
+          "median_reference_log_words_gap": 0.07696104113612856,
+          "paired_reference_game_medians": {
+            "1": {
+              "split_distance_raw": null,
+              "split_distance_centered": null,
+              "reference_distance_raw": null,
+              "reference_distance_centered": null,
+              "discrimination_gain_raw": null,
+              "discrimination_gain_centered": null,
+              "ordered_distance_raw": null,
+              "ordered_distance_centered": null,
+              "resultant_norm": 1.0000000021490787
+            },
+            "2": {
+              "split_distance_raw": null,
+              "split_distance_centered": null,
+              "reference_distance_raw": null,
+              "reference_distance_centered": null,
+              "discrimination_gain_raw": null,
+              "discrimination_gain_centered": null,
+              "ordered_distance_raw": null,
+              "ordered_distance_centered": null,
+              "resultant_norm": 0.9999999988542825
+            }
+          },
+          "paired_reference_equal_game_macro": {
+            "split_distance_raw": null,
+            "split_distance_centered": null,
+            "reference_distance_raw": null,
+            "reference_distance_centered": null,
+            "discrimination_gain_raw": null,
+            "discrimination_gain_centered": null,
+            "ordered_distance_raw": null,
+            "ordered_distance_centered": null,
+            "resultant_norm": 1.0000000005016805
+          }
+        },
+        "styledistance": {
+          "by_game_medians": {
+            "1": {
+              "split_distance_raw": null,
+              "split_distance_centered": null,
+              "reference_distance_raw": null,
+              "reference_distance_centered": null,
+              "discrimination_gain_raw": null,
+              "discrimination_gain_centered": null,
+              "ordered_distance_raw": null,
+              "ordered_distance_centered": null,
+              "resultant_norm": 1.0000000032294754
+            },
+            "2": {
+              "split_distance_raw": null,
+              "split_distance_centered": null,
+              "reference_distance_raw": null,
+              "reference_distance_centered": null,
+              "discrimination_gain_raw": null,
+              "discrimination_gain_centered": null,
+              "ordered_distance_raw": null,
+              "ordered_distance_centered": null,
+              "resultant_norm": 0.9999999979641564
+            }
+          },
+          "equal_game_mean_of_medians": {
+            "split_distance_raw": null,
+            "split_distance_centered": null,
+            "reference_distance_raw": null,
+            "reference_distance_centered": null,
+            "discrimination_gain_raw": null,
+            "discrimination_gain_centered": null,
+            "ordered_distance_raw": null,
+            "ordered_distance_centered": null,
+            "resultant_norm": 1.000000000596816
+          },
+          "reference_matched_blocks": 831,
+          "reference_counts_by_game": {
+            "1": 459,
+            "2": 372
+          },
+          "median_reference_log_words_gap": 0.07696104113612856,
+          "paired_reference_game_medians": {
+            "1": {
+              "split_distance_raw": null,
+              "split_distance_centered": null,
+              "reference_distance_raw": null,
+              "reference_distance_centered": null,
+              "discrimination_gain_raw": null,
+              "discrimination_gain_centered": null,
+              "ordered_distance_raw": null,
+              "ordered_distance_centered": null,
+              "resultant_norm": 1.0000000033002086
+            },
+            "2": {
+              "split_distance_raw": null,
+              "split_distance_centered": null,
+              "reference_distance_raw": null,
+              "reference_distance_centered": null,
+              "discrimination_gain_raw": null,
+              "discrimination_gain_centered": null,
+              "ordered_distance_raw": null,
+              "ordered_distance_centered": null,
+              "resultant_norm": 0.9999999980274179
+            }
+          },
+          "paired_reference_equal_game_macro": {
+            "split_distance_raw": null,
+            "split_distance_centered": null,
+            "reference_distance_raw": null,
+            "reference_distance_centered": null,
+            "discrimination_gain_raw": null,
+            "discrimination_gain_centered": null,
+            "ordered_distance_raw": null,
+            "ordered_distance_centered": null,
+            "resultant_norm": 1.0000000006638132
+          }
+        }
+      }
+    },
+    "5": {
+      "cells": 311,
+      "by_game_counts": {
+        "1": 146,
+        "2": 165
+      },
+      "baseline": [
+        {
+          "feature_id": "F01",
+          "valid_blocks": 311,
+          "blocks_with_hit": 305,
+          "median_opportunity": 91.0,
+          "split_usable_blocks": 311,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.036541190575711986,
+          "rate_std_across_valid_blocks": 0.02902769601634643
+        },
+        {
+          "feature_id": "F02",
+          "valid_blocks": 311,
+          "blocks_with_hit": 166,
+          "median_opportunity": 91.0,
+          "split_usable_blocks": 311,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.008868544940986756,
+          "rate_std_across_valid_blocks": 0.013004094432616764
+        },
+        {
+          "feature_id": "F03",
+          "valid_blocks": 311,
+          "blocks_with_hit": 291,
+          "median_opportunity": 91.0,
+          "split_usable_blocks": 311,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.03127629376829698,
+          "rate_std_across_valid_blocks": 0.02428144660380914
+        },
+        {
+          "feature_id": "F04",
+          "valid_blocks": 311,
+          "blocks_with_hit": 260,
+          "median_opportunity": 91.0,
+          "split_usable_blocks": 311,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.021502971280762305,
+          "rate_std_across_valid_blocks": 0.01566563031344229
+        },
+        {
+          "feature_id": "F05",
+          "valid_blocks": 311,
+          "blocks_with_hit": 160,
+          "median_opportunity": 91.0,
+          "split_usable_blocks": 311,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.0053440140312645094,
+          "rate_std_across_valid_blocks": 0.010824292785773081
+        },
+        {
+          "feature_id": "F06",
+          "valid_blocks": 311,
+          "blocks_with_hit": 37,
+          "median_opportunity": 91.0,
+          "split_usable_blocks": 311,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.0,
+          "rate_std_across_valid_blocks": 0.0050932361522793975
+        },
+        {
+          "feature_id": "F07",
+          "valid_blocks": 60,
+          "blocks_with_hit": 31,
+          "median_opportunity": 0.0,
+          "split_usable_blocks": 8,
+          "median_joint_split_valid_fraction": 0.0,
+          "median_split_abs_difference": 0.0,
+          "rate_std_across_valid_blocks": 0.4876879188301055
+        },
+        {
+          "feature_id": "F08",
+          "valid_blocks": 311,
+          "blocks_with_hit": 64,
+          "median_opportunity": 9.0,
+          "split_usable_blocks": 311,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.0,
+          "rate_std_across_valid_blocks": 0.06059872182259985
+        },
+        {
+          "feature_id": "F09",
+          "valid_blocks": 311,
+          "blocks_with_hit": 43,
+          "median_opportunity": 9.0,
+          "split_usable_blocks": 311,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.0,
+          "rate_std_across_valid_blocks": 0.05357904693454245
+        },
+        {
+          "feature_id": "F10",
+          "valid_blocks": 311,
+          "blocks_with_hit": 131,
+          "median_opportunity": 9.0,
+          "split_usable_blocks": 311,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.0,
+          "rate_std_across_valid_blocks": 0.08004084770559876
+        },
+        {
+          "feature_id": "F11",
+          "valid_blocks": 311,
+          "blocks_with_hit": 32,
+          "median_opportunity": 91.0,
+          "split_usable_blocks": 311,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.0,
+          "rate_std_across_valid_blocks": 0.005226818900661483
+        },
+        {
+          "feature_id": "F12",
+          "valid_blocks": 289,
+          "blocks_with_hit": 280,
+          "median_opportunity": 3.0,
+          "split_usable_blocks": 226,
+          "median_joint_split_valid_fraction": 0.6,
+          "median_split_abs_difference": 0.1703174603174603,
+          "rate_std_across_valid_blocks": 0.2516238441913062
+        },
+        {
+          "feature_id": "F13",
+          "valid_blocks": 311,
+          "blocks_with_hit": 235,
+          "median_opportunity": 9.0,
+          "split_usable_blocks": 311,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.22869047619047617,
+          "rate_std_across_valid_blocks": 0.1487499160406396
+        },
+        {
+          "feature_id": "F14",
+          "valid_blocks": 311,
+          "blocks_with_hit": 88,
+          "median_opportunity": 9.0,
+          "split_usable_blocks": 311,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.0,
+          "rate_std_across_valid_blocks": 0.08034064538056708
+        },
+        {
+          "feature_id": "F15",
+          "valid_blocks": 311,
+          "blocks_with_hit": 54,
+          "median_opportunity": 9.0,
+          "split_usable_blocks": 311,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.0,
+          "rate_std_across_valid_blocks": 0.05524793428533467
+        },
+        {
+          "feature_id": "F16",
+          "valid_blocks": 311,
+          "blocks_with_hit": 46,
+          "median_opportunity": 8.0,
+          "split_usable_blocks": 311,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.0,
+          "rate_std_across_valid_blocks": 0.11105362472650238
+        },
+        {
+          "feature_id": "F17",
+          "valid_blocks": 299,
+          "blocks_with_hit": 19,
+          "median_opportunity": 5.0,
+          "split_usable_blocks": 259,
+          "median_joint_split_valid_fraction": 0.9,
+          "median_split_abs_difference": 0.0,
+          "rate_std_across_valid_blocks": 0.10115151648446759
+        },
+        {
+          "feature_id": "F18",
+          "valid_blocks": 311,
+          "blocks_with_hit": 180,
+          "median_opportunity": 9.0,
+          "split_usable_blocks": 311,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.1355555555555556,
+          "rate_std_across_valid_blocks": 0.10401031504752917
+        }
+      ],
+      "embeddings": {
+        "cisr": {
+          "by_game_medians": {
+            "1": {
+              "split_distance_raw": 0.3368359818816257,
+              "split_distance_centered": 0.4461155331912293,
+              "reference_distance_raw": 0.6852384632745572,
+              "reference_distance_centered": 0.8872487591994268,
+              "discrimination_gain_raw": 0.27403410583834337,
+              "discrimination_gain_centered": 0.35273031046556397,
+              "ordered_distance_raw": 0.324057260957876,
+              "ordered_distance_centered": 0.44322785670419396,
+              "resultant_norm": 0.7368042559316672
+            },
+            "2": {
+              "split_distance_raw": 0.3484068339003528,
+              "split_distance_centered": 0.5855083178107271,
+              "reference_distance_raw": 0.6430041458310242,
+              "reference_distance_centered": 0.9972242117743308,
+              "discrimination_gain_raw": 0.2809090430099482,
+              "discrimination_gain_centered": 0.400181748870891,
+              "ordered_distance_raw": 0.3193595700051899,
+              "ordered_distance_centered": 0.547708882182458,
+              "resultant_norm": 0.7284606613876154
+            }
+          },
+          "equal_game_mean_of_medians": {
+            "split_distance_raw": 0.34262140789098927,
+            "split_distance_centered": 0.5158119255009782,
+            "reference_distance_raw": 0.6641213045527907,
+            "reference_distance_centered": 0.9422364854868788,
+            "discrimination_gain_raw": 0.2774715744241458,
+            "discrimination_gain_centered": 0.37645602966822744,
+            "ordered_distance_raw": 0.32170841548153295,
+            "ordered_distance_centered": 0.49546836944332595,
+            "resultant_norm": 0.7326324586596413
+          },
+          "reference_matched_blocks": 308,
+          "reference_counts_by_game": {
+            "1": 145,
+            "2": 163
+          },
+          "median_reference_log_words_gap": 0.0681126616115808,
+          "paired_reference_game_medians": {
+            "1": {
+              "split_distance_raw": 0.3372873732722914,
+              "split_distance_centered": 0.4474335795104619,
+              "reference_distance_raw": 0.6852384632745572,
+              "reference_distance_centered": 0.8872487591994268,
+              "discrimination_gain_raw": 0.27403410583834337,
+              "discrimination_gain_centered": 0.35273031046556397,
+              "ordered_distance_raw": 0.3208407177649668,
+              "ordered_distance_centered": 0.43565808569437536,
+              "resultant_norm": 0.7359736128621254
+            },
+            "2": {
+              "split_distance_raw": 0.3484068339003528,
+              "split_distance_centered": 0.5751078851591851,
+              "reference_distance_raw": 0.6430041458310242,
+              "reference_distance_centered": 0.9972242117743308,
+              "discrimination_gain_raw": 0.2809090430099482,
+              "discrimination_gain_centered": 0.400181748870891,
+              "ordered_distance_raw": 0.3182411666578643,
+              "ordered_distance_centered": 0.5473675092398146,
+              "resultant_norm": 0.7284606613876154
+            }
+          },
+          "paired_reference_equal_game_macro": {
+            "split_distance_raw": 0.3428471035863221,
+            "split_distance_centered": 0.5112707323348236,
+            "reference_distance_raw": 0.6641213045527907,
+            "reference_distance_centered": 0.9422364854868788,
+            "discrimination_gain_raw": 0.2774715744241458,
+            "discrimination_gain_centered": 0.37645602966822744,
+            "ordered_distance_raw": 0.31954094221141555,
+            "ordered_distance_centered": 0.491512797467095,
+            "resultant_norm": 0.7322171371248705
+          }
+        },
+        "styledistance": {
+          "by_game_medians": {
+            "1": {
+              "split_distance_raw": 0.09164816015357172,
+              "split_distance_centered": 0.5581617302907378,
+              "reference_distance_raw": 0.1396188827767393,
+              "reference_distance_centered": 0.8495329813221382,
+              "discrimination_gain_raw": 0.042936928387321244,
+              "discrimination_gain_centered": 0.2648365023763247,
+              "ordered_distance_raw": 0.09081809799531754,
+              "ordered_distance_centered": 0.5530886282216462,
+              "resultant_norm": 0.9180003327038835
+            },
+            "2": {
+              "split_distance_raw": 0.0985279279451403,
+              "split_distance_centered": 0.6851391515152451,
+              "reference_distance_raw": 0.1344648417845768,
+              "reference_distance_centered": 0.9839570730740981,
+              "discrimination_gain_raw": 0.041687995874779685,
+              "discrimination_gain_centered": 0.29962080440736194,
+              "ordered_distance_raw": 0.08514234536754528,
+              "ordered_distance_centered": 0.6846283568455838,
+              "resultant_norm": 0.9107291067397746
+            }
+          },
+          "equal_game_mean_of_medians": {
+            "split_distance_raw": 0.095088044049356,
+            "split_distance_centered": 0.6216504409029915,
+            "reference_distance_raw": 0.13704186228065807,
+            "reference_distance_centered": 0.9167450271981181,
+            "discrimination_gain_raw": 0.042312462131050464,
+            "discrimination_gain_centered": 0.28222865339184333,
+            "ordered_distance_raw": 0.08798022168143141,
+            "ordered_distance_centered": 0.6188584925336149,
+            "resultant_norm": 0.914364719721829
+          },
+          "reference_matched_blocks": 308,
+          "reference_counts_by_game": {
+            "1": 145,
+            "2": 163
+          },
+          "median_reference_log_words_gap": 0.0681126616115808,
+          "paired_reference_game_medians": {
+            "1": {
+              "split_distance_raw": 0.09166452338436303,
+              "split_distance_centered": 0.5564388429138051,
+              "reference_distance_raw": 0.1396188827767393,
+              "reference_distance_centered": 0.8495329813221382,
+              "discrimination_gain_raw": 0.042936928387321244,
+              "discrimination_gain_centered": 0.2648365023763247,
+              "ordered_distance_raw": 0.09088995994466265,
+              "ordered_distance_centered": 0.5555613772145587,
+              "resultant_norm": 0.917986634887628
+            },
+            "2": {
+              "split_distance_raw": 0.0985279279451403,
+              "split_distance_centered": 0.6851391515152451,
+              "reference_distance_raw": 0.1344648417845768,
+              "reference_distance_centered": 0.9839570730740981,
+              "discrimination_gain_raw": 0.041687995874779685,
+              "discrimination_gain_centered": 0.29962080440736194,
+              "ordered_distance_raw": 0.08514234536754528,
+              "ordered_distance_centered": 0.6846283568455838,
+              "resultant_norm": 0.9107291067397746
+            }
+          },
+          "paired_reference_equal_game_macro": {
+            "split_distance_raw": 0.09509622566475166,
+            "split_distance_centered": 0.6207889972145251,
+            "reference_distance_raw": 0.13704186228065807,
+            "reference_distance_centered": 0.9167450271981181,
+            "discrimination_gain_raw": 0.042312462131050464,
+            "discrimination_gain_centered": 0.28222865339184333,
+            "ordered_distance_raw": 0.08801615265610396,
+            "ordered_distance_centered": 0.6200948670300712,
+            "resultant_norm": 0.9143578708137012
+          }
+        }
+      }
+    },
+    "10": {
+      "cells": 161,
+      "by_game_counts": {
+        "1": 66,
+        "2": 95
+      },
+      "baseline": [
+        {
+          "feature_id": "F01",
+          "valid_blocks": 161,
+          "blocks_with_hit": 161,
+          "median_opportunity": 164.0,
+          "split_usable_blocks": 161,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.026043487868526338,
+          "rate_std_across_valid_blocks": 0.023164409751576798
+        },
+        {
+          "feature_id": "F02",
+          "valid_blocks": 161,
+          "blocks_with_hit": 117,
+          "median_opportunity": 164.0,
+          "split_usable_blocks": 161,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.0118013115832375,
+          "rate_std_across_valid_blocks": 0.010734737621014604
+        },
+        {
+          "feature_id": "F03",
+          "valid_blocks": 161,
+          "blocks_with_hit": 160,
+          "median_opportunity": 164.0,
+          "split_usable_blocks": 161,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.0226879307187146,
+          "rate_std_across_valid_blocks": 0.02002588678047281
+        },
+        {
+          "feature_id": "F04",
+          "valid_blocks": 161,
+          "blocks_with_hit": 155,
+          "median_opportunity": 164.0,
+          "split_usable_blocks": 161,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.016737618800358237,
+          "rate_std_across_valid_blocks": 0.014108683327472237
+        },
+        {
+          "feature_id": "F05",
+          "valid_blocks": 161,
+          "blocks_with_hit": 109,
+          "median_opportunity": 164.0,
+          "split_usable_blocks": 161,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.009431798637617266,
+          "rate_std_across_valid_blocks": 0.007949169236845667
+        },
+        {
+          "feature_id": "F06",
+          "valid_blocks": 161,
+          "blocks_with_hit": 33,
+          "median_opportunity": 164.0,
+          "split_usable_blocks": 161,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.0,
+          "rate_std_across_valid_blocks": 0.0037093228397837687
+        },
+        {
+          "feature_id": "F07",
+          "valid_blocks": 49,
+          "blocks_with_hit": 24,
+          "median_opportunity": 0.0,
+          "split_usable_blocks": 14,
+          "median_joint_split_valid_fraction": 0.0,
+          "median_split_abs_difference": 0.6747491638795986,
+          "rate_std_across_valid_blocks": 0.449314449442956
+        },
+        {
+          "feature_id": "F08",
+          "valid_blocks": 161,
+          "blocks_with_hit": 45,
+          "median_opportunity": 16.0,
+          "split_usable_blocks": 161,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.0,
+          "rate_std_across_valid_blocks": 0.0412097268170529
+        },
+        {
+          "feature_id": "F09",
+          "valid_blocks": 161,
+          "blocks_with_hit": 32,
+          "median_opportunity": 16.0,
+          "split_usable_blocks": 161,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.0,
+          "rate_std_across_valid_blocks": 0.04130179897524199
+        },
+        {
+          "feature_id": "F10",
+          "valid_blocks": 161,
+          "blocks_with_hit": 96,
+          "median_opportunity": 16.0,
+          "split_usable_blocks": 161,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.08573774136080639,
+          "rate_std_across_valid_blocks": 0.0627494474619483
+        },
+        {
+          "feature_id": "F11",
+          "valid_blocks": 161,
+          "blocks_with_hit": 38,
+          "median_opportunity": 164.0,
+          "split_usable_blocks": 161,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.0,
+          "rate_std_across_valid_blocks": 0.005856802496858413
+        },
+        {
+          "feature_id": "F12",
+          "valid_blocks": 159,
+          "blocks_with_hit": 157,
+          "median_opportunity": 6.0,
+          "split_usable_blocks": 154,
+          "median_joint_split_valid_fraction": 0.9666666666666667,
+          "median_split_abs_difference": 0.20944444444444446,
+          "rate_std_across_valid_blocks": 0.19884109293060037
+        },
+        {
+          "feature_id": "F13",
+          "valid_blocks": 161,
+          "blocks_with_hit": 147,
+          "median_opportunity": 16.0,
+          "split_usable_blocks": 161,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.1505952380952381,
+          "rate_std_across_valid_blocks": 0.09862575738956468
+        },
+        {
+          "feature_id": "F14",
+          "valid_blocks": 161,
+          "blocks_with_hit": 63,
+          "median_opportunity": 16.0,
+          "split_usable_blocks": 161,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.0,
+          "rate_std_across_valid_blocks": 0.06676118418971742
+        },
+        {
+          "feature_id": "F15",
+          "valid_blocks": 161,
+          "blocks_with_hit": 32,
+          "median_opportunity": 16.0,
+          "split_usable_blocks": 161,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.0,
+          "rate_std_across_valid_blocks": 0.03899388403665388
+        },
+        {
+          "feature_id": "F16",
+          "valid_blocks": 161,
+          "blocks_with_hit": 46,
+          "median_opportunity": 16.0,
+          "split_usable_blocks": 161,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.0,
+          "rate_std_across_valid_blocks": 0.11380945905907539
+        },
+        {
+          "feature_id": "F17",
+          "valid_blocks": 160,
+          "blocks_with_hit": 17,
+          "median_opportunity": 8.0,
+          "split_usable_blocks": 160,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.0,
+          "rate_std_across_valid_blocks": 0.10548694310567899
+        },
+        {
+          "feature_id": "F18",
+          "valid_blocks": 161,
+          "blocks_with_hit": 121,
+          "median_opportunity": 16.0,
+          "split_usable_blocks": 161,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.11401034151034152,
+          "rate_std_across_valid_blocks": 0.08474263318818817
+        }
+      ],
+      "embeddings": {
+        "cisr": {
+          "by_game_medians": {
+            "1": {
+              "split_distance_raw": 0.2366299603583506,
+              "split_distance_centered": 0.31112618495364747,
+              "reference_distance_raw": 0.4794659108674787,
+              "reference_distance_centered": 0.699527030487043,
+              "discrimination_gain_raw": 0.1821913555772129,
+              "discrimination_gain_centered": 0.2752120298153335,
+              "ordered_distance_raw": 0.2582970596593894,
+              "ordered_distance_centered": 0.39041240466538385,
+              "resultant_norm": 0.6475063248823767
+            },
+            "2": {
+              "split_distance_raw": 0.20885929549956217,
+              "split_distance_centered": 0.3994819788855834,
+              "reference_distance_raw": 0.5278465044316566,
+              "reference_distance_centered": 0.938591865461728,
+              "discrimination_gain_raw": 0.24654255050804738,
+              "discrimination_gain_centered": 0.5155503628792174,
+              "ordered_distance_raw": 0.20723424809713675,
+              "ordered_distance_centered": 0.38981888079704563,
+              "resultant_norm": 0.6774156157280689
+            }
+          },
+          "equal_game_mean_of_medians": {
+            "split_distance_raw": 0.22274462792895638,
+            "split_distance_centered": 0.35530408191961543,
+            "reference_distance_raw": 0.5036562076495676,
+            "reference_distance_centered": 0.8190594479743856,
+            "discrimination_gain_raw": 0.21436695304263015,
+            "discrimination_gain_centered": 0.3953811963472754,
+            "ordered_distance_raw": 0.2327656538782631,
+            "ordered_distance_centered": 0.39011564273121474,
+            "resultant_norm": 0.6624609703052228
+          },
+          "reference_matched_blocks": 157,
+          "reference_counts_by_game": {
+            "1": 64,
+            "2": 93
+          },
+          "median_reference_log_words_gap": 0.10071397560183071,
+          "paired_reference_game_medians": {
+            "1": {
+              "split_distance_raw": 0.2366299603583506,
+              "split_distance_centered": 0.31112618495364747,
+              "reference_distance_raw": 0.4794659108674787,
+              "reference_distance_centered": 0.699527030487043,
+              "discrimination_gain_raw": 0.1821913555772129,
+              "discrimination_gain_centered": 0.2752120298153335,
+              "ordered_distance_raw": 0.25322054125038285,
+              "ordered_distance_centered": 0.38060558302764236,
+              "resultant_norm": 0.6475063248823767
+            },
+            "2": {
+              "split_distance_raw": 0.20885929549956217,
+              "split_distance_centered": 0.41371936631595946,
+              "reference_distance_raw": 0.5278465044316566,
+              "reference_distance_centered": 0.938591865461728,
+              "discrimination_gain_raw": 0.24654255050804738,
+              "discrimination_gain_centered": 0.5155503628792174,
+              "ordered_distance_raw": 0.20723424809713675,
+              "ordered_distance_centered": 0.38981888079704563,
+              "resultant_norm": 0.6774156157280689
+            }
+          },
+          "paired_reference_equal_game_macro": {
+            "split_distance_raw": 0.22274462792895638,
+            "split_distance_centered": 0.36242277563480346,
+            "reference_distance_raw": 0.5036562076495676,
+            "reference_distance_centered": 0.8190594479743856,
+            "discrimination_gain_raw": 0.21436695304263015,
+            "discrimination_gain_centered": 0.3953811963472754,
+            "ordered_distance_raw": 0.2302273946737598,
+            "ordered_distance_centered": 0.385212231912344,
+            "resultant_norm": 0.6624609703052228
+          }
+        },
+        "styledistance": {
+          "by_game_medians": {
+            "1": {
+              "split_distance_raw": 0.051549471904069805,
+              "split_distance_centered": 0.43639502407875824,
+              "reference_distance_raw": 0.07270722660573578,
+              "reference_distance_centered": 0.6642281787261333,
+              "discrimination_gain_raw": 0.02063019828975039,
+              "discrimination_gain_centered": 0.2129345597409054,
+              "ordered_distance_raw": 0.05487997796426197,
+              "ordered_distance_centered": 0.4812412261524573,
+              "resultant_norm": 0.8979184074138709
+            },
+            "2": {
+              "split_distance_raw": 0.04894266894118469,
+              "split_distance_centered": 0.5049472392986293,
+              "reference_distance_raw": 0.08523864345815747,
+              "reference_distance_centered": 0.8885084498764005,
+              "discrimination_gain_raw": 0.03579269815481497,
+              "discrimination_gain_centered": 0.3596725385011002,
+              "ordered_distance_raw": 0.04822007730467226,
+              "ordered_distance_centered": 0.49777371780679014,
+              "resultant_norm": 0.9015580200095722
+            }
+          },
+          "equal_game_mean_of_medians": {
+            "split_distance_raw": 0.05024607042262724,
+            "split_distance_centered": 0.4706711316886938,
+            "reference_distance_raw": 0.07897293503194663,
+            "reference_distance_centered": 0.776368314301267,
+            "discrimination_gain_raw": 0.02821144822228268,
+            "discrimination_gain_centered": 0.2863035491210028,
+            "ordered_distance_raw": 0.051550027634467116,
+            "ordered_distance_centered": 0.48950747197962374,
+            "resultant_norm": 0.8997382137117216
+          },
+          "reference_matched_blocks": 157,
+          "reference_counts_by_game": {
+            "1": 64,
+            "2": 93
+          },
+          "median_reference_log_words_gap": 0.10071397560183071,
+          "paired_reference_game_medians": {
+            "1": {
+              "split_distance_raw": 0.051549471904069805,
+              "split_distance_centered": 0.43570763347868063,
+              "reference_distance_raw": 0.07270722660573578,
+              "reference_distance_centered": 0.6642281787261333,
+              "discrimination_gain_raw": 0.02063019828975039,
+              "discrimination_gain_centered": 0.2129345597409054,
+              "ordered_distance_raw": 0.05487997796426197,
+              "ordered_distance_centered": 0.46769190722922904,
+              "resultant_norm": 0.8979184074138709
+            },
+            "2": {
+              "split_distance_raw": 0.048210509056733804,
+              "split_distance_centered": 0.5049472392986293,
+              "reference_distance_raw": 0.08523864345815747,
+              "reference_distance_centered": 0.8885084498764005,
+              "discrimination_gain_raw": 0.03579269815481497,
+              "discrimination_gain_centered": 0.3596725385011002,
+              "ordered_distance_raw": 0.04822007730467226,
+              "ordered_distance_centered": 0.49611130482967425,
+              "resultant_norm": 0.9030515843326463
+            }
+          },
+          "paired_reference_equal_game_macro": {
+            "split_distance_raw": 0.0498799904804018,
+            "split_distance_centered": 0.47032743638865493,
+            "reference_distance_raw": 0.07897293503194663,
+            "reference_distance_centered": 0.776368314301267,
+            "discrimination_gain_raw": 0.02821144822228268,
+            "discrimination_gain_centered": 0.2863035491210028,
+            "ordered_distance_raw": 0.051550027634467116,
+            "ordered_distance_centered": 0.48190160602945165,
+            "resultant_norm": 0.9004849958732586
+          }
+        }
+      }
+    },
+    "20": {
+      "cells": 74,
+      "by_game_counts": {
+        "1": 27,
+        "2": 47
+      },
+      "baseline": [
+        {
+          "feature_id": "F01",
+          "valid_blocks": 74,
+          "blocks_with_hit": 74,
+          "median_opportunity": 330.0,
+          "split_usable_blocks": 74,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.018884395382259243,
+          "rate_std_across_valid_blocks": 0.02017101169478395
+        },
+        {
+          "feature_id": "F02",
+          "valid_blocks": 74,
+          "blocks_with_hit": 69,
+          "median_opportunity": 330.0,
+          "split_usable_blocks": 74,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.00924519486513736,
+          "rate_std_across_valid_blocks": 0.007758141053576687
+        },
+        {
+          "feature_id": "F03",
+          "valid_blocks": 74,
+          "blocks_with_hit": 73,
+          "median_opportunity": 330.0,
+          "split_usable_blocks": 74,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.015477417309568451,
+          "rate_std_across_valid_blocks": 0.016253017712893707
+        },
+        {
+          "feature_id": "F04",
+          "valid_blocks": 74,
+          "blocks_with_hit": 74,
+          "median_opportunity": 330.0,
+          "split_usable_blocks": 74,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.013732308713144778,
+          "rate_std_across_valid_blocks": 0.010225012896427878
+        },
+        {
+          "feature_id": "F05",
+          "valid_blocks": 74,
+          "blocks_with_hit": 60,
+          "median_opportunity": 330.0,
+          "split_usable_blocks": 74,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.007727205237047629,
+          "rate_std_across_valid_blocks": 0.005539039582650684
+        },
+        {
+          "feature_id": "F06",
+          "valid_blocks": 74,
+          "blocks_with_hit": 28,
+          "median_opportunity": 330.0,
+          "split_usable_blocks": 74,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.0,
+          "rate_std_across_valid_blocks": 0.00329842212430107
+        },
+        {
+          "feature_id": "F07",
+          "valid_blocks": 33,
+          "blocks_with_hit": 19,
+          "median_opportunity": 0.0,
+          "split_usable_blocks": 14,
+          "median_joint_split_valid_fraction": 0.0,
+          "median_split_abs_difference": 0.63,
+          "rate_std_across_valid_blocks": 0.4259225988345054
+        },
+        {
+          "feature_id": "F08",
+          "valid_blocks": 74,
+          "blocks_with_hit": 28,
+          "median_opportunity": 32.0,
+          "split_usable_blocks": 74,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.0,
+          "rate_std_across_valid_blocks": 0.023825057419417428
+        },
+        {
+          "feature_id": "F09",
+          "valid_blocks": 74,
+          "blocks_with_hit": 24,
+          "median_opportunity": 32.0,
+          "split_usable_blocks": 74,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.0,
+          "rate_std_across_valid_blocks": 0.024119747810859606
+        },
+        {
+          "feature_id": "F10",
+          "valid_blocks": 74,
+          "blocks_with_hit": 62,
+          "median_opportunity": 32.0,
+          "split_usable_blocks": 74,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.06995943598884774,
+          "rate_std_across_valid_blocks": 0.04873267117360498
+        },
+        {
+          "feature_id": "F11",
+          "valid_blocks": 74,
+          "blocks_with_hit": 24,
+          "median_opportunity": 330.0,
+          "split_usable_blocks": 74,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.0,
+          "rate_std_across_valid_blocks": 0.003735096308208371
+        },
+        {
+          "feature_id": "F12",
+          "valid_blocks": 74,
+          "blocks_with_hit": 74,
+          "median_opportunity": 13.0,
+          "split_usable_blocks": 74,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.15976447035077063,
+          "rate_std_across_valid_blocks": 0.13329217078122527
+        },
+        {
+          "feature_id": "F13",
+          "valid_blocks": 74,
+          "blocks_with_hit": 74,
+          "median_opportunity": 32.0,
+          "split_usable_blocks": 74,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.09674402122931533,
+          "rate_std_across_valid_blocks": 0.08633213579107026
+        },
+        {
+          "feature_id": "F14",
+          "valid_blocks": 74,
+          "blocks_with_hit": 35,
+          "median_opportunity": 32.0,
+          "split_usable_blocks": 74,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.0,
+          "rate_std_across_valid_blocks": 0.04604342379775542
+        },
+        {
+          "feature_id": "F15",
+          "valid_blocks": 74,
+          "blocks_with_hit": 23,
+          "median_opportunity": 32.0,
+          "split_usable_blocks": 74,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.0,
+          "rate_std_across_valid_blocks": 0.026041000073007418
+        },
+        {
+          "feature_id": "F16",
+          "valid_blocks": 74,
+          "blocks_with_hit": 28,
+          "median_opportunity": 31.0,
+          "split_usable_blocks": 74,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.0,
+          "rate_std_across_valid_blocks": 0.041894306930373375
+        },
+        {
+          "feature_id": "F17",
+          "valid_blocks": 73,
+          "blocks_with_hit": 10,
+          "median_opportunity": 16.5,
+          "split_usable_blocks": 73,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.0,
+          "rate_std_across_valid_blocks": 0.062138680011467454
+        },
+        {
+          "feature_id": "F18",
+          "valid_blocks": 74,
+          "blocks_with_hit": 64,
+          "median_opportunity": 32.0,
+          "split_usable_blocks": 74,
+          "median_joint_split_valid_fraction": 1.0,
+          "median_split_abs_difference": 0.0771534252783978,
+          "rate_std_across_valid_blocks": 0.06843102291014767
+        }
+      ],
+      "embeddings": {
+        "cisr": {
+          "by_game_medians": {
+            "1": {
+              "split_distance_raw": 0.14974018905296232,
+              "split_distance_centered": 0.20931446645789334,
+              "reference_distance_raw": 0.4865475397844327,
+              "reference_distance_centered": 0.8778000659972744,
+              "discrimination_gain_raw": 0.38007103670789877,
+              "discrimination_gain_centered": 0.7666320705099331,
+              "ordered_distance_raw": 0.15039374876673695,
+              "ordered_distance_centered": 0.26265319276263255,
+              "resultant_norm": 0.6133810464168006
+            },
+            "2": {
+              "split_distance_raw": 0.11829381034980828,
+              "split_distance_centered": 0.255068206521559,
+              "reference_distance_raw": 0.47519971271805495,
+              "reference_distance_centered": 0.9322930796856361,
+              "discrimination_gain_raw": 0.32639460784941854,
+              "discrimination_gain_centered": 0.6724184724104281,
+              "ordered_distance_raw": 0.11393391545642595,
+              "ordered_distance_centered": 0.21642509911587193,
+              "resultant_norm": 0.6525947795773932
+            }
+          },
+          "equal_game_mean_of_medians": {
+            "split_distance_raw": 0.1340169997013853,
+            "split_distance_centered": 0.23219133648972617,
+            "reference_distance_raw": 0.48087362625124386,
+            "reference_distance_centered": 0.9050465728414553,
+            "discrimination_gain_raw": 0.35323282227865865,
+            "discrimination_gain_centered": 0.7195252714601805,
+            "ordered_distance_raw": 0.13216383211158145,
+            "ordered_distance_centered": 0.23953914593925224,
+            "resultant_norm": 0.6329879129970969
+          },
+          "reference_matched_blocks": 69,
+          "reference_counts_by_game": {
+            "1": 25,
+            "2": 44
+          },
+          "median_reference_log_words_gap": 0.11419236752565487,
+          "paired_reference_game_medians": {
+            "1": {
+              "split_distance_raw": 0.14923360124927199,
+              "split_distance_centered": 0.20525448099914514,
+              "reference_distance_raw": 0.4865475397844327,
+              "reference_distance_centered": 0.8778000659972744,
+              "discrimination_gain_raw": 0.38007103670789877,
+              "discrimination_gain_centered": 0.7666320705099331,
+              "ordered_distance_raw": 0.15017944330214528,
+              "ordered_distance_centered": 0.23842695421795357,
+              "resultant_norm": 0.6177174827652482
+            },
+            "2": {
+              "split_distance_raw": 0.11866532447981921,
+              "split_distance_centered": 0.25334575526720315,
+              "reference_distance_raw": 0.47519971271805495,
+              "reference_distance_centered": 0.9322930796856361,
+              "discrimination_gain_raw": 0.32639460784941854,
+              "discrimination_gain_centered": 0.6724184724104281,
+              "ordered_distance_raw": 0.11785735987928275,
+              "ordered_distance_centered": 0.2134424401800139,
+              "resultant_norm": 0.6492834104687843
+            }
+          },
+          "paired_reference_equal_game_macro": {
+            "split_distance_raw": 0.1339494628645456,
+            "split_distance_centered": 0.22930011813317414,
+            "reference_distance_raw": 0.48087362625124386,
+            "reference_distance_centered": 0.9050465728414553,
+            "discrimination_gain_raw": 0.35323282227865865,
+            "discrimination_gain_centered": 0.7195252714601805,
+            "ordered_distance_raw": 0.13401840159071401,
+            "ordered_distance_centered": 0.22593469719898374,
+            "resultant_norm": 0.6335004466170162
+          }
+        },
+        "styledistance": {
+          "by_game_medians": {
+            "1": {
+              "split_distance_raw": 0.02619464904968041,
+              "split_distance_centered": 0.2645418797305438,
+              "reference_distance_raw": 0.06631574007252032,
+              "reference_distance_centered": 0.8427104320602596,
+              "discrimination_gain_raw": 0.050239543218449284,
+              "discrimination_gain_centered": 0.5998240440209728,
+              "ordered_distance_raw": 0.03169799904909776,
+              "ordered_distance_centered": 0.36501237910383466,
+              "resultant_norm": 0.8906937892842263
+            },
+            "2": {
+              "split_distance_raw": 0.02561001056997356,
+              "split_distance_centered": 0.34646048945480135,
+              "reference_distance_raw": 0.06550846175246243,
+              "reference_distance_centered": 0.9021701330297949,
+              "discrimination_gain_raw": 0.037397496268930686,
+              "discrimination_gain_centered": 0.5700386401139987,
+              "ordered_distance_raw": 0.025073607797997832,
+              "ordered_distance_centered": 0.3266251170529131,
+              "resultant_norm": 0.8958047653558924
+            }
+          },
+          "equal_game_mean_of_medians": {
+            "split_distance_raw": 0.025902329809826985,
+            "split_distance_centered": 0.3055011845926726,
+            "reference_distance_raw": 0.06591210091249138,
+            "reference_distance_centered": 0.8724402825450273,
+            "discrimination_gain_raw": 0.043818519743689985,
+            "discrimination_gain_centered": 0.5849313420674858,
+            "ordered_distance_raw": 0.028385803423547795,
+            "ordered_distance_centered": 0.34581874807837387,
+            "resultant_norm": 0.8932492773200593
+          },
+          "reference_matched_blocks": 69,
+          "reference_counts_by_game": {
+            "1": 25,
+            "2": 44
+          },
+          "median_reference_log_words_gap": 0.11419236752565487,
+          "paired_reference_game_medians": {
+            "1": {
+              "split_distance_raw": 0.025931869839727246,
+              "split_distance_centered": 0.25415737414391687,
+              "reference_distance_raw": 0.06631574007252032,
+              "reference_distance_centered": 0.8427104320602596,
+              "discrimination_gain_raw": 0.050239543218449284,
+              "discrimination_gain_centered": 0.5998240440209728,
+              "ordered_distance_raw": 0.03169799904909776,
+              "ordered_distance_centered": 0.36501237910383466,
+              "resultant_norm": 0.891859545549694
+            },
+            "2": {
+              "split_distance_raw": 0.025712619347802064,
+              "split_distance_centered": 0.33586932703742645,
+              "reference_distance_raw": 0.06550846175246243,
+              "reference_distance_centered": 0.9021701330297949,
+              "discrimination_gain_raw": 0.037397496268930686,
+              "discrimination_gain_centered": 0.5700386401139987,
+              "ordered_distance_raw": 0.025769816993045258,
+              "ordered_distance_centered": 0.3184866318556239,
+              "resultant_norm": 0.8956458409439827
+            }
+          },
+          "paired_reference_equal_game_macro": {
+            "split_distance_raw": 0.025822244593764657,
+            "split_distance_centered": 0.2950133505906717,
+            "reference_distance_raw": 0.06591210091249138,
+            "reference_distance_centered": 0.8724402825450273,
+            "discrimination_gain_raw": 0.043818519743689985,
+            "discrimination_gain_centered": 0.5849313420674858,
+            "ordered_distance_raw": 0.028733908021071508,
+            "ordered_distance_centered": 0.34174950547972927,
+            "resultant_norm": 0.8937526932468384
+          }
+        }
+      }
+    }
+  },
+  "matched_cohorts": {
+    "cells_ge_5": {
+      "1": {
+        "cells": 311,
+        "by_game_counts": {
+          "1": 146,
+          "2": 165
+        },
+        "baseline": [
+          {
+            "feature_id": "F01",
+            "valid_blocks": 310,
+            "blocks_with_hit": 199,
+            "median_opportunity": 16.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.08734415378680298
+          },
+          {
+            "feature_id": "F02",
+            "valid_blocks": 310,
+            "blocks_with_hit": 55,
+            "median_opportunity": 16.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.030866200338993083
+          },
+          {
+            "feature_id": "F03",
+            "valid_blocks": 310,
+            "blocks_with_hit": 168,
+            "median_opportunity": 16.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.06641268112093657
+          },
+          {
+            "feature_id": "F04",
+            "valid_blocks": 310,
+            "blocks_with_hit": 102,
+            "median_opportunity": 16.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.036498795503462994
+          },
+          {
+            "feature_id": "F05",
+            "valid_blocks": 310,
+            "blocks_with_hit": 43,
+            "median_opportunity": 16.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.02185801162645812
+          },
+          {
+            "feature_id": "F06",
+            "valid_blocks": 310,
+            "blocks_with_hit": 5,
+            "median_opportunity": 16.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.057390290379248234
+          },
+          {
+            "feature_id": "F07",
+            "valid_blocks": 15,
+            "blocks_with_hit": 8,
+            "median_opportunity": 0.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.4988876515698588
+          },
+          {
+            "feature_id": "F08",
+            "valid_blocks": 311,
+            "blocks_with_hit": 23,
+            "median_opportunity": 2.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.16370480285293568
+          },
+          {
+            "feature_id": "F09",
+            "valid_blocks": 311,
+            "blocks_with_hit": 6,
+            "median_opportunity": 2.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.103592106732778
+          },
+          {
+            "feature_id": "F10",
+            "valid_blocks": 311,
+            "blocks_with_hit": 43,
+            "median_opportunity": 2.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.2380810480083818
+          },
+          {
+            "feature_id": "F11",
+            "valid_blocks": 310,
+            "blocks_with_hit": 5,
+            "median_opportunity": 16.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.009683971796055148
+          },
+          {
+            "feature_id": "F12",
+            "valid_blocks": 143,
+            "blocks_with_hit": 125,
+            "median_opportunity": 0.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.34098411181743166
+          },
+          {
+            "feature_id": "F13",
+            "valid_blocks": 311,
+            "blocks_with_hit": 114,
+            "median_opportunity": 2.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.3657110340548722
+          },
+          {
+            "feature_id": "F14",
+            "valid_blocks": 311,
+            "blocks_with_hit": 46,
+            "median_opportunity": 2.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.18407045176429293
+          },
+          {
+            "feature_id": "F15",
+            "valid_blocks": 311,
+            "blocks_with_hit": 20,
+            "median_opportunity": 2.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.15205131296046373
+          },
+          {
+            "feature_id": "F16",
+            "valid_blocks": 309,
+            "blocks_with_hit": 15,
+            "median_opportunity": 2.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.14202497974837955
+          },
+          {
+            "feature_id": "F17",
+            "valid_blocks": 167,
+            "blocks_with_hit": 5,
+            "median_opportunity": 1.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.12455377702799202
+          },
+          {
+            "feature_id": "F18",
+            "valid_blocks": 311,
+            "blocks_with_hit": 47,
+            "median_opportunity": 2.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.2056538809737558
+          }
+        ],
+        "embeddings": {
+          "cisr": {
+            "by_game_medians": {
+              "1": {
+                "split_distance_raw": null,
+                "split_distance_centered": null,
+                "reference_distance_raw": null,
+                "reference_distance_centered": null,
+                "discrimination_gain_raw": null,
+                "discrimination_gain_centered": null,
+                "ordered_distance_raw": null,
+                "ordered_distance_centered": null,
+                "resultant_norm": 1.0000000009643535
+              },
+              "2": {
+                "split_distance_raw": null,
+                "split_distance_centered": null,
+                "reference_distance_raw": null,
+                "reference_distance_centered": null,
+                "discrimination_gain_raw": null,
+                "discrimination_gain_centered": null,
+                "ordered_distance_raw": null,
+                "ordered_distance_centered": null,
+                "resultant_norm": 0.9999999972720152
+              }
+            },
+            "equal_game_mean_of_medians": {
+              "split_distance_raw": null,
+              "split_distance_centered": null,
+              "reference_distance_raw": null,
+              "reference_distance_centered": null,
+              "discrimination_gain_raw": null,
+              "discrimination_gain_centered": null,
+              "ordered_distance_raw": null,
+              "ordered_distance_centered": null,
+              "resultant_norm": 0.9999999991181843
+            },
+            "reference_matched_blocks": 311,
+            "reference_counts_by_game": {
+              "1": 146,
+              "2": 165
+            },
+            "median_reference_log_words_gap": 0.08004270767353638,
+            "paired_reference_game_medians": {
+              "1": {
+                "split_distance_raw": null,
+                "split_distance_centered": null,
+                "reference_distance_raw": null,
+                "reference_distance_centered": null,
+                "discrimination_gain_raw": null,
+                "discrimination_gain_centered": null,
+                "ordered_distance_raw": null,
+                "ordered_distance_centered": null,
+                "resultant_norm": 1.0000000009643535
+              },
+              "2": {
+                "split_distance_raw": null,
+                "split_distance_centered": null,
+                "reference_distance_raw": null,
+                "reference_distance_centered": null,
+                "discrimination_gain_raw": null,
+                "discrimination_gain_centered": null,
+                "ordered_distance_raw": null,
+                "ordered_distance_centered": null,
+                "resultant_norm": 0.9999999972720152
+              }
+            },
+            "paired_reference_equal_game_macro": {
+              "split_distance_raw": null,
+              "split_distance_centered": null,
+              "reference_distance_raw": null,
+              "reference_distance_centered": null,
+              "discrimination_gain_raw": null,
+              "discrimination_gain_centered": null,
+              "ordered_distance_raw": null,
+              "ordered_distance_centered": null,
+              "resultant_norm": 0.9999999991181843
+            }
+          },
+          "styledistance": {
+            "by_game_medians": {
+              "1": {
+                "split_distance_raw": null,
+                "split_distance_centered": null,
+                "reference_distance_raw": null,
+                "reference_distance_centered": null,
+                "discrimination_gain_raw": null,
+                "discrimination_gain_centered": null,
+                "ordered_distance_raw": null,
+                "ordered_distance_centered": null,
+                "resultant_norm": 1.0000000078541076
+              },
+              "2": {
+                "split_distance_raw": null,
+                "split_distance_centered": null,
+                "reference_distance_raw": null,
+                "reference_distance_centered": null,
+                "discrimination_gain_raw": null,
+                "discrimination_gain_centered": null,
+                "ordered_distance_raw": null,
+                "ordered_distance_centered": null,
+                "resultant_norm": 0.9999999977185299
+              }
+            },
+            "equal_game_mean_of_medians": {
+              "split_distance_raw": null,
+              "split_distance_centered": null,
+              "reference_distance_raw": null,
+              "reference_distance_centered": null,
+              "discrimination_gain_raw": null,
+              "discrimination_gain_centered": null,
+              "ordered_distance_raw": null,
+              "ordered_distance_centered": null,
+              "resultant_norm": 1.0000000027863187
+            },
+            "reference_matched_blocks": 311,
+            "reference_counts_by_game": {
+              "1": 146,
+              "2": 165
+            },
+            "median_reference_log_words_gap": 0.08004270767353638,
+            "paired_reference_game_medians": {
+              "1": {
+                "split_distance_raw": null,
+                "split_distance_centered": null,
+                "reference_distance_raw": null,
+                "reference_distance_centered": null,
+                "discrimination_gain_raw": null,
+                "discrimination_gain_centered": null,
+                "ordered_distance_raw": null,
+                "ordered_distance_centered": null,
+                "resultant_norm": 1.0000000078541076
+              },
+              "2": {
+                "split_distance_raw": null,
+                "split_distance_centered": null,
+                "reference_distance_raw": null,
+                "reference_distance_centered": null,
+                "discrimination_gain_raw": null,
+                "discrimination_gain_centered": null,
+                "ordered_distance_raw": null,
+                "ordered_distance_centered": null,
+                "resultant_norm": 0.9999999977185299
+              }
+            },
+            "paired_reference_equal_game_macro": {
+              "split_distance_raw": null,
+              "split_distance_centered": null,
+              "reference_distance_raw": null,
+              "reference_distance_centered": null,
+              "discrimination_gain_raw": null,
+              "discrimination_gain_centered": null,
+              "ordered_distance_raw": null,
+              "ordered_distance_centered": null,
+              "resultant_norm": 1.0000000027863187
+            }
+          }
+        }
+      },
+      "5": {
+        "cells": 311,
+        "by_game_counts": {
+          "1": 146,
+          "2": 165
+        },
+        "baseline": [
+          {
+            "feature_id": "F01",
+            "valid_blocks": 311,
+            "blocks_with_hit": 305,
+            "median_opportunity": 91.0,
+            "split_usable_blocks": 311,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.036541190575711986,
+            "rate_std_across_valid_blocks": 0.02902769601634643
+          },
+          {
+            "feature_id": "F02",
+            "valid_blocks": 311,
+            "blocks_with_hit": 166,
+            "median_opportunity": 91.0,
+            "split_usable_blocks": 311,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.008868544940986756,
+            "rate_std_across_valid_blocks": 0.013004094432616764
+          },
+          {
+            "feature_id": "F03",
+            "valid_blocks": 311,
+            "blocks_with_hit": 291,
+            "median_opportunity": 91.0,
+            "split_usable_blocks": 311,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.03127629376829698,
+            "rate_std_across_valid_blocks": 0.02428144660380914
+          },
+          {
+            "feature_id": "F04",
+            "valid_blocks": 311,
+            "blocks_with_hit": 260,
+            "median_opportunity": 91.0,
+            "split_usable_blocks": 311,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.021502971280762305,
+            "rate_std_across_valid_blocks": 0.01566563031344229
+          },
+          {
+            "feature_id": "F05",
+            "valid_blocks": 311,
+            "blocks_with_hit": 160,
+            "median_opportunity": 91.0,
+            "split_usable_blocks": 311,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0053440140312645094,
+            "rate_std_across_valid_blocks": 0.010824292785773081
+          },
+          {
+            "feature_id": "F06",
+            "valid_blocks": 311,
+            "blocks_with_hit": 37,
+            "median_opportunity": 91.0,
+            "split_usable_blocks": 311,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.0050932361522793975
+          },
+          {
+            "feature_id": "F07",
+            "valid_blocks": 60,
+            "blocks_with_hit": 31,
+            "median_opportunity": 0.0,
+            "split_usable_blocks": 8,
+            "median_joint_split_valid_fraction": 0.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.4876879188301055
+          },
+          {
+            "feature_id": "F08",
+            "valid_blocks": 311,
+            "blocks_with_hit": 64,
+            "median_opportunity": 9.0,
+            "split_usable_blocks": 311,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.06059872182259985
+          },
+          {
+            "feature_id": "F09",
+            "valid_blocks": 311,
+            "blocks_with_hit": 43,
+            "median_opportunity": 9.0,
+            "split_usable_blocks": 311,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.05357904693454245
+          },
+          {
+            "feature_id": "F10",
+            "valid_blocks": 311,
+            "blocks_with_hit": 131,
+            "median_opportunity": 9.0,
+            "split_usable_blocks": 311,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.08004084770559876
+          },
+          {
+            "feature_id": "F11",
+            "valid_blocks": 311,
+            "blocks_with_hit": 32,
+            "median_opportunity": 91.0,
+            "split_usable_blocks": 311,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.005226818900661483
+          },
+          {
+            "feature_id": "F12",
+            "valid_blocks": 289,
+            "blocks_with_hit": 280,
+            "median_opportunity": 3.0,
+            "split_usable_blocks": 226,
+            "median_joint_split_valid_fraction": 0.6,
+            "median_split_abs_difference": 0.1703174603174603,
+            "rate_std_across_valid_blocks": 0.2516238441913062
+          },
+          {
+            "feature_id": "F13",
+            "valid_blocks": 311,
+            "blocks_with_hit": 235,
+            "median_opportunity": 9.0,
+            "split_usable_blocks": 311,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.22869047619047617,
+            "rate_std_across_valid_blocks": 0.1487499160406396
+          },
+          {
+            "feature_id": "F14",
+            "valid_blocks": 311,
+            "blocks_with_hit": 88,
+            "median_opportunity": 9.0,
+            "split_usable_blocks": 311,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.08034064538056708
+          },
+          {
+            "feature_id": "F15",
+            "valid_blocks": 311,
+            "blocks_with_hit": 54,
+            "median_opportunity": 9.0,
+            "split_usable_blocks": 311,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.05524793428533467
+          },
+          {
+            "feature_id": "F16",
+            "valid_blocks": 311,
+            "blocks_with_hit": 46,
+            "median_opportunity": 8.0,
+            "split_usable_blocks": 311,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.11105362472650238
+          },
+          {
+            "feature_id": "F17",
+            "valid_blocks": 299,
+            "blocks_with_hit": 19,
+            "median_opportunity": 5.0,
+            "split_usable_blocks": 259,
+            "median_joint_split_valid_fraction": 0.9,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.10115151648446759
+          },
+          {
+            "feature_id": "F18",
+            "valid_blocks": 311,
+            "blocks_with_hit": 180,
+            "median_opportunity": 9.0,
+            "split_usable_blocks": 311,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.1355555555555556,
+            "rate_std_across_valid_blocks": 0.10401031504752917
+          }
+        ],
+        "embeddings": {
+          "cisr": {
+            "by_game_medians": {
+              "1": {
+                "split_distance_raw": 0.3368359818816257,
+                "split_distance_centered": 0.4461155331912293,
+                "reference_distance_raw": 0.6852384632745572,
+                "reference_distance_centered": 0.8872487591994268,
+                "discrimination_gain_raw": 0.27403410583834337,
+                "discrimination_gain_centered": 0.35273031046556397,
+                "ordered_distance_raw": 0.324057260957876,
+                "ordered_distance_centered": 0.44322785670419396,
+                "resultant_norm": 0.7368042559316672
+              },
+              "2": {
+                "split_distance_raw": 0.3484068339003528,
+                "split_distance_centered": 0.5855083178107271,
+                "reference_distance_raw": 0.6430041458310242,
+                "reference_distance_centered": 0.9972242117743308,
+                "discrimination_gain_raw": 0.2809090430099482,
+                "discrimination_gain_centered": 0.400181748870891,
+                "ordered_distance_raw": 0.3193595700051899,
+                "ordered_distance_centered": 0.547708882182458,
+                "resultant_norm": 0.7284606613876154
+              }
+            },
+            "equal_game_mean_of_medians": {
+              "split_distance_raw": 0.34262140789098927,
+              "split_distance_centered": 0.5158119255009782,
+              "reference_distance_raw": 0.6641213045527907,
+              "reference_distance_centered": 0.9422364854868788,
+              "discrimination_gain_raw": 0.2774715744241458,
+              "discrimination_gain_centered": 0.37645602966822744,
+              "ordered_distance_raw": 0.32170841548153295,
+              "ordered_distance_centered": 0.49546836944332595,
+              "resultant_norm": 0.7326324586596413
+            },
+            "reference_matched_blocks": 308,
+            "reference_counts_by_game": {
+              "1": 145,
+              "2": 163
+            },
+            "median_reference_log_words_gap": 0.0681126616115808,
+            "paired_reference_game_medians": {
+              "1": {
+                "split_distance_raw": 0.3372873732722914,
+                "split_distance_centered": 0.4474335795104619,
+                "reference_distance_raw": 0.6852384632745572,
+                "reference_distance_centered": 0.8872487591994268,
+                "discrimination_gain_raw": 0.27403410583834337,
+                "discrimination_gain_centered": 0.35273031046556397,
+                "ordered_distance_raw": 0.3208407177649668,
+                "ordered_distance_centered": 0.43565808569437536,
+                "resultant_norm": 0.7359736128621254
+              },
+              "2": {
+                "split_distance_raw": 0.3484068339003528,
+                "split_distance_centered": 0.5751078851591851,
+                "reference_distance_raw": 0.6430041458310242,
+                "reference_distance_centered": 0.9972242117743308,
+                "discrimination_gain_raw": 0.2809090430099482,
+                "discrimination_gain_centered": 0.400181748870891,
+                "ordered_distance_raw": 0.3182411666578643,
+                "ordered_distance_centered": 0.5473675092398146,
+                "resultant_norm": 0.7284606613876154
+              }
+            },
+            "paired_reference_equal_game_macro": {
+              "split_distance_raw": 0.3428471035863221,
+              "split_distance_centered": 0.5112707323348236,
+              "reference_distance_raw": 0.6641213045527907,
+              "reference_distance_centered": 0.9422364854868788,
+              "discrimination_gain_raw": 0.2774715744241458,
+              "discrimination_gain_centered": 0.37645602966822744,
+              "ordered_distance_raw": 0.31954094221141555,
+              "ordered_distance_centered": 0.491512797467095,
+              "resultant_norm": 0.7322171371248705
+            }
+          },
+          "styledistance": {
+            "by_game_medians": {
+              "1": {
+                "split_distance_raw": 0.09164816015357172,
+                "split_distance_centered": 0.5581617302907378,
+                "reference_distance_raw": 0.1396188827767393,
+                "reference_distance_centered": 0.8495329813221382,
+                "discrimination_gain_raw": 0.042936928387321244,
+                "discrimination_gain_centered": 0.2648365023763247,
+                "ordered_distance_raw": 0.09081809799531754,
+                "ordered_distance_centered": 0.5530886282216462,
+                "resultant_norm": 0.9180003327038835
+              },
+              "2": {
+                "split_distance_raw": 0.0985279279451403,
+                "split_distance_centered": 0.6851391515152451,
+                "reference_distance_raw": 0.1344648417845768,
+                "reference_distance_centered": 0.9839570730740981,
+                "discrimination_gain_raw": 0.041687995874779685,
+                "discrimination_gain_centered": 0.29962080440736194,
+                "ordered_distance_raw": 0.08514234536754528,
+                "ordered_distance_centered": 0.6846283568455838,
+                "resultant_norm": 0.9107291067397746
+              }
+            },
+            "equal_game_mean_of_medians": {
+              "split_distance_raw": 0.095088044049356,
+              "split_distance_centered": 0.6216504409029915,
+              "reference_distance_raw": 0.13704186228065807,
+              "reference_distance_centered": 0.9167450271981181,
+              "discrimination_gain_raw": 0.042312462131050464,
+              "discrimination_gain_centered": 0.28222865339184333,
+              "ordered_distance_raw": 0.08798022168143141,
+              "ordered_distance_centered": 0.6188584925336149,
+              "resultant_norm": 0.914364719721829
+            },
+            "reference_matched_blocks": 308,
+            "reference_counts_by_game": {
+              "1": 145,
+              "2": 163
+            },
+            "median_reference_log_words_gap": 0.0681126616115808,
+            "paired_reference_game_medians": {
+              "1": {
+                "split_distance_raw": 0.09166452338436303,
+                "split_distance_centered": 0.5564388429138051,
+                "reference_distance_raw": 0.1396188827767393,
+                "reference_distance_centered": 0.8495329813221382,
+                "discrimination_gain_raw": 0.042936928387321244,
+                "discrimination_gain_centered": 0.2648365023763247,
+                "ordered_distance_raw": 0.09088995994466265,
+                "ordered_distance_centered": 0.5555613772145587,
+                "resultant_norm": 0.917986634887628
+              },
+              "2": {
+                "split_distance_raw": 0.0985279279451403,
+                "split_distance_centered": 0.6851391515152451,
+                "reference_distance_raw": 0.1344648417845768,
+                "reference_distance_centered": 0.9839570730740981,
+                "discrimination_gain_raw": 0.041687995874779685,
+                "discrimination_gain_centered": 0.29962080440736194,
+                "ordered_distance_raw": 0.08514234536754528,
+                "ordered_distance_centered": 0.6846283568455838,
+                "resultant_norm": 0.9107291067397746
+              }
+            },
+            "paired_reference_equal_game_macro": {
+              "split_distance_raw": 0.09509622566475166,
+              "split_distance_centered": 0.6207889972145251,
+              "reference_distance_raw": 0.13704186228065807,
+              "reference_distance_centered": 0.9167450271981181,
+              "discrimination_gain_raw": 0.042312462131050464,
+              "discrimination_gain_centered": 0.28222865339184333,
+              "ordered_distance_raw": 0.08801615265610396,
+              "ordered_distance_centered": 0.6200948670300712,
+              "resultant_norm": 0.9143578708137012
+            }
+          }
+        }
+      }
+    },
+    "cells_ge_10": {
+      "1": {
+        "cells": 161,
+        "by_game_counts": {
+          "1": 66,
+          "2": 95
+        },
+        "baseline": [
+          {
+            "feature_id": "F01",
+            "valid_blocks": 161,
+            "blocks_with_hit": 101,
+            "median_opportunity": 16.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.10713050263616473
+          },
+          {
+            "feature_id": "F02",
+            "valid_blocks": 161,
+            "blocks_with_hit": 28,
+            "median_opportunity": 16.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.027603970992503196
+          },
+          {
+            "feature_id": "F03",
+            "valid_blocks": 161,
+            "blocks_with_hit": 87,
+            "median_opportunity": 16.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.07416121616811969
+          },
+          {
+            "feature_id": "F04",
+            "valid_blocks": 161,
+            "blocks_with_hit": 49,
+            "median_opportunity": 16.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.03780764117221873
+          },
+          {
+            "feature_id": "F05",
+            "valid_blocks": 161,
+            "blocks_with_hit": 25,
+            "median_opportunity": 16.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.026844200654860227
+          },
+          {
+            "feature_id": "F06",
+            "valid_blocks": 161,
+            "blocks_with_hit": 2,
+            "median_opportunity": 16.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.008240159027479871
+          },
+          {
+            "feature_id": "F07",
+            "valid_blocks": 10,
+            "blocks_with_hit": 5,
+            "median_opportunity": 0.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.5
+          },
+          {
+            "feature_id": "F08",
+            "valid_blocks": 161,
+            "blocks_with_hit": 14,
+            "median_opportunity": 2.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.19737388212330187
+          },
+          {
+            "feature_id": "F09",
+            "valid_blocks": 161,
+            "blocks_with_hit": 4,
+            "median_opportunity": 2.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.11981479334352202
+          },
+          {
+            "feature_id": "F10",
+            "valid_blocks": 161,
+            "blocks_with_hit": 26,
+            "median_opportunity": 2.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.23819206854157368
+          },
+          {
+            "feature_id": "F11",
+            "valid_blocks": 161,
+            "blocks_with_hit": 1,
+            "median_opportunity": 16.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.005237726973363777
+          },
+          {
+            "feature_id": "F12",
+            "valid_blocks": 77,
+            "blocks_with_hit": 70,
+            "median_opportunity": 0.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.30490637563514944
+          },
+          {
+            "feature_id": "F13",
+            "valid_blocks": 161,
+            "blocks_with_hit": 59,
+            "median_opportunity": 2.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.38755706949419133
+          },
+          {
+            "feature_id": "F14",
+            "valid_blocks": 161,
+            "blocks_with_hit": 23,
+            "median_opportunity": 2.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.20637782518718623
+          },
+          {
+            "feature_id": "F15",
+            "valid_blocks": 161,
+            "blocks_with_hit": 8,
+            "median_opportunity": 2.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.12463001916917656
+          },
+          {
+            "feature_id": "F16",
+            "valid_blocks": 160,
+            "blocks_with_hit": 7,
+            "median_opportunity": 2.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.14668270629672273
+          },
+          {
+            "feature_id": "F17",
+            "valid_blocks": 89,
+            "blocks_with_hit": 5,
+            "median_opportunity": 1.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.1686067280952782
+          },
+          {
+            "feature_id": "F18",
+            "valid_blocks": 161,
+            "blocks_with_hit": 19,
+            "median_opportunity": 2.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.1812532038148487
+          }
+        ],
+        "embeddings": {
+          "cisr": {
+            "by_game_medians": {
+              "1": {
+                "split_distance_raw": null,
+                "split_distance_centered": null,
+                "reference_distance_raw": null,
+                "reference_distance_centered": null,
+                "discrimination_gain_raw": null,
+                "discrimination_gain_centered": null,
+                "ordered_distance_raw": null,
+                "ordered_distance_centered": null,
+                "resultant_norm": 0.9999999956556495
+              },
+              "2": {
+                "split_distance_raw": null,
+                "split_distance_centered": null,
+                "reference_distance_raw": null,
+                "reference_distance_centered": null,
+                "discrimination_gain_raw": null,
+                "discrimination_gain_centered": null,
+                "ordered_distance_raw": null,
+                "ordered_distance_centered": null,
+                "resultant_norm": 0.9999999963597095
+              }
+            },
+            "equal_game_mean_of_medians": {
+              "split_distance_raw": null,
+              "split_distance_centered": null,
+              "reference_distance_raw": null,
+              "reference_distance_centered": null,
+              "discrimination_gain_raw": null,
+              "discrimination_gain_centered": null,
+              "ordered_distance_raw": null,
+              "ordered_distance_centered": null,
+              "resultant_norm": 0.9999999960076795
+            },
+            "reference_matched_blocks": 161,
+            "reference_counts_by_game": {
+              "1": 66,
+              "2": 95
+            },
+            "median_reference_log_words_gap": 0.09309042306601167,
+            "paired_reference_game_medians": {
+              "1": {
+                "split_distance_raw": null,
+                "split_distance_centered": null,
+                "reference_distance_raw": null,
+                "reference_distance_centered": null,
+                "discrimination_gain_raw": null,
+                "discrimination_gain_centered": null,
+                "ordered_distance_raw": null,
+                "ordered_distance_centered": null,
+                "resultant_norm": 0.9999999956556495
+              },
+              "2": {
+                "split_distance_raw": null,
+                "split_distance_centered": null,
+                "reference_distance_raw": null,
+                "reference_distance_centered": null,
+                "discrimination_gain_raw": null,
+                "discrimination_gain_centered": null,
+                "ordered_distance_raw": null,
+                "ordered_distance_centered": null,
+                "resultant_norm": 0.9999999963597095
+              }
+            },
+            "paired_reference_equal_game_macro": {
+              "split_distance_raw": null,
+              "split_distance_centered": null,
+              "reference_distance_raw": null,
+              "reference_distance_centered": null,
+              "discrimination_gain_raw": null,
+              "discrimination_gain_centered": null,
+              "ordered_distance_raw": null,
+              "ordered_distance_centered": null,
+              "resultant_norm": 0.9999999960076795
+            }
+          },
+          "styledistance": {
+            "by_game_medians": {
+              "1": {
+                "split_distance_raw": null,
+                "split_distance_centered": null,
+                "reference_distance_raw": null,
+                "reference_distance_centered": null,
+                "discrimination_gain_raw": null,
+                "discrimination_gain_centered": null,
+                "ordered_distance_raw": null,
+                "ordered_distance_centered": null,
+                "resultant_norm": 1.0000000059076504
+              },
+              "2": {
+                "split_distance_raw": null,
+                "split_distance_centered": null,
+                "reference_distance_raw": null,
+                "reference_distance_centered": null,
+                "discrimination_gain_raw": null,
+                "discrimination_gain_centered": null,
+                "ordered_distance_raw": null,
+                "ordered_distance_centered": null,
+                "resultant_norm": 1.0000000003053344
+              }
+            },
+            "equal_game_mean_of_medians": {
+              "split_distance_raw": null,
+              "split_distance_centered": null,
+              "reference_distance_raw": null,
+              "reference_distance_centered": null,
+              "discrimination_gain_raw": null,
+              "discrimination_gain_centered": null,
+              "ordered_distance_raw": null,
+              "ordered_distance_centered": null,
+              "resultant_norm": 1.0000000031064924
+            },
+            "reference_matched_blocks": 161,
+            "reference_counts_by_game": {
+              "1": 66,
+              "2": 95
+            },
+            "median_reference_log_words_gap": 0.09309042306601167,
+            "paired_reference_game_medians": {
+              "1": {
+                "split_distance_raw": null,
+                "split_distance_centered": null,
+                "reference_distance_raw": null,
+                "reference_distance_centered": null,
+                "discrimination_gain_raw": null,
+                "discrimination_gain_centered": null,
+                "ordered_distance_raw": null,
+                "ordered_distance_centered": null,
+                "resultant_norm": 1.0000000059076504
+              },
+              "2": {
+                "split_distance_raw": null,
+                "split_distance_centered": null,
+                "reference_distance_raw": null,
+                "reference_distance_centered": null,
+                "discrimination_gain_raw": null,
+                "discrimination_gain_centered": null,
+                "ordered_distance_raw": null,
+                "ordered_distance_centered": null,
+                "resultant_norm": 1.0000000003053344
+              }
+            },
+            "paired_reference_equal_game_macro": {
+              "split_distance_raw": null,
+              "split_distance_centered": null,
+              "reference_distance_raw": null,
+              "reference_distance_centered": null,
+              "discrimination_gain_raw": null,
+              "discrimination_gain_centered": null,
+              "ordered_distance_raw": null,
+              "ordered_distance_centered": null,
+              "resultant_norm": 1.0000000031064924
+            }
+          }
+        }
+      },
+      "5": {
+        "cells": 161,
+        "by_game_counts": {
+          "1": 66,
+          "2": 95
+        },
+        "baseline": [
+          {
+            "feature_id": "F01",
+            "valid_blocks": 161,
+            "blocks_with_hit": 158,
+            "median_opportunity": 91.0,
+            "split_usable_blocks": 161,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.03844760545510158,
+            "rate_std_across_valid_blocks": 0.03037096674008611
+          },
+          {
+            "feature_id": "F02",
+            "valid_blocks": 161,
+            "blocks_with_hit": 87,
+            "median_opportunity": 91.0,
+            "split_usable_blocks": 161,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.00961110347503293,
+            "rate_std_across_valid_blocks": 0.013073142648585844
+          },
+          {
+            "feature_id": "F03",
+            "valid_blocks": 161,
+            "blocks_with_hit": 152,
+            "median_opportunity": 91.0,
+            "split_usable_blocks": 161,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.032315300495997165,
+            "rate_std_across_valid_blocks": 0.02628431574822259
+          },
+          {
+            "feature_id": "F04",
+            "valid_blocks": 161,
+            "blocks_with_hit": 134,
+            "median_opportunity": 91.0,
+            "split_usable_blocks": 161,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.022183997207123243,
+            "rate_std_across_valid_blocks": 0.01556664045476511
+          },
+          {
+            "feature_id": "F05",
+            "valid_blocks": 161,
+            "blocks_with_hit": 83,
+            "median_opportunity": 91.0,
+            "split_usable_blocks": 161,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0072738301862714985,
+            "rate_std_across_valid_blocks": 0.011649859845246836
+          },
+          {
+            "feature_id": "F06",
+            "valid_blocks": 161,
+            "blocks_with_hit": 18,
+            "median_opportunity": 91.0,
+            "split_usable_blocks": 161,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.0049105813080185315
+          },
+          {
+            "feature_id": "F07",
+            "valid_blocks": 33,
+            "blocks_with_hit": 17,
+            "median_opportunity": 0.0,
+            "split_usable_blocks": 5,
+            "median_joint_split_valid_fraction": 0.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.485058876910827
+          },
+          {
+            "feature_id": "F08",
+            "valid_blocks": 161,
+            "blocks_with_hit": 26,
+            "median_opportunity": 9.0,
+            "split_usable_blocks": 161,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.0607546586354842
+          },
+          {
+            "feature_id": "F09",
+            "valid_blocks": 161,
+            "blocks_with_hit": 19,
+            "median_opportunity": 9.0,
+            "split_usable_blocks": 161,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.06163486617359564
+          },
+          {
+            "feature_id": "F10",
+            "valid_blocks": 161,
+            "blocks_with_hit": 63,
+            "median_opportunity": 9.0,
+            "split_usable_blocks": 161,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.07850718499621723
+          },
+          {
+            "feature_id": "F11",
+            "valid_blocks": 161,
+            "blocks_with_hit": 20,
+            "median_opportunity": 91.0,
+            "split_usable_blocks": 161,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.005902601399052151
+          },
+          {
+            "feature_id": "F12",
+            "valid_blocks": 151,
+            "blocks_with_hit": 146,
+            "median_opportunity": 3.0,
+            "split_usable_blocks": 117,
+            "median_joint_split_valid_fraction": 0.6,
+            "median_split_abs_difference": 0.14087301587301587,
+            "rate_std_across_valid_blocks": 0.2527790142680106
+          },
+          {
+            "feature_id": "F13",
+            "valid_blocks": 161,
+            "blocks_with_hit": 122,
+            "median_opportunity": 9.0,
+            "split_usable_blocks": 161,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.24499999999999997,
+            "rate_std_across_valid_blocks": 0.1428303937380048
+          },
+          {
+            "feature_id": "F14",
+            "valid_blocks": 161,
+            "blocks_with_hit": 46,
+            "median_opportunity": 9.0,
+            "split_usable_blocks": 161,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.0862691658393127
+          },
+          {
+            "feature_id": "F15",
+            "valid_blocks": 161,
+            "blocks_with_hit": 20,
+            "median_opportunity": 9.0,
+            "split_usable_blocks": 161,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.05381098951347294
+          },
+          {
+            "feature_id": "F16",
+            "valid_blocks": 161,
+            "blocks_with_hit": 26,
+            "median_opportunity": 8.0,
+            "split_usable_blocks": 161,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.11750295308915626
+          },
+          {
+            "feature_id": "F17",
+            "valid_blocks": 155,
+            "blocks_with_hit": 12,
+            "median_opportunity": 4.0,
+            "split_usable_blocks": 129,
+            "median_joint_split_valid_fraction": 0.9,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.11863799879825873
+          },
+          {
+            "feature_id": "F18",
+            "valid_blocks": 161,
+            "blocks_with_hit": 87,
+            "median_opportunity": 9.0,
+            "split_usable_blocks": 161,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.13369769119769118,
+            "rate_std_across_valid_blocks": 0.1071764334132497
+          }
+        ],
+        "embeddings": {
+          "cisr": {
+            "by_game_medians": {
+              "1": {
+                "split_distance_raw": 0.350632190770965,
+                "split_distance_centered": 0.50002511201453,
+                "reference_distance_raw": 0.6933648319125564,
+                "reference_distance_centered": 0.9139721446174257,
+                "discrimination_gain_raw": 0.25736553035138643,
+                "discrimination_gain_centered": 0.30053298502749815,
+                "ordered_distance_raw": 0.3499808271262747,
+                "ordered_distance_centered": 0.4511479408821469,
+                "resultant_norm": 0.7304079851899651
+              },
+              "2": {
+                "split_distance_raw": 0.3618622797709673,
+                "split_distance_centered": 0.5942320708713,
+                "reference_distance_raw": 0.6479434381302257,
+                "reference_distance_centered": 0.9981414879919086,
+                "discrimination_gain_raw": 0.270157853569664,
+                "discrimination_gain_centered": 0.379238398915505,
+                "ordered_distance_raw": 0.3182411666578643,
+                "ordered_distance_centered": 0.509449647422811,
+                "resultant_norm": 0.720461309103858
+              }
+            },
+            "equal_game_mean_of_medians": {
+              "split_distance_raw": 0.35624723527096613,
+              "split_distance_centered": 0.547128591442915,
+              "reference_distance_raw": 0.670654135021391,
+              "reference_distance_centered": 0.9560568163046672,
+              "discrimination_gain_raw": 0.26376169196052524,
+              "discrimination_gain_centered": 0.33988569197150154,
+              "ordered_distance_raw": 0.33411099689206947,
+              "ordered_distance_centered": 0.4802987941524789,
+              "resultant_norm": 0.7254346471469115
+            },
+            "reference_matched_blocks": 161,
+            "reference_counts_by_game": {
+              "1": 66,
+              "2": 95
+            },
+            "median_reference_log_words_gap": 0.059423420470800625,
+            "paired_reference_game_medians": {
+              "1": {
+                "split_distance_raw": 0.350632190770965,
+                "split_distance_centered": 0.50002511201453,
+                "reference_distance_raw": 0.6933648319125564,
+                "reference_distance_centered": 0.9139721446174257,
+                "discrimination_gain_raw": 0.25736553035138643,
+                "discrimination_gain_centered": 0.30053298502749815,
+                "ordered_distance_raw": 0.3499808271262747,
+                "ordered_distance_centered": 0.4511479408821469,
+                "resultant_norm": 0.7304079851899651
+              },
+              "2": {
+                "split_distance_raw": 0.3618622797709673,
+                "split_distance_centered": 0.5942320708713,
+                "reference_distance_raw": 0.6479434381302257,
+                "reference_distance_centered": 0.9981414879919086,
+                "discrimination_gain_raw": 0.270157853569664,
+                "discrimination_gain_centered": 0.379238398915505,
+                "ordered_distance_raw": 0.3182411666578643,
+                "ordered_distance_centered": 0.509449647422811,
+                "resultant_norm": 0.720461309103858
+              }
+            },
+            "paired_reference_equal_game_macro": {
+              "split_distance_raw": 0.35624723527096613,
+              "split_distance_centered": 0.547128591442915,
+              "reference_distance_raw": 0.670654135021391,
+              "reference_distance_centered": 0.9560568163046672,
+              "discrimination_gain_raw": 0.26376169196052524,
+              "discrimination_gain_centered": 0.33988569197150154,
+              "ordered_distance_raw": 0.33411099689206947,
+              "ordered_distance_centered": 0.4802987941524789,
+              "resultant_norm": 0.7254346471469115
+            }
+          },
+          "styledistance": {
+            "by_game_medians": {
+              "1": {
+                "split_distance_raw": 0.0920471969700569,
+                "split_distance_centered": 0.5751713378888547,
+                "reference_distance_raw": 0.13431649372008247,
+                "reference_distance_centered": 0.8742670378363764,
+                "discrimination_gain_raw": 0.029748261425090496,
+                "discrimination_gain_centered": 0.23633310799931057,
+                "ordered_distance_raw": 0.09014178572105636,
+                "ordered_distance_centered": 0.5894033715976654,
+                "resultant_norm": 0.9171323812387602
+              },
+              "2": {
+                "split_distance_raw": 0.1033181290571051,
+                "split_distance_centered": 0.7006034338039906,
+                "reference_distance_raw": 0.1377908793630517,
+                "reference_distance_centered": 0.9689915864366163,
+                "discrimination_gain_raw": 0.04273794941390599,
+                "discrimination_gain_centered": 0.3043445274345966,
+                "ordered_distance_raw": 0.08514234536754528,
+                "ordered_distance_centered": 0.6910563150587234,
+                "resultant_norm": 0.9081885795762487
+              }
+            },
+            "equal_game_mean_of_medians": {
+              "split_distance_raw": 0.097682663013581,
+              "split_distance_centered": 0.6378873858464227,
+              "reference_distance_raw": 0.13605368654156708,
+              "reference_distance_centered": 0.9216293121364963,
+              "discrimination_gain_raw": 0.03624310541949824,
+              "discrimination_gain_centered": 0.27033881771695356,
+              "ordered_distance_raw": 0.08764206554430082,
+              "ordered_distance_centered": 0.6402298433281944,
+              "resultant_norm": 0.9126604804075045
+            },
+            "reference_matched_blocks": 161,
+            "reference_counts_by_game": {
+              "1": 66,
+              "2": 95
+            },
+            "median_reference_log_words_gap": 0.059423420470800625,
+            "paired_reference_game_medians": {
+              "1": {
+                "split_distance_raw": 0.0920471969700569,
+                "split_distance_centered": 0.5751713378888547,
+                "reference_distance_raw": 0.13431649372008247,
+                "reference_distance_centered": 0.8742670378363764,
+                "discrimination_gain_raw": 0.029748261425090496,
+                "discrimination_gain_centered": 0.23633310799931057,
+                "ordered_distance_raw": 0.09014178572105636,
+                "ordered_distance_centered": 0.5894033715976654,
+                "resultant_norm": 0.9171323812387602
+              },
+              "2": {
+                "split_distance_raw": 0.1033181290571051,
+                "split_distance_centered": 0.7006034338039906,
+                "reference_distance_raw": 0.1377908793630517,
+                "reference_distance_centered": 0.9689915864366163,
+                "discrimination_gain_raw": 0.04273794941390599,
+                "discrimination_gain_centered": 0.3043445274345966,
+                "ordered_distance_raw": 0.08514234536754528,
+                "ordered_distance_centered": 0.6910563150587234,
+                "resultant_norm": 0.9081885795762487
+              }
+            },
+            "paired_reference_equal_game_macro": {
+              "split_distance_raw": 0.097682663013581,
+              "split_distance_centered": 0.6378873858464227,
+              "reference_distance_raw": 0.13605368654156708,
+              "reference_distance_centered": 0.9216293121364963,
+              "discrimination_gain_raw": 0.03624310541949824,
+              "discrimination_gain_centered": 0.27033881771695356,
+              "ordered_distance_raw": 0.08764206554430082,
+              "ordered_distance_centered": 0.6402298433281944,
+              "resultant_norm": 0.9126604804075045
+            }
+          }
+        }
+      },
+      "10": {
+        "cells": 161,
+        "by_game_counts": {
+          "1": 66,
+          "2": 95
+        },
+        "baseline": [
+          {
+            "feature_id": "F01",
+            "valid_blocks": 161,
+            "blocks_with_hit": 161,
+            "median_opportunity": 164.0,
+            "split_usable_blocks": 161,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.026043487868526338,
+            "rate_std_across_valid_blocks": 0.023164409751576798
+          },
+          {
+            "feature_id": "F02",
+            "valid_blocks": 161,
+            "blocks_with_hit": 117,
+            "median_opportunity": 164.0,
+            "split_usable_blocks": 161,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0118013115832375,
+            "rate_std_across_valid_blocks": 0.010734737621014604
+          },
+          {
+            "feature_id": "F03",
+            "valid_blocks": 161,
+            "blocks_with_hit": 160,
+            "median_opportunity": 164.0,
+            "split_usable_blocks": 161,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0226879307187146,
+            "rate_std_across_valid_blocks": 0.02002588678047281
+          },
+          {
+            "feature_id": "F04",
+            "valid_blocks": 161,
+            "blocks_with_hit": 155,
+            "median_opportunity": 164.0,
+            "split_usable_blocks": 161,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.016737618800358237,
+            "rate_std_across_valid_blocks": 0.014108683327472237
+          },
+          {
+            "feature_id": "F05",
+            "valid_blocks": 161,
+            "blocks_with_hit": 109,
+            "median_opportunity": 164.0,
+            "split_usable_blocks": 161,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.009431798637617266,
+            "rate_std_across_valid_blocks": 0.007949169236845667
+          },
+          {
+            "feature_id": "F06",
+            "valid_blocks": 161,
+            "blocks_with_hit": 33,
+            "median_opportunity": 164.0,
+            "split_usable_blocks": 161,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.0037093228397837687
+          },
+          {
+            "feature_id": "F07",
+            "valid_blocks": 49,
+            "blocks_with_hit": 24,
+            "median_opportunity": 0.0,
+            "split_usable_blocks": 14,
+            "median_joint_split_valid_fraction": 0.0,
+            "median_split_abs_difference": 0.6747491638795986,
+            "rate_std_across_valid_blocks": 0.449314449442956
+          },
+          {
+            "feature_id": "F08",
+            "valid_blocks": 161,
+            "blocks_with_hit": 45,
+            "median_opportunity": 16.0,
+            "split_usable_blocks": 161,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.0412097268170529
+          },
+          {
+            "feature_id": "F09",
+            "valid_blocks": 161,
+            "blocks_with_hit": 32,
+            "median_opportunity": 16.0,
+            "split_usable_blocks": 161,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.04130179897524199
+          },
+          {
+            "feature_id": "F10",
+            "valid_blocks": 161,
+            "blocks_with_hit": 96,
+            "median_opportunity": 16.0,
+            "split_usable_blocks": 161,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.08573774136080639,
+            "rate_std_across_valid_blocks": 0.0627494474619483
+          },
+          {
+            "feature_id": "F11",
+            "valid_blocks": 161,
+            "blocks_with_hit": 38,
+            "median_opportunity": 164.0,
+            "split_usable_blocks": 161,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.005856802496858413
+          },
+          {
+            "feature_id": "F12",
+            "valid_blocks": 159,
+            "blocks_with_hit": 157,
+            "median_opportunity": 6.0,
+            "split_usable_blocks": 154,
+            "median_joint_split_valid_fraction": 0.9666666666666667,
+            "median_split_abs_difference": 0.20944444444444446,
+            "rate_std_across_valid_blocks": 0.19884109293060037
+          },
+          {
+            "feature_id": "F13",
+            "valid_blocks": 161,
+            "blocks_with_hit": 147,
+            "median_opportunity": 16.0,
+            "split_usable_blocks": 161,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.1505952380952381,
+            "rate_std_across_valid_blocks": 0.09862575738956468
+          },
+          {
+            "feature_id": "F14",
+            "valid_blocks": 161,
+            "blocks_with_hit": 63,
+            "median_opportunity": 16.0,
+            "split_usable_blocks": 161,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.06676118418971742
+          },
+          {
+            "feature_id": "F15",
+            "valid_blocks": 161,
+            "blocks_with_hit": 32,
+            "median_opportunity": 16.0,
+            "split_usable_blocks": 161,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.03899388403665388
+          },
+          {
+            "feature_id": "F16",
+            "valid_blocks": 161,
+            "blocks_with_hit": 46,
+            "median_opportunity": 16.0,
+            "split_usable_blocks": 161,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.11380945905907539
+          },
+          {
+            "feature_id": "F17",
+            "valid_blocks": 160,
+            "blocks_with_hit": 17,
+            "median_opportunity": 8.0,
+            "split_usable_blocks": 160,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.10548694310567899
+          },
+          {
+            "feature_id": "F18",
+            "valid_blocks": 161,
+            "blocks_with_hit": 121,
+            "median_opportunity": 16.0,
+            "split_usable_blocks": 161,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.11401034151034152,
+            "rate_std_across_valid_blocks": 0.08474263318818817
+          }
+        ],
+        "embeddings": {
+          "cisr": {
+            "by_game_medians": {
+              "1": {
+                "split_distance_raw": 0.2366299603583506,
+                "split_distance_centered": 0.31112618495364747,
+                "reference_distance_raw": 0.4794659108674787,
+                "reference_distance_centered": 0.699527030487043,
+                "discrimination_gain_raw": 0.1821913555772129,
+                "discrimination_gain_centered": 0.2752120298153335,
+                "ordered_distance_raw": 0.2582970596593894,
+                "ordered_distance_centered": 0.39041240466538385,
+                "resultant_norm": 0.6475063248823767
+              },
+              "2": {
+                "split_distance_raw": 0.20885929549956217,
+                "split_distance_centered": 0.3994819788855834,
+                "reference_distance_raw": 0.5278465044316566,
+                "reference_distance_centered": 0.938591865461728,
+                "discrimination_gain_raw": 0.24654255050804738,
+                "discrimination_gain_centered": 0.5155503628792174,
+                "ordered_distance_raw": 0.20723424809713675,
+                "ordered_distance_centered": 0.38981888079704563,
+                "resultant_norm": 0.6774156157280689
+              }
+            },
+            "equal_game_mean_of_medians": {
+              "split_distance_raw": 0.22274462792895638,
+              "split_distance_centered": 0.35530408191961543,
+              "reference_distance_raw": 0.5036562076495676,
+              "reference_distance_centered": 0.8190594479743856,
+              "discrimination_gain_raw": 0.21436695304263015,
+              "discrimination_gain_centered": 0.3953811963472754,
+              "ordered_distance_raw": 0.2327656538782631,
+              "ordered_distance_centered": 0.39011564273121474,
+              "resultant_norm": 0.6624609703052228
+            },
+            "reference_matched_blocks": 157,
+            "reference_counts_by_game": {
+              "1": 64,
+              "2": 93
+            },
+            "median_reference_log_words_gap": 0.10071397560183071,
+            "paired_reference_game_medians": {
+              "1": {
+                "split_distance_raw": 0.2366299603583506,
+                "split_distance_centered": 0.31112618495364747,
+                "reference_distance_raw": 0.4794659108674787,
+                "reference_distance_centered": 0.699527030487043,
+                "discrimination_gain_raw": 0.1821913555772129,
+                "discrimination_gain_centered": 0.2752120298153335,
+                "ordered_distance_raw": 0.25322054125038285,
+                "ordered_distance_centered": 0.38060558302764236,
+                "resultant_norm": 0.6475063248823767
+              },
+              "2": {
+                "split_distance_raw": 0.20885929549956217,
+                "split_distance_centered": 0.41371936631595946,
+                "reference_distance_raw": 0.5278465044316566,
+                "reference_distance_centered": 0.938591865461728,
+                "discrimination_gain_raw": 0.24654255050804738,
+                "discrimination_gain_centered": 0.5155503628792174,
+                "ordered_distance_raw": 0.20723424809713675,
+                "ordered_distance_centered": 0.38981888079704563,
+                "resultant_norm": 0.6774156157280689
+              }
+            },
+            "paired_reference_equal_game_macro": {
+              "split_distance_raw": 0.22274462792895638,
+              "split_distance_centered": 0.36242277563480346,
+              "reference_distance_raw": 0.5036562076495676,
+              "reference_distance_centered": 0.8190594479743856,
+              "discrimination_gain_raw": 0.21436695304263015,
+              "discrimination_gain_centered": 0.3953811963472754,
+              "ordered_distance_raw": 0.2302273946737598,
+              "ordered_distance_centered": 0.385212231912344,
+              "resultant_norm": 0.6624609703052228
+            }
+          },
+          "styledistance": {
+            "by_game_medians": {
+              "1": {
+                "split_distance_raw": 0.051549471904069805,
+                "split_distance_centered": 0.43639502407875824,
+                "reference_distance_raw": 0.07270722660573578,
+                "reference_distance_centered": 0.6642281787261333,
+                "discrimination_gain_raw": 0.02063019828975039,
+                "discrimination_gain_centered": 0.2129345597409054,
+                "ordered_distance_raw": 0.05487997796426197,
+                "ordered_distance_centered": 0.4812412261524573,
+                "resultant_norm": 0.8979184074138709
+              },
+              "2": {
+                "split_distance_raw": 0.04894266894118469,
+                "split_distance_centered": 0.5049472392986293,
+                "reference_distance_raw": 0.08523864345815747,
+                "reference_distance_centered": 0.8885084498764005,
+                "discrimination_gain_raw": 0.03579269815481497,
+                "discrimination_gain_centered": 0.3596725385011002,
+                "ordered_distance_raw": 0.04822007730467226,
+                "ordered_distance_centered": 0.49777371780679014,
+                "resultant_norm": 0.9015580200095722
+              }
+            },
+            "equal_game_mean_of_medians": {
+              "split_distance_raw": 0.05024607042262724,
+              "split_distance_centered": 0.4706711316886938,
+              "reference_distance_raw": 0.07897293503194663,
+              "reference_distance_centered": 0.776368314301267,
+              "discrimination_gain_raw": 0.02821144822228268,
+              "discrimination_gain_centered": 0.2863035491210028,
+              "ordered_distance_raw": 0.051550027634467116,
+              "ordered_distance_centered": 0.48950747197962374,
+              "resultant_norm": 0.8997382137117216
+            },
+            "reference_matched_blocks": 157,
+            "reference_counts_by_game": {
+              "1": 64,
+              "2": 93
+            },
+            "median_reference_log_words_gap": 0.10071397560183071,
+            "paired_reference_game_medians": {
+              "1": {
+                "split_distance_raw": 0.051549471904069805,
+                "split_distance_centered": 0.43570763347868063,
+                "reference_distance_raw": 0.07270722660573578,
+                "reference_distance_centered": 0.6642281787261333,
+                "discrimination_gain_raw": 0.02063019828975039,
+                "discrimination_gain_centered": 0.2129345597409054,
+                "ordered_distance_raw": 0.05487997796426197,
+                "ordered_distance_centered": 0.46769190722922904,
+                "resultant_norm": 0.8979184074138709
+              },
+              "2": {
+                "split_distance_raw": 0.048210509056733804,
+                "split_distance_centered": 0.5049472392986293,
+                "reference_distance_raw": 0.08523864345815747,
+                "reference_distance_centered": 0.8885084498764005,
+                "discrimination_gain_raw": 0.03579269815481497,
+                "discrimination_gain_centered": 0.3596725385011002,
+                "ordered_distance_raw": 0.04822007730467226,
+                "ordered_distance_centered": 0.49611130482967425,
+                "resultant_norm": 0.9030515843326463
+              }
+            },
+            "paired_reference_equal_game_macro": {
+              "split_distance_raw": 0.0498799904804018,
+              "split_distance_centered": 0.47032743638865493,
+              "reference_distance_raw": 0.07897293503194663,
+              "reference_distance_centered": 0.776368314301267,
+              "discrimination_gain_raw": 0.02821144822228268,
+              "discrimination_gain_centered": 0.2863035491210028,
+              "ordered_distance_raw": 0.051550027634467116,
+              "ordered_distance_centered": 0.48190160602945165,
+              "resultant_norm": 0.9004849958732586
+            }
+          }
+        }
+      }
+    },
+    "cells_ge_20": {
+      "1": {
+        "cells": 74,
+        "by_game_counts": {
+          "1": 27,
+          "2": 47
+        },
+        "baseline": [
+          {
+            "feature_id": "F01",
+            "valid_blocks": 74,
+            "blocks_with_hit": 49,
+            "median_opportunity": 16.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.14006771541141938
+          },
+          {
+            "feature_id": "F02",
+            "valid_blocks": 74,
+            "blocks_with_hit": 12,
+            "median_opportunity": 16.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.023770544058758024
+          },
+          {
+            "feature_id": "F03",
+            "valid_blocks": 74,
+            "blocks_with_hit": 35,
+            "median_opportunity": 16.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.05784215641918536
+          },
+          {
+            "feature_id": "F04",
+            "valid_blocks": 74,
+            "blocks_with_hit": 22,
+            "median_opportunity": 16.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.03174325687770925
+          },
+          {
+            "feature_id": "F05",
+            "valid_blocks": 74,
+            "blocks_with_hit": 7,
+            "median_opportunity": 16.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.03412490322789509
+          },
+          {
+            "feature_id": "F06",
+            "valid_blocks": 74,
+            "blocks_with_hit": 1,
+            "median_opportunity": 16.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.011545951007185853
+          },
+          {
+            "feature_id": "F07",
+            "valid_blocks": 5,
+            "blocks_with_hit": 3,
+            "median_opportunity": 0.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.48989794855663565
+          },
+          {
+            "feature_id": "F08",
+            "valid_blocks": 74,
+            "blocks_with_hit": 3,
+            "median_opportunity": 2.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.14846084232141438
+          },
+          {
+            "feature_id": "F09",
+            "valid_blocks": 74,
+            "blocks_with_hit": 3,
+            "median_opportunity": 2.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.1333401812217629
+          },
+          {
+            "feature_id": "F10",
+            "valid_blocks": 74,
+            "blocks_with_hit": 9,
+            "median_opportunity": 2.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.1802782799813793
+          },
+          {
+            "feature_id": "F11",
+            "valid_blocks": 74,
+            "blocks_with_hit": 1,
+            "median_opportunity": 16.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.0076973006714572325
+          },
+          {
+            "feature_id": "F12",
+            "valid_blocks": 39,
+            "blocks_with_hit": 36,
+            "median_opportunity": 1.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.2950835360167344
+          },
+          {
+            "feature_id": "F13",
+            "valid_blocks": 74,
+            "blocks_with_hit": 27,
+            "median_opportunity": 2.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.3905681342166089
+          },
+          {
+            "feature_id": "F14",
+            "valid_blocks": 74,
+            "blocks_with_hit": 7,
+            "median_opportunity": 2.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.1279628172192954
+          },
+          {
+            "feature_id": "F15",
+            "valid_blocks": 74,
+            "blocks_with_hit": 2,
+            "median_opportunity": 2.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.05405405405405405
+          },
+          {
+            "feature_id": "F16",
+            "valid_blocks": 74,
+            "blocks_with_hit": 2,
+            "median_opportunity": 2.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.11640782572726899
+          },
+          {
+            "feature_id": "F17",
+            "valid_blocks": 43,
+            "blocks_with_hit": 3,
+            "median_opportunity": 1.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.1756083453828173
+          },
+          {
+            "feature_id": "F18",
+            "valid_blocks": 74,
+            "blocks_with_hit": 8,
+            "median_opportunity": 2.0,
+            "split_usable_blocks": 0,
+            "median_joint_split_valid_fraction": null,
+            "median_split_abs_difference": null,
+            "rate_std_across_valid_blocks": 0.16304097385737648
+          }
+        ],
+        "embeddings": {
+          "cisr": {
+            "by_game_medians": {
+              "1": {
+                "split_distance_raw": null,
+                "split_distance_centered": null,
+                "reference_distance_raw": null,
+                "reference_distance_centered": null,
+                "discrimination_gain_raw": null,
+                "discrimination_gain_centered": null,
+                "ordered_distance_raw": null,
+                "ordered_distance_centered": null,
+                "resultant_norm": 1.0000000012223589
+              },
+              "2": {
+                "split_distance_raw": null,
+                "split_distance_centered": null,
+                "reference_distance_raw": null,
+                "reference_distance_centered": null,
+                "discrimination_gain_raw": null,
+                "discrimination_gain_centered": null,
+                "ordered_distance_raw": null,
+                "ordered_distance_centered": null,
+                "resultant_norm": 0.999999998718814
+              }
+            },
+            "equal_game_mean_of_medians": {
+              "split_distance_raw": null,
+              "split_distance_centered": null,
+              "reference_distance_raw": null,
+              "reference_distance_centered": null,
+              "discrimination_gain_raw": null,
+              "discrimination_gain_centered": null,
+              "ordered_distance_raw": null,
+              "ordered_distance_centered": null,
+              "resultant_norm": 0.9999999999705864
+            },
+            "reference_matched_blocks": 74,
+            "reference_counts_by_game": {
+              "1": 27,
+              "2": 47
+            },
+            "median_reference_log_words_gap": 0.09531017980432499,
+            "paired_reference_game_medians": {
+              "1": {
+                "split_distance_raw": null,
+                "split_distance_centered": null,
+                "reference_distance_raw": null,
+                "reference_distance_centered": null,
+                "discrimination_gain_raw": null,
+                "discrimination_gain_centered": null,
+                "ordered_distance_raw": null,
+                "ordered_distance_centered": null,
+                "resultant_norm": 1.0000000012223589
+              },
+              "2": {
+                "split_distance_raw": null,
+                "split_distance_centered": null,
+                "reference_distance_raw": null,
+                "reference_distance_centered": null,
+                "discrimination_gain_raw": null,
+                "discrimination_gain_centered": null,
+                "ordered_distance_raw": null,
+                "ordered_distance_centered": null,
+                "resultant_norm": 0.999999998718814
+              }
+            },
+            "paired_reference_equal_game_macro": {
+              "split_distance_raw": null,
+              "split_distance_centered": null,
+              "reference_distance_raw": null,
+              "reference_distance_centered": null,
+              "discrimination_gain_raw": null,
+              "discrimination_gain_centered": null,
+              "ordered_distance_raw": null,
+              "ordered_distance_centered": null,
+              "resultant_norm": 0.9999999999705864
+            }
+          },
+          "styledistance": {
+            "by_game_medians": {
+              "1": {
+                "split_distance_raw": null,
+                "split_distance_centered": null,
+                "reference_distance_raw": null,
+                "reference_distance_centered": null,
+                "discrimination_gain_raw": null,
+                "discrimination_gain_centered": null,
+                "ordered_distance_raw": null,
+                "ordered_distance_centered": null,
+                "resultant_norm": 1.0000000043960922
+              },
+              "2": {
+                "split_distance_raw": null,
+                "split_distance_centered": null,
+                "reference_distance_raw": null,
+                "reference_distance_centered": null,
+                "discrimination_gain_raw": null,
+                "discrimination_gain_centered": null,
+                "ordered_distance_raw": null,
+                "ordered_distance_centered": null,
+                "resultant_norm": 0.9999999992921772
+              }
+            },
+            "equal_game_mean_of_medians": {
+              "split_distance_raw": null,
+              "split_distance_centered": null,
+              "reference_distance_raw": null,
+              "reference_distance_centered": null,
+              "discrimination_gain_raw": null,
+              "discrimination_gain_centered": null,
+              "ordered_distance_raw": null,
+              "ordered_distance_centered": null,
+              "resultant_norm": 1.0000000018441346
+            },
+            "reference_matched_blocks": 74,
+            "reference_counts_by_game": {
+              "1": 27,
+              "2": 47
+            },
+            "median_reference_log_words_gap": 0.09531017980432499,
+            "paired_reference_game_medians": {
+              "1": {
+                "split_distance_raw": null,
+                "split_distance_centered": null,
+                "reference_distance_raw": null,
+                "reference_distance_centered": null,
+                "discrimination_gain_raw": null,
+                "discrimination_gain_centered": null,
+                "ordered_distance_raw": null,
+                "ordered_distance_centered": null,
+                "resultant_norm": 1.0000000043960922
+              },
+              "2": {
+                "split_distance_raw": null,
+                "split_distance_centered": null,
+                "reference_distance_raw": null,
+                "reference_distance_centered": null,
+                "discrimination_gain_raw": null,
+                "discrimination_gain_centered": null,
+                "ordered_distance_raw": null,
+                "ordered_distance_centered": null,
+                "resultant_norm": 0.9999999992921772
+              }
+            },
+            "paired_reference_equal_game_macro": {
+              "split_distance_raw": null,
+              "split_distance_centered": null,
+              "reference_distance_raw": null,
+              "reference_distance_centered": null,
+              "discrimination_gain_raw": null,
+              "discrimination_gain_centered": null,
+              "ordered_distance_raw": null,
+              "ordered_distance_centered": null,
+              "resultant_norm": 1.0000000018441346
+            }
+          }
+        }
+      },
+      "5": {
+        "cells": 74,
+        "by_game_counts": {
+          "1": 27,
+          "2": 47
+        },
+        "baseline": [
+          {
+            "feature_id": "F01",
+            "valid_blocks": 74,
+            "blocks_with_hit": 74,
+            "median_opportunity": 89.5,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.04010800457763211,
+            "rate_std_across_valid_blocks": 0.03151322593615449
+          },
+          {
+            "feature_id": "F02",
+            "valid_blocks": 74,
+            "blocks_with_hit": 45,
+            "median_opportunity": 89.5,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.013547786206439063,
+            "rate_std_across_valid_blocks": 0.010831881165242562
+          },
+          {
+            "feature_id": "F03",
+            "valid_blocks": 74,
+            "blocks_with_hit": 68,
+            "median_opportunity": 89.5,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.029327794652083957,
+            "rate_std_across_valid_blocks": 0.02491383436172039
+          },
+          {
+            "feature_id": "F04",
+            "valid_blocks": 74,
+            "blocks_with_hit": 62,
+            "median_opportunity": 89.5,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.022144677491131547,
+            "rate_std_across_valid_blocks": 0.016101894200947736
+          },
+          {
+            "feature_id": "F05",
+            "valid_blocks": 74,
+            "blocks_with_hit": 38,
+            "median_opportunity": 89.5,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.007654612924485436,
+            "rate_std_across_valid_blocks": 0.012889940393861458
+          },
+          {
+            "feature_id": "F06",
+            "valid_blocks": 74,
+            "blocks_with_hit": 11,
+            "median_opportunity": 89.5,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.006662015755245345
+          },
+          {
+            "feature_id": "F07",
+            "valid_blocks": 15,
+            "blocks_with_hit": 7,
+            "median_opportunity": 0.0,
+            "split_usable_blocks": 2,
+            "median_joint_split_valid_fraction": 0.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.4988876515698588
+          },
+          {
+            "feature_id": "F08",
+            "valid_blocks": 74,
+            "blocks_with_hit": 8,
+            "median_opportunity": 8.0,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.053527706579400335
+          },
+          {
+            "feature_id": "F09",
+            "valid_blocks": 74,
+            "blocks_with_hit": 10,
+            "median_opportunity": 8.0,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.06562656894181719
+          },
+          {
+            "feature_id": "F10",
+            "valid_blocks": 74,
+            "blocks_with_hit": 29,
+            "median_opportunity": 8.0,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.07721300564232561
+          },
+          {
+            "feature_id": "F11",
+            "valid_blocks": 74,
+            "blocks_with_hit": 6,
+            "median_opportunity": 89.5,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.003973694022938001
+          },
+          {
+            "feature_id": "F12",
+            "valid_blocks": 68,
+            "blocks_with_hit": 67,
+            "median_opportunity": 3.0,
+            "split_usable_blocks": 51,
+            "median_joint_split_valid_fraction": 0.6,
+            "median_split_abs_difference": 0.22999999999999998,
+            "rate_std_across_valid_blocks": 0.20952962529677613
+          },
+          {
+            "feature_id": "F13",
+            "valid_blocks": 74,
+            "blocks_with_hit": 52,
+            "median_opportunity": 8.0,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.23112734487734488,
+            "rate_std_across_valid_blocks": 0.14163257691064482
+          },
+          {
+            "feature_id": "F14",
+            "valid_blocks": 74,
+            "blocks_with_hit": 18,
+            "median_opportunity": 8.0,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.08824592104655532
+          },
+          {
+            "feature_id": "F15",
+            "valid_blocks": 74,
+            "blocks_with_hit": 8,
+            "median_opportunity": 8.0,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.05051602449457317
+          },
+          {
+            "feature_id": "F16",
+            "valid_blocks": 74,
+            "blocks_with_hit": 8,
+            "median_opportunity": 8.0,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.03622378207218068
+          },
+          {
+            "feature_id": "F17",
+            "valid_blocks": 72,
+            "blocks_with_hit": 4,
+            "median_opportunity": 4.0,
+            "split_usable_blocks": 58,
+            "median_joint_split_valid_fraction": 0.9,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.0673981488606121
+          },
+          {
+            "feature_id": "F18",
+            "valid_blocks": 74,
+            "blocks_with_hit": 37,
+            "median_opportunity": 8.0,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.04005577755577755,
+            "rate_std_across_valid_blocks": 0.1060503040838798
+          }
+        ],
+        "embeddings": {
+          "cisr": {
+            "by_game_medians": {
+              "1": {
+                "split_distance_raw": 0.37965773481649656,
+                "split_distance_centered": 0.4697201070840401,
+                "reference_distance_raw": 0.7368402732732636,
+                "reference_distance_centered": 1.1158999735963437,
+                "discrimination_gain_raw": 0.3505304892543822,
+                "discrimination_gain_centered": 0.5176374853279173,
+                "ordered_distance_raw": 0.4179221926417771,
+                "ordered_distance_centered": 0.5246234760493312,
+                "resultant_norm": 0.7127261938844507
+              },
+              "2": {
+                "split_distance_raw": 0.3484068339003528,
+                "split_distance_centered": 0.5751078851591851,
+                "reference_distance_raw": 0.6315653192301036,
+                "reference_distance_centered": 0.9981414879919086,
+                "discrimination_gain_raw": 0.3352191945441721,
+                "discrimination_gain_centered": 0.4487026372853929,
+                "ordered_distance_raw": 0.27737958702066823,
+                "ordered_distance_centered": 0.46456866452621626,
+                "resultant_norm": 0.7284606613876154
+              }
+            },
+            "equal_game_mean_of_medians": {
+              "split_distance_raw": 0.3640322843584247,
+              "split_distance_centered": 0.5224139961216125,
+              "reference_distance_raw": 0.6842027962516837,
+              "reference_distance_centered": 1.0570207307941262,
+              "discrimination_gain_raw": 0.34287484189927714,
+              "discrimination_gain_centered": 0.4831700613066551,
+              "ordered_distance_raw": 0.34765088983122266,
+              "ordered_distance_centered": 0.49459607028777375,
+              "resultant_norm": 0.7205934276360331
+            },
+            "reference_matched_blocks": 74,
+            "reference_counts_by_game": {
+              "1": 27,
+              "2": 47
+            },
+            "median_reference_log_words_gap": 0.05473332451642965,
+            "paired_reference_game_medians": {
+              "1": {
+                "split_distance_raw": 0.37965773481649656,
+                "split_distance_centered": 0.4697201070840401,
+                "reference_distance_raw": 0.7368402732732636,
+                "reference_distance_centered": 1.1158999735963437,
+                "discrimination_gain_raw": 0.3505304892543822,
+                "discrimination_gain_centered": 0.5176374853279173,
+                "ordered_distance_raw": 0.4179221926417771,
+                "ordered_distance_centered": 0.5246234760493312,
+                "resultant_norm": 0.7127261938844507
+              },
+              "2": {
+                "split_distance_raw": 0.3484068339003528,
+                "split_distance_centered": 0.5751078851591851,
+                "reference_distance_raw": 0.6315653192301036,
+                "reference_distance_centered": 0.9981414879919086,
+                "discrimination_gain_raw": 0.3352191945441721,
+                "discrimination_gain_centered": 0.4487026372853929,
+                "ordered_distance_raw": 0.27737958702066823,
+                "ordered_distance_centered": 0.46456866452621626,
+                "resultant_norm": 0.7284606613876154
+              }
+            },
+            "paired_reference_equal_game_macro": {
+              "split_distance_raw": 0.3640322843584247,
+              "split_distance_centered": 0.5224139961216125,
+              "reference_distance_raw": 0.6842027962516837,
+              "reference_distance_centered": 1.0570207307941262,
+              "discrimination_gain_raw": 0.34287484189927714,
+              "discrimination_gain_centered": 0.4831700613066551,
+              "ordered_distance_raw": 0.34765088983122266,
+              "ordered_distance_centered": 0.49459607028777375,
+              "resultant_norm": 0.7205934276360331
+            }
+          },
+          "styledistance": {
+            "by_game_medians": {
+              "1": {
+                "split_distance_raw": 0.08932381084372672,
+                "split_distance_centered": 0.568710959725841,
+                "reference_distance_raw": 0.13490081507389667,
+                "reference_distance_centered": 0.914782157844915,
+                "discrimination_gain_raw": 0.048954321576061915,
+                "discrimination_gain_centered": 0.38674018515181763,
+                "ordered_distance_raw": 0.10067375771537523,
+                "ordered_distance_centered": 0.5863675707399977,
+                "resultant_norm": 0.9191204948446889
+              },
+              "2": {
+                "split_distance_raw": 0.10225658576199204,
+                "split_distance_centered": 0.6629161843086823,
+                "reference_distance_raw": 0.14071344088211152,
+                "reference_distance_centered": 0.9689915864366163,
+                "discrimination_gain_raw": 0.05000129136414268,
+                "discrimination_gain_centered": 0.3043445274345966,
+                "ordered_distance_raw": 0.07304204721772356,
+                "ordered_distance_centered": 0.5353460946387947,
+                "resultant_norm": 0.909275659496829
+              }
+            },
+            "equal_game_mean_of_medians": {
+              "split_distance_raw": 0.09579019830285937,
+              "split_distance_centered": 0.6158135720172616,
+              "reference_distance_raw": 0.1378071279780041,
+              "reference_distance_centered": 0.9418868721407656,
+              "discrimination_gain_raw": 0.0494778064701023,
+              "discrimination_gain_centered": 0.3455423562932071,
+              "ordered_distance_raw": 0.0868579024665494,
+              "ordered_distance_centered": 0.5608568326893961,
+              "resultant_norm": 0.914198077170759
+            },
+            "reference_matched_blocks": 74,
+            "reference_counts_by_game": {
+              "1": 27,
+              "2": 47
+            },
+            "median_reference_log_words_gap": 0.05473332451642965,
+            "paired_reference_game_medians": {
+              "1": {
+                "split_distance_raw": 0.08932381084372672,
+                "split_distance_centered": 0.568710959725841,
+                "reference_distance_raw": 0.13490081507389667,
+                "reference_distance_centered": 0.914782157844915,
+                "discrimination_gain_raw": 0.048954321576061915,
+                "discrimination_gain_centered": 0.38674018515181763,
+                "ordered_distance_raw": 0.10067375771537523,
+                "ordered_distance_centered": 0.5863675707399977,
+                "resultant_norm": 0.9191204948446889
+              },
+              "2": {
+                "split_distance_raw": 0.10225658576199204,
+                "split_distance_centered": 0.6629161843086823,
+                "reference_distance_raw": 0.14071344088211152,
+                "reference_distance_centered": 0.9689915864366163,
+                "discrimination_gain_raw": 0.05000129136414268,
+                "discrimination_gain_centered": 0.3043445274345966,
+                "ordered_distance_raw": 0.07304204721772356,
+                "ordered_distance_centered": 0.5353460946387947,
+                "resultant_norm": 0.909275659496829
+              }
+            },
+            "paired_reference_equal_game_macro": {
+              "split_distance_raw": 0.09579019830285937,
+              "split_distance_centered": 0.6158135720172616,
+              "reference_distance_raw": 0.1378071279780041,
+              "reference_distance_centered": 0.9418868721407656,
+              "discrimination_gain_raw": 0.0494778064701023,
+              "discrimination_gain_centered": 0.3455423562932071,
+              "ordered_distance_raw": 0.0868579024665494,
+              "ordered_distance_centered": 0.5608568326893961,
+              "resultant_norm": 0.914198077170759
+            }
+          }
+        }
+      },
+      "10": {
+        "cells": 74,
+        "by_game_counts": {
+          "1": 27,
+          "2": 47
+        },
+        "baseline": [
+          {
+            "feature_id": "F01",
+            "valid_blocks": 74,
+            "blocks_with_hit": 74,
+            "median_opportunity": 159.5,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.026195318001658502,
+            "rate_std_across_valid_blocks": 0.02423743018148594
+          },
+          {
+            "feature_id": "F02",
+            "valid_blocks": 74,
+            "blocks_with_hit": 55,
+            "median_opportunity": 159.5,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.012665751446931623,
+            "rate_std_across_valid_blocks": 0.010972636085025552
+          },
+          {
+            "feature_id": "F03",
+            "valid_blocks": 74,
+            "blocks_with_hit": 73,
+            "median_opportunity": 159.5,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.020870222939557984,
+            "rate_std_across_valid_blocks": 0.020301588545437343
+          },
+          {
+            "feature_id": "F04",
+            "valid_blocks": 74,
+            "blocks_with_hit": 73,
+            "median_opportunity": 159.5,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.016988140816800154,
+            "rate_std_across_valid_blocks": 0.013328607956744294
+          },
+          {
+            "feature_id": "F05",
+            "valid_blocks": 74,
+            "blocks_with_hit": 48,
+            "median_opportunity": 159.5,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.009919863365137779,
+            "rate_std_across_valid_blocks": 0.008284724258445725
+          },
+          {
+            "feature_id": "F06",
+            "valid_blocks": 74,
+            "blocks_with_hit": 20,
+            "median_opportunity": 159.5,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.004591440325572419
+          },
+          {
+            "feature_id": "F07",
+            "valid_blocks": 24,
+            "blocks_with_hit": 10,
+            "median_opportunity": 0.0,
+            "split_usable_blocks": 6,
+            "median_joint_split_valid_fraction": 0.0,
+            "median_split_abs_difference": 0.5,
+            "rate_std_across_valid_blocks": 0.44439018766044874
+          },
+          {
+            "feature_id": "F08",
+            "valid_blocks": 74,
+            "blocks_with_hit": 14,
+            "median_opportunity": 16.0,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.030922703030931493
+          },
+          {
+            "feature_id": "F09",
+            "valid_blocks": 74,
+            "blocks_with_hit": 12,
+            "median_opportunity": 16.0,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.03806705095683805
+          },
+          {
+            "feature_id": "F10",
+            "valid_blocks": 74,
+            "blocks_with_hit": 47,
+            "median_opportunity": 16.0,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.09946195008695008,
+            "rate_std_across_valid_blocks": 0.06402881568511536
+          },
+          {
+            "feature_id": "F11",
+            "valid_blocks": 74,
+            "blocks_with_hit": 12,
+            "median_opportunity": 159.5,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.004214603687345677
+          },
+          {
+            "feature_id": "F12",
+            "valid_blocks": 74,
+            "blocks_with_hit": 74,
+            "median_opportunity": 6.5,
+            "split_usable_blocks": 70,
+            "median_joint_split_valid_fraction": 0.9666666666666667,
+            "median_split_abs_difference": 0.21944444444444444,
+            "rate_std_across_valid_blocks": 0.15932738024492732
+          },
+          {
+            "feature_id": "F13",
+            "valid_blocks": 74,
+            "blocks_with_hit": 69,
+            "median_opportunity": 16.0,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.15143518518518517,
+            "rate_std_across_valid_blocks": 0.09408037878511048
+          },
+          {
+            "feature_id": "F14",
+            "valid_blocks": 74,
+            "blocks_with_hit": 27,
+            "median_opportunity": 16.0,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.06450050909230513
+          },
+          {
+            "feature_id": "F15",
+            "valid_blocks": 74,
+            "blocks_with_hit": 13,
+            "median_opportunity": 16.0,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.03874301894496983
+          },
+          {
+            "feature_id": "F16",
+            "valid_blocks": 74,
+            "blocks_with_hit": 17,
+            "median_opportunity": 15.0,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.04086708383360828
+          },
+          {
+            "feature_id": "F17",
+            "valid_blocks": 73,
+            "blocks_with_hit": 4,
+            "median_opportunity": 7.5,
+            "split_usable_blocks": 73,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.04963783947378458
+          },
+          {
+            "feature_id": "F18",
+            "valid_blocks": 74,
+            "blocks_with_hit": 51,
+            "median_opportunity": 16.0,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.10960019548448342,
+            "rate_std_across_valid_blocks": 0.09290024903623831
+          }
+        ],
+        "embeddings": {
+          "cisr": {
+            "by_game_medians": {
+              "1": {
+                "split_distance_raw": 0.228287891174261,
+                "split_distance_centered": 0.31097904446069197,
+                "reference_distance_raw": 0.5417107987648263,
+                "reference_distance_centered": 0.8244743430190957,
+                "discrimination_gain_raw": 0.28198751193144633,
+                "discrimination_gain_centered": 0.45025986046622773,
+                "ordered_distance_raw": 0.25711918063794326,
+                "ordered_distance_centered": 0.38563075575317607,
+                "resultant_norm": 0.6471989274955241
+              },
+              "2": {
+                "split_distance_raw": 0.20885929549956217,
+                "split_distance_centered": 0.3893629535482471,
+                "reference_distance_raw": 0.5617912452767619,
+                "reference_distance_centered": 0.9258352578973916,
+                "discrimination_gain_raw": 0.30290324960905984,
+                "discrimination_gain_centered": 0.5272354059911903,
+                "ordered_distance_raw": 0.20723424809713675,
+                "ordered_distance_centered": 0.3622400627434681,
+                "resultant_norm": 0.6854571667660017
+              }
+            },
+            "equal_game_mean_of_medians": {
+              "split_distance_raw": 0.21857359333691156,
+              "split_distance_centered": 0.3501709990044696,
+              "reference_distance_raw": 0.5517510220207942,
+              "reference_distance_centered": 0.8751548004582437,
+              "discrimination_gain_raw": 0.29244538077025306,
+              "discrimination_gain_centered": 0.48874763322870907,
+              "ordered_distance_raw": 0.23217671436754,
+              "ordered_distance_centered": 0.3739354092483221,
+              "resultant_norm": 0.6663280471307629
+            },
+            "reference_matched_blocks": 74,
+            "reference_counts_by_game": {
+              "1": 27,
+              "2": 47
+            },
+            "median_reference_log_words_gap": 0.08438739227754732,
+            "paired_reference_game_medians": {
+              "1": {
+                "split_distance_raw": 0.228287891174261,
+                "split_distance_centered": 0.31097904446069197,
+                "reference_distance_raw": 0.5417107987648263,
+                "reference_distance_centered": 0.8244743430190957,
+                "discrimination_gain_raw": 0.28198751193144633,
+                "discrimination_gain_centered": 0.45025986046622773,
+                "ordered_distance_raw": 0.25711918063794326,
+                "ordered_distance_centered": 0.38563075575317607,
+                "resultant_norm": 0.6471989274955241
+              },
+              "2": {
+                "split_distance_raw": 0.20885929549956217,
+                "split_distance_centered": 0.3893629535482471,
+                "reference_distance_raw": 0.5617912452767619,
+                "reference_distance_centered": 0.9258352578973916,
+                "discrimination_gain_raw": 0.30290324960905984,
+                "discrimination_gain_centered": 0.5272354059911903,
+                "ordered_distance_raw": 0.20723424809713675,
+                "ordered_distance_centered": 0.3622400627434681,
+                "resultant_norm": 0.6854571667660017
+              }
+            },
+            "paired_reference_equal_game_macro": {
+              "split_distance_raw": 0.21857359333691156,
+              "split_distance_centered": 0.3501709990044696,
+              "reference_distance_raw": 0.5517510220207942,
+              "reference_distance_centered": 0.8751548004582437,
+              "discrimination_gain_raw": 0.29244538077025306,
+              "discrimination_gain_centered": 0.48874763322870907,
+              "ordered_distance_raw": 0.23217671436754,
+              "ordered_distance_centered": 0.3739354092483221,
+              "resultant_norm": 0.6663280471307629
+            }
+          },
+          "styledistance": {
+            "by_game_medians": {
+              "1": {
+                "split_distance_raw": 0.047963714053381554,
+                "split_distance_centered": 0.3996732575050839,
+                "reference_distance_raw": 0.0759269611119888,
+                "reference_distance_centered": 0.7625231977110865,
+                "discrimination_gain_raw": 0.02214810091846861,
+                "discrimination_gain_centered": 0.2604580991154178,
+                "ordered_distance_raw": 0.05117303814765961,
+                "ordered_distance_centered": 0.44906248998431053,
+                "resultant_norm": 0.9012192721044695
+              },
+              "2": {
+                "split_distance_raw": 0.04765822137225232,
+                "split_distance_centered": 0.47572194610754326,
+                "reference_distance_raw": 0.09826064759291246,
+                "reference_distance_centered": 0.8885084498764005,
+                "discrimination_gain_raw": 0.05099297605680462,
+                "discrimination_gain_centered": 0.46419225659647984,
+                "ordered_distance_raw": 0.047511532704697546,
+                "ordered_distance_centered": 0.49197933433844176,
+                "resultant_norm": 0.9036076584873378
+              }
+            },
+            "equal_game_mean_of_medians": {
+              "split_distance_raw": 0.04781096771281694,
+              "split_distance_centered": 0.43769760180631356,
+              "reference_distance_raw": 0.08709380435245062,
+              "reference_distance_centered": 0.8255158237937434,
+              "discrimination_gain_raw": 0.03657053848763661,
+              "discrimination_gain_centered": 0.3623251778559488,
+              "ordered_distance_raw": 0.04934228542617858,
+              "ordered_distance_centered": 0.47052091216137615,
+              "resultant_norm": 0.9024134652959037
+            },
+            "reference_matched_blocks": 74,
+            "reference_counts_by_game": {
+              "1": 27,
+              "2": 47
+            },
+            "median_reference_log_words_gap": 0.08438739227754732,
+            "paired_reference_game_medians": {
+              "1": {
+                "split_distance_raw": 0.047963714053381554,
+                "split_distance_centered": 0.3996732575050839,
+                "reference_distance_raw": 0.0759269611119888,
+                "reference_distance_centered": 0.7625231977110865,
+                "discrimination_gain_raw": 0.02214810091846861,
+                "discrimination_gain_centered": 0.2604580991154178,
+                "ordered_distance_raw": 0.05117303814765961,
+                "ordered_distance_centered": 0.44906248998431053,
+                "resultant_norm": 0.9012192721044695
+              },
+              "2": {
+                "split_distance_raw": 0.04765822137225232,
+                "split_distance_centered": 0.47572194610754326,
+                "reference_distance_raw": 0.09826064759291246,
+                "reference_distance_centered": 0.8885084498764005,
+                "discrimination_gain_raw": 0.05099297605680462,
+                "discrimination_gain_centered": 0.46419225659647984,
+                "ordered_distance_raw": 0.047511532704697546,
+                "ordered_distance_centered": 0.49197933433844176,
+                "resultant_norm": 0.9036076584873378
+              }
+            },
+            "paired_reference_equal_game_macro": {
+              "split_distance_raw": 0.04781096771281694,
+              "split_distance_centered": 0.43769760180631356,
+              "reference_distance_raw": 0.08709380435245062,
+              "reference_distance_centered": 0.8255158237937434,
+              "discrimination_gain_raw": 0.03657053848763661,
+              "discrimination_gain_centered": 0.3623251778559488,
+              "ordered_distance_raw": 0.04934228542617858,
+              "ordered_distance_centered": 0.47052091216137615,
+              "resultant_norm": 0.9024134652959037
+            }
+          }
+        }
+      },
+      "20": {
+        "cells": 74,
+        "by_game_counts": {
+          "1": 27,
+          "2": 47
+        },
+        "baseline": [
+          {
+            "feature_id": "F01",
+            "valid_blocks": 74,
+            "blocks_with_hit": 74,
+            "median_opportunity": 330.0,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.018884395382259243,
+            "rate_std_across_valid_blocks": 0.02017101169478395
+          },
+          {
+            "feature_id": "F02",
+            "valid_blocks": 74,
+            "blocks_with_hit": 69,
+            "median_opportunity": 330.0,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.00924519486513736,
+            "rate_std_across_valid_blocks": 0.007758141053576687
+          },
+          {
+            "feature_id": "F03",
+            "valid_blocks": 74,
+            "blocks_with_hit": 73,
+            "median_opportunity": 330.0,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.015477417309568451,
+            "rate_std_across_valid_blocks": 0.016253017712893707
+          },
+          {
+            "feature_id": "F04",
+            "valid_blocks": 74,
+            "blocks_with_hit": 74,
+            "median_opportunity": 330.0,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.013732308713144778,
+            "rate_std_across_valid_blocks": 0.010225012896427878
+          },
+          {
+            "feature_id": "F05",
+            "valid_blocks": 74,
+            "blocks_with_hit": 60,
+            "median_opportunity": 330.0,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.007727205237047629,
+            "rate_std_across_valid_blocks": 0.005539039582650684
+          },
+          {
+            "feature_id": "F06",
+            "valid_blocks": 74,
+            "blocks_with_hit": 28,
+            "median_opportunity": 330.0,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.00329842212430107
+          },
+          {
+            "feature_id": "F07",
+            "valid_blocks": 33,
+            "blocks_with_hit": 19,
+            "median_opportunity": 0.0,
+            "split_usable_blocks": 14,
+            "median_joint_split_valid_fraction": 0.0,
+            "median_split_abs_difference": 0.63,
+            "rate_std_across_valid_blocks": 0.4259225988345054
+          },
+          {
+            "feature_id": "F08",
+            "valid_blocks": 74,
+            "blocks_with_hit": 28,
+            "median_opportunity": 32.0,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.023825057419417428
+          },
+          {
+            "feature_id": "F09",
+            "valid_blocks": 74,
+            "blocks_with_hit": 24,
+            "median_opportunity": 32.0,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.024119747810859606
+          },
+          {
+            "feature_id": "F10",
+            "valid_blocks": 74,
+            "blocks_with_hit": 62,
+            "median_opportunity": 32.0,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.06995943598884774,
+            "rate_std_across_valid_blocks": 0.04873267117360498
+          },
+          {
+            "feature_id": "F11",
+            "valid_blocks": 74,
+            "blocks_with_hit": 24,
+            "median_opportunity": 330.0,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.003735096308208371
+          },
+          {
+            "feature_id": "F12",
+            "valid_blocks": 74,
+            "blocks_with_hit": 74,
+            "median_opportunity": 13.0,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.15976447035077063,
+            "rate_std_across_valid_blocks": 0.13329217078122527
+          },
+          {
+            "feature_id": "F13",
+            "valid_blocks": 74,
+            "blocks_with_hit": 74,
+            "median_opportunity": 32.0,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.09674402122931533,
+            "rate_std_across_valid_blocks": 0.08633213579107026
+          },
+          {
+            "feature_id": "F14",
+            "valid_blocks": 74,
+            "blocks_with_hit": 35,
+            "median_opportunity": 32.0,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.04604342379775542
+          },
+          {
+            "feature_id": "F15",
+            "valid_blocks": 74,
+            "blocks_with_hit": 23,
+            "median_opportunity": 32.0,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.026041000073007418
+          },
+          {
+            "feature_id": "F16",
+            "valid_blocks": 74,
+            "blocks_with_hit": 28,
+            "median_opportunity": 31.0,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.041894306930373375
+          },
+          {
+            "feature_id": "F17",
+            "valid_blocks": 73,
+            "blocks_with_hit": 10,
+            "median_opportunity": 16.5,
+            "split_usable_blocks": 73,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0,
+            "rate_std_across_valid_blocks": 0.062138680011467454
+          },
+          {
+            "feature_id": "F18",
+            "valid_blocks": 74,
+            "blocks_with_hit": 64,
+            "median_opportunity": 32.0,
+            "split_usable_blocks": 74,
+            "median_joint_split_valid_fraction": 1.0,
+            "median_split_abs_difference": 0.0771534252783978,
+            "rate_std_across_valid_blocks": 0.06843102291014767
+          }
+        ],
+        "embeddings": {
+          "cisr": {
+            "by_game_medians": {
+              "1": {
+                "split_distance_raw": 0.14974018905296232,
+                "split_distance_centered": 0.20931446645789334,
+                "reference_distance_raw": 0.4865475397844327,
+                "reference_distance_centered": 0.8778000659972744,
+                "discrimination_gain_raw": 0.38007103670789877,
+                "discrimination_gain_centered": 0.7666320705099331,
+                "ordered_distance_raw": 0.15039374876673695,
+                "ordered_distance_centered": 0.26265319276263255,
+                "resultant_norm": 0.6133810464168006
+              },
+              "2": {
+                "split_distance_raw": 0.11829381034980828,
+                "split_distance_centered": 0.255068206521559,
+                "reference_distance_raw": 0.47519971271805495,
+                "reference_distance_centered": 0.9322930796856361,
+                "discrimination_gain_raw": 0.32639460784941854,
+                "discrimination_gain_centered": 0.6724184724104281,
+                "ordered_distance_raw": 0.11393391545642595,
+                "ordered_distance_centered": 0.21642509911587193,
+                "resultant_norm": 0.6525947795773932
+              }
+            },
+            "equal_game_mean_of_medians": {
+              "split_distance_raw": 0.1340169997013853,
+              "split_distance_centered": 0.23219133648972617,
+              "reference_distance_raw": 0.48087362625124386,
+              "reference_distance_centered": 0.9050465728414553,
+              "discrimination_gain_raw": 0.35323282227865865,
+              "discrimination_gain_centered": 0.7195252714601805,
+              "ordered_distance_raw": 0.13216383211158145,
+              "ordered_distance_centered": 0.23953914593925224,
+              "resultant_norm": 0.6329879129970969
+            },
+            "reference_matched_blocks": 69,
+            "reference_counts_by_game": {
+              "1": 25,
+              "2": 44
+            },
+            "median_reference_log_words_gap": 0.11419236752565487,
+            "paired_reference_game_medians": {
+              "1": {
+                "split_distance_raw": 0.14923360124927199,
+                "split_distance_centered": 0.20525448099914514,
+                "reference_distance_raw": 0.4865475397844327,
+                "reference_distance_centered": 0.8778000659972744,
+                "discrimination_gain_raw": 0.38007103670789877,
+                "discrimination_gain_centered": 0.7666320705099331,
+                "ordered_distance_raw": 0.15017944330214528,
+                "ordered_distance_centered": 0.23842695421795357,
+                "resultant_norm": 0.6177174827652482
+              },
+              "2": {
+                "split_distance_raw": 0.11866532447981921,
+                "split_distance_centered": 0.25334575526720315,
+                "reference_distance_raw": 0.47519971271805495,
+                "reference_distance_centered": 0.9322930796856361,
+                "discrimination_gain_raw": 0.32639460784941854,
+                "discrimination_gain_centered": 0.6724184724104281,
+                "ordered_distance_raw": 0.11785735987928275,
+                "ordered_distance_centered": 0.2134424401800139,
+                "resultant_norm": 0.6492834104687843
+              }
+            },
+            "paired_reference_equal_game_macro": {
+              "split_distance_raw": 0.1339494628645456,
+              "split_distance_centered": 0.22930011813317414,
+              "reference_distance_raw": 0.48087362625124386,
+              "reference_distance_centered": 0.9050465728414553,
+              "discrimination_gain_raw": 0.35323282227865865,
+              "discrimination_gain_centered": 0.7195252714601805,
+              "ordered_distance_raw": 0.13401840159071401,
+              "ordered_distance_centered": 0.22593469719898374,
+              "resultant_norm": 0.6335004466170162
+            }
+          },
+          "styledistance": {
+            "by_game_medians": {
+              "1": {
+                "split_distance_raw": 0.02619464904968041,
+                "split_distance_centered": 0.2645418797305438,
+                "reference_distance_raw": 0.06631574007252032,
+                "reference_distance_centered": 0.8427104320602596,
+                "discrimination_gain_raw": 0.050239543218449284,
+                "discrimination_gain_centered": 0.5998240440209728,
+                "ordered_distance_raw": 0.03169799904909776,
+                "ordered_distance_centered": 0.36501237910383466,
+                "resultant_norm": 0.8906937892842263
+              },
+              "2": {
+                "split_distance_raw": 0.02561001056997356,
+                "split_distance_centered": 0.34646048945480135,
+                "reference_distance_raw": 0.06550846175246243,
+                "reference_distance_centered": 0.9021701330297949,
+                "discrimination_gain_raw": 0.037397496268930686,
+                "discrimination_gain_centered": 0.5700386401139987,
+                "ordered_distance_raw": 0.025073607797997832,
+                "ordered_distance_centered": 0.3266251170529131,
+                "resultant_norm": 0.8958047653558924
+              }
+            },
+            "equal_game_mean_of_medians": {
+              "split_distance_raw": 0.025902329809826985,
+              "split_distance_centered": 0.3055011845926726,
+              "reference_distance_raw": 0.06591210091249138,
+              "reference_distance_centered": 0.8724402825450273,
+              "discrimination_gain_raw": 0.043818519743689985,
+              "discrimination_gain_centered": 0.5849313420674858,
+              "ordered_distance_raw": 0.028385803423547795,
+              "ordered_distance_centered": 0.34581874807837387,
+              "resultant_norm": 0.8932492773200593
+            },
+            "reference_matched_blocks": 69,
+            "reference_counts_by_game": {
+              "1": 25,
+              "2": 44
+            },
+            "median_reference_log_words_gap": 0.11419236752565487,
+            "paired_reference_game_medians": {
+              "1": {
+                "split_distance_raw": 0.025931869839727246,
+                "split_distance_centered": 0.25415737414391687,
+                "reference_distance_raw": 0.06631574007252032,
+                "reference_distance_centered": 0.8427104320602596,
+                "discrimination_gain_raw": 0.050239543218449284,
+                "discrimination_gain_centered": 0.5998240440209728,
+                "ordered_distance_raw": 0.03169799904909776,
+                "ordered_distance_centered": 0.36501237910383466,
+                "resultant_norm": 0.891859545549694
+              },
+              "2": {
+                "split_distance_raw": 0.025712619347802064,
+                "split_distance_centered": 0.33586932703742645,
+                "reference_distance_raw": 0.06550846175246243,
+                "reference_distance_centered": 0.9021701330297949,
+                "discrimination_gain_raw": 0.037397496268930686,
+                "discrimination_gain_centered": 0.5700386401139987,
+                "ordered_distance_raw": 0.025769816993045258,
+                "ordered_distance_centered": 0.3184866318556239,
+                "resultant_norm": 0.8956458409439827
+              }
+            },
+            "paired_reference_equal_game_macro": {
+              "split_distance_raw": 0.025822244593764657,
+              "split_distance_centered": 0.2950133505906717,
+              "reference_distance_raw": 0.06591210091249138,
+              "reference_distance_centered": 0.8724402825450273,
+              "discrimination_gain_raw": 0.043818519743689985,
+              "discrimination_gain_centered": 0.5849313420674858,
+              "ordered_distance_raw": 0.028733908021071508,
+              "ordered_distance_centered": 0.34174950547972927,
+              "resultant_norm": 0.8937526932468384
+            }
+          }
+        }
+      }
+    }
+  },
+  "pilot_id": "style-reliability-001",
+  "analyzed_on": "2026-12-01",
+  "games": [
+    1,
+    2
+  ],
+  "messages": 5920,
+  "directed_streams": 82,
+  "phase_cells": 838,
+  "blocks": 1384,
+  "interpretation": "Split consistency and nuisance association, not established social influence or stable personality."
+}

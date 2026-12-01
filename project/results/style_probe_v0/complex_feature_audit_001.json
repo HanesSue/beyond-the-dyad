@@ -1,0 +1,2779 @@
+{
+  "audit_id": "complex-feature-audit-001",
+  "executed_on": "2026-12-01",
+  "source_sha256": {
+    "project/data/style-probes/human-message-sample.jsonl": "e2cd7e02c12b5155a2c367174fa1ee3e9209f83cf06e20a9f9e439e5f85c40ba",
+    "project/results/style_probe_v0/baseline_details.jsonl": "a573616eeec0796a98c3f7cfae4806e0d3f2c0b26f12957352f2ccd913db8f9e",
+    "project/experiments/style_probe/audit_complex_features.py": "d49f338eb63cfc966812ffa772c38632f59a5c77e9ed897202babb24a6355985",
+    "project/experiments/style_probe/baseline_features.py": "49774269e8c53e72c13445afc10760e25df5b757104419ffc37ebc9456368769"
+  },
+  "scope": "Frozen 60-message development sample; F07, F12 and F18 only. No new style coordinates, encoder run or feature-rule edits.",
+  "summary": {
+    "F07": {
+      "messages": 60,
+      "valid_messages": 4,
+      "messages_with_hit": 2,
+      "total_count": 2,
+      "total_opportunity": 4
+    },
+    "F12": {
+      "messages": 60,
+      "valid_messages": 26,
+      "messages_with_hit": 20,
+      "total_count": 32,
+      "total_opportunity": 46
+    },
+    "F18": {
+      "messages": 60,
+      "valid_messages": 60,
+      "messages_with_hit": 16,
+      "total_count": 17,
+      "total_opportunity": 124
+    }
+  },
+  "unresolved_s_d_forms": {
+    "messages": 14,
+    "tokens": 18,
+    "items": [
+      {
+        "message_id": "g1-m1362",
+        "matches": [
+          {
+            "text": "I'd",
+            "start": 49,
+            "end": 52
+          }
+        ],
+        "interpretation": "Forms excluded by the conservative s/d policy; some may be resolvable in context. Not an estimated number of missed valid opportunities."
+      },
+      {
+        "message_id": "g1-m2302",
+        "matches": [
+          {
+            "text": "That’s",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "interpretation": "Forms excluded by the conservative s/d policy; some may be resolvable in context. Not an estimated number of missed valid opportunities."
+      },
+      {
+        "message_id": "g1-m2399",
+        "matches": [
+          {
+            "text": "he's",
+            "start": 5,
+            "end": 9
+          }
+        ],
+        "interpretation": "Forms excluded by the conservative s/d policy; some may be resolvable in context. Not an estimated number of missed valid opportunities."
+      },
+      {
+        "message_id": "g2-m1367",
+        "matches": [
+          {
+            "text": "He’s",
+            "start": 0,
+            "end": 4
+          }
+        ],
+        "interpretation": "Forms excluded by the conservative s/d policy; some may be resolvable in context. Not an estimated number of missed valid opportunities."
+      },
+      {
+        "message_id": "g2-m1879",
+        "matches": [
+          {
+            "text": "what’s",
+            "start": 3,
+            "end": 9
+          }
+        ],
+        "interpretation": "Forms excluded by the conservative s/d policy; some may be resolvable in context. Not an estimated number of missed valid opportunities."
+      },
+      {
+        "message_id": "g4-m2",
+        "matches": [
+          {
+            "text": "I'd",
+            "start": 178,
+            "end": 181
+          }
+        ],
+        "interpretation": "Forms excluded by the conservative s/d policy; some may be resolvable in context. Not an estimated number of missed valid opportunities."
+      },
+      {
+        "message_id": "g4-m423",
+        "matches": [
+          {
+            "text": "I'd",
+            "start": 130,
+            "end": 133
+          },
+          {
+            "text": "I'd",
+            "start": 315,
+            "end": 318
+          },
+          {
+            "text": "I'd",
+            "start": 357,
+            "end": 360
+          },
+          {
+            "text": "you'd",
+            "start": 368,
+            "end": 373
+          },
+          {
+            "text": "he's",
+            "start": 632,
+            "end": 636
+          }
+        ],
+        "interpretation": "Forms excluded by the conservative s/d policy; some may be resolvable in context. Not an estimated number of missed valid opportunities."
+      },
+      {
+        "message_id": "g6-m27",
+        "matches": [
+          {
+            "text": "I'd",
+            "start": 0,
+            "end": 3
+          }
+        ],
+        "interpretation": "Forms excluded by the conservative s/d policy; some may be resolvable in context. Not an estimated number of missed valid opportunities."
+      },
+      {
+        "message_id": "g6-m75",
+        "matches": [
+          {
+            "text": "that's",
+            "start": 138,
+            "end": 144
+          }
+        ],
+        "interpretation": "Forms excluded by the conservative s/d policy; some may be resolvable in context. Not an estimated number of missed valid opportunities."
+      },
+      {
+        "message_id": "g6-m227",
+        "matches": [
+          {
+            "text": "I'd",
+            "start": 39,
+            "end": 42
+          }
+        ],
+        "interpretation": "Forms excluded by the conservative s/d policy; some may be resolvable in context. Not an estimated number of missed valid opportunities."
+      },
+      {
+        "message_id": "g7-m190",
+        "matches": [
+          {
+            "text": "it's",
+            "start": 34,
+            "end": 38
+          }
+        ],
+        "interpretation": "Forms excluded by the conservative s/d policy; some may be resolvable in context. Not an estimated number of missed valid opportunities."
+      },
+      {
+        "message_id": "g8-m319",
+        "matches": [
+          {
+            "text": "That’s",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "interpretation": "Forms excluded by the conservative s/d policy; some may be resolvable in context. Not an estimated number of missed valid opportunities."
+      },
+      {
+        "message_id": "g10-m282",
+        "matches": [
+          {
+            "text": "that’d",
+            "start": 90,
+            "end": 96
+          }
+        ],
+        "interpretation": "Forms excluded by the conservative s/d policy; some may be resolvable in context. Not an estimated number of missed valid opportunities."
+      },
+      {
+        "message_id": "g11-m1308",
+        "matches": [
+          {
+            "text": "It's",
+            "start": 12,
+            "end": 16
+          }
+        ],
+        "interpretation": "Forms excluded by the conservative s/d policy; some may be resolvable in context. Not an estimated number of missed valid opportunities."
+      }
+    ]
+  },
+  "flags": [
+    {
+      "message_id": "g1-m2302",
+      "feature": "F18",
+      "issue": "assuming_requires_role_check",
+      "evidence": "French fleet disbands in the fall, assuming it leaves Bre. So if it gets into MAO, it will then vacate by sp",
+      "interpretation": "Check conditional adjunct versus a verb describing an assumption. Do not add every assuming token to a conditional count."
+    },
+    {
+      "message_id": "g6-m23",
+      "feature": "F07",
+      "issue": "auxiliary_question_matches_direct_do_rule",
+      "evidence": "Do you want a full on alliance against england or just an agreement of DMZs and who gets what territories.",
+      "interpretation": "Initial do is an interrogative auxiliary here; the direct-word regex does not establish an imperative or a request."
+    },
+    {
+      "message_id": "g8-m356",
+      "feature": "F12",
+      "issue": "affirmative_candidate_at_message_end",
+      "evidence": {
+        "text": "you have",
+        "start": 310,
+        "end": 318
+      },
+      "interpretation": "A clause-final affirmative contraction is not generally available. Review this denominator opportunity rather than treating the expanded form as a free choice."
+    },
+    {
+      "message_id": "g9-m736",
+      "feature": "F18",
+      "issue": "assuming_requires_role_check",
+      "evidence": " you move from LYO to Spa SC, (I’m assuming you’re moving Spa to Gas) and when I see that I will leave TYS a",
+      "interpretation": "Check conditional adjunct versus a verb describing an assumption. Do not add every assuming token to a conditional count."
+    }
+  ],
+  "constructed_diagnostics": [
+    {
+      "origin": "assistant_constructed_development_example",
+      "text": "I have not agreed.",
+      "features": {
+        "F12": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [
+            {
+              "text": "I have",
+              "start": 0,
+              "end": 6
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "origin": "assistant_constructed_development_example",
+      "text": "You are not helping.",
+      "features": {
+        "F12": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [
+            {
+              "text": "You are",
+              "start": 0,
+              "end": 7
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "origin": "assistant_constructed_development_example",
+      "text": "You can hold a line with two armies, which you have.",
+      "features": {
+        "F12": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [
+            {
+              "text": "you have",
+              "start": 43,
+              "end": 51
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "origin": "assistant_constructed_development_example",
+      "text": "Assuming France agrees, we can proceed.",
+      "features": {
+        "F12": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "origin": "assistant_constructed_development_example",
+      "text": "If France agrees, we can proceed.",
+      "features": {
+        "F12": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 1,
+          "opportunity": 1,
+          "valid": true,
+          "value": 1.0,
+          "hits": [
+            {
+              "sentence": 0,
+              "text": "If France agrees, we can proceed.",
+              "marker": "If"
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "origin": "assistant_constructed_development_example",
+      "text": "I am assuming France agrees.",
+      "features": {
+        "F12": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [
+            {
+              "text": "I am",
+              "start": 0,
+              "end": 4
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    }
+  ],
+  "records": [
+    {
+      "message_id": "g1-m233",
+      "text": "Хрен знает?\nI'm not thrilled with it, to be sure.",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 1,
+          "opportunity": 1,
+          "valid": true,
+          "value": 1.0,
+          "hits": [
+            {
+              "text": "I'm",
+              "start": 12,
+              "end": 15
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 2,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g1-m481",
+      "text": "Oh, I didn't reply yet, did I?  Yes, I can give that support.",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 1,
+          "opportunity": 1,
+          "valid": true,
+          "value": 1.0,
+          "hits": [
+            {
+              "text": "didn't",
+              "start": 6,
+              "end": 12
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 2,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g1-m1362",
+      "text": "Yeah for sure. Hey but thanks for all your help. I'd have died a lot sooner if not for you.",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 1,
+          "opportunity": 3,
+          "valid": true,
+          "value": 0.3333333333333333,
+          "hits": [
+            {
+              "sentence": 2,
+              "text": "I'd have died a lot sooner if not for you.",
+              "marker": "if"
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g1-m2302",
+      "text": "That’s fair, it could be a bounce we expect from you. Keep in mind that the French fleet disbands in the fall, assuming it leaves Bre. So if it gets into MAO, it will then vacate by spring",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [
+            {
+              "text": "it will",
+              "start": 159,
+              "end": 166
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 1,
+          "opportunity": 3,
+          "valid": true,
+          "value": 0.3333333333333333,
+          "hits": [
+            {
+              "sentence": 2,
+              "text": "So if it gets into MAO, it will then vacate by spring",
+              "marker": "if"
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g1-m2399",
+      "text": "Well he's correct about that",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g2-m510",
+      "text": "Yeah I like Austria - we’ve talked a lot. Don’t have anything formal worked out but you two are the two I’m closest with.",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 3,
+          "opportunity": 3,
+          "valid": true,
+          "value": 1.0,
+          "hits": [
+            {
+              "text": "we've",
+              "start": 22,
+              "end": 27
+            },
+            {
+              "text": "Don't",
+              "start": 42,
+              "end": 47
+            },
+            {
+              "text": "I'm",
+              "start": 104,
+              "end": 107
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 2,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g2-m1367",
+      "text": "He’s talking to me to about going after you",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g2-m1879",
+      "text": "So what’s going on with you?",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g2-m2722",
+      "text": "I mean he did succeed there",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g2-m2975",
+      "text": "Would that work for you?",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g3-m1383",
+      "text": "Oh boy. Italy too 😂",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 2,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g3-m1646",
+      "text": "Done! Taking Rumania in the Spring?",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 2,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g3-m1719",
+      "text": "Well, if things go accordingly then Italy should be losing two builds this season.",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 1,
+          "opportunity": 1,
+          "valid": true,
+          "value": 1.0,
+          "hits": [
+            {
+              "sentence": 0,
+              "text": "Well, if things go accordingly then Italy should be losing two builds this season.",
+              "marker": "if"
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g3-m1766",
+      "text": "Word, I'll put the moves in.",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 1,
+          "opportunity": 1,
+          "valid": true,
+          "value": 1.0,
+          "hits": [
+            {
+              "text": "I'll",
+              "start": 6,
+              "end": 10
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g3-m1827",
+      "text": "And then probably goes without saying my beautiful foreign Queens would love to allow their benevolent King Shetan The 1st to close out his empire at 12 scs generously bequeathing 11 scs to each Queen. (Not sure if that ends with a question mark or an exclamation point haha)",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 2,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g4-m2",
+      "text": "I'm hoping we can come to a few agreements. Burgundy is a trouble spot for us both. Could we dmz it? I think at the worst, non agression would be in both our best interests, but I'd definitely be open to any proposition you've got",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 2,
+          "opportunity": 2,
+          "valid": true,
+          "value": 1.0,
+          "hits": [
+            {
+              "text": "I'm",
+              "start": 0,
+              "end": 3
+            },
+            {
+              "text": "you've",
+              "start": 220,
+              "end": 226
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 4,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g4-m423",
+      "text": "Alright can we renegotiate? I'm not sure what France said to sway you. Was it the three initial builds? Cuz you can have Belgium. I'd just really prefer to knock out France. Belgium brest and Portugal can be yours. All I want is Paris and Italy can take Marseilles and Spain. Really we can really negotiate however I'd just rather not be at odds w you. Now I'd figure you'd much rather ally w me seeing as France has struck a deal w every nation I've talked to so far which makes him not that trustworthy and he has three fleets that can easily slip in your back door to my one that you have pinned on land... So if you head my way he's gonna walk in your back door. I would bet you money. What do you say? Can we strike some sort of deal?",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 2,
+          "opportunity": 3,
+          "valid": true,
+          "value": 0.6666666666666666,
+          "hits": [
+            {
+              "text": "I'm",
+              "start": 28,
+              "end": 31
+            },
+            {
+              "text": "I've",
+              "start": 446,
+              "end": 450
+            },
+            {
+              "text": "you have",
+              "start": 583,
+              "end": 591
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 1,
+          "opportunity": 13,
+          "valid": true,
+          "value": 0.07692307692307693,
+          "hits": [
+            {
+              "sentence": 9,
+              "text": "So if you head my way he's gonna walk in your back door.",
+              "marker": "if"
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g4-m438",
+      "text": "\"hold",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g4-m819",
+      "text": "It guarantees England Holland and guarantees me Belgium. And England already has Kiel.",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 2,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g4-m1359",
+      "text": "16 min to figure this out",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g5-m71",
+      "text": "Yup. We go in hard, dig out Turkey, then you go after France, Austria goes after Germany, and I go after Scandinavia and England. Or you and I turn on Austria and crush him between us. Either way, you and I make perfect natural allies.",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 4,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g5-m105",
+      "text": "Sweet",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g5-m177",
+      "text": "Talk to me. If we don't work together austria/russia will win",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 1,
+          "opportunity": 1,
+          "valid": true,
+          "value": 1.0,
+          "hits": [
+            {
+              "text": "don't",
+              "start": 18,
+              "end": 23
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 1,
+          "opportunity": 2,
+          "valid": true,
+          "value": 0.5,
+          "hits": [
+            {
+              "sentence": 1,
+              "text": "If we don't work together austria/russia will win",
+              "marker": "If"
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g5-m324",
+      "text": "Ok, sounds like a plan. So we’re both on the same page, I move to med and you move to Norwegian and we’re good?",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 2,
+          "opportunity": 2,
+          "valid": true,
+          "value": 1.0,
+          "hits": [
+            {
+              "text": "we're",
+              "start": 27,
+              "end": 32
+            },
+            {
+              "text": "we're",
+              "start": 100,
+              "end": 105
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 2,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g5-m378",
+      "text": "Where else are you going to go if not after me?",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 1,
+          "opportunity": 1,
+          "valid": true,
+          "value": 1.0,
+          "hits": [
+            {
+              "sentence": 0,
+              "text": "Where else are you going to go if not after me?",
+              "marker": "if"
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g6-m23",
+      "text": "So... what are you going to do about ruhr? The rest of S01 really depends on where we want this to go. Do you want a full on alliance against england or just an agreement of DMZs and who gets what territories.",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 4,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g6-m27",
+      "text": "I'd love to take all of the balkans and Rumania then all of Italy and France in the next 2 years. Seems like a decent opening!? How about you? 🙂",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 4,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g6-m75",
+      "text": "Nice! Have to take some time to think about this tactically but I think we're in a good spot.\n\n I'm kind of surprised Italy took Trieste, that's statistically a pretty bad move for Italy.",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 2,
+          "opportunity": 2,
+          "valid": true,
+          "value": 1.0,
+          "hits": [
+            {
+              "text": "we're",
+              "start": 72,
+              "end": 77
+            },
+            {
+              "text": "I'm",
+              "start": 96,
+              "end": 99
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 3,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g6-m224",
+      "text": "Good stuff.",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g6-m227",
+      "text": "If we didn't need the centers so badly I'd convoy to Livonia anyway.",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 1,
+          "opportunity": 1,
+          "valid": true,
+          "value": 1.0,
+          "hits": [
+            {
+              "text": "didn't",
+              "start": 6,
+              "end": 12
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 1,
+          "opportunity": 1,
+          "valid": true,
+          "value": 1.0,
+          "hits": [
+            {
+              "sentence": 0,
+              "text": "If we didn't need the centers so badly I'd convoy to Livonia anyway.",
+              "marker": "If"
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g7-m190",
+      "text": "Bounce in tri, you can so adr but it's a tough sell. Alb is much easier to sell. Then alb - ion",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 3,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g7-m206",
+      "text": "Yeah I have been getting some vibes that russia is not telling a lot of truths so we will see",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 3,
+          "valid": true,
+          "value": 0.0,
+          "hits": [
+            {
+              "text": "I have",
+              "start": 5,
+              "end": 11
+            },
+            {
+              "text": "is not",
+              "start": 48,
+              "end": 54
+            },
+            {
+              "text": "we will",
+              "start": 82,
+              "end": 89
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g7-m299",
+      "text": "Wrong person 😛",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g7-m343",
+      "text": "I did not tell France to go Ruh, I don’t want that much pressure on you and it would be better for us if he went Bel and I bounced him",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 1,
+          "opportunity": 2,
+          "valid": true,
+          "value": 0.5,
+          "hits": [
+            {
+              "text": "don't",
+              "start": 35,
+              "end": 40
+            },
+            {
+              "text": "did not",
+              "start": 2,
+              "end": 9
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 1,
+          "opportunity": 1,
+          "valid": true,
+          "value": 1.0,
+          "hits": [
+            {
+              "sentence": 0,
+              "text": "I did not tell France to go Ruh, I don't want that much pressure on you and it would be better for us if he went Bel and I bounced him",
+              "marker": "if"
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g7-m557",
+      "text": "If not, you could cover Lon with it for peace of mind",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 1,
+          "opportunity": 1,
+          "valid": true,
+          "value": 1.0,
+          "hits": [
+            {
+              "sentence": 0,
+              "text": "If not, you could cover Lon with it for peace of mind",
+              "marker": "If"
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g8-m66",
+      "text": "How about your side of things?",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g8-m255",
+      "text": "Or are you actually going to try to take Vienna?",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g8-m319",
+      "text": "That’s all I’ve been looking for from the start. You’ve pushed full force into Italy but I think we can still turn around go north.",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 2,
+          "opportunity": 2,
+          "valid": true,
+          "value": 1.0,
+          "hits": [
+            {
+              "text": "I've",
+              "start": 11,
+              "end": 15
+            },
+            {
+              "text": "You've",
+              "start": 49,
+              "end": 55
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 2,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g8-m356",
+      "text": "No.  I think England and Germany are at each other's throats and if I were you, I would balance that power (make sure neither wins out) and consolidate gains against Italy.  It takes naval superiority (or a unit behind munich) to break through into Germany.  You can hold a stalemate line with 2 armies, which you have.",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [
+            {
+              "text": "you have",
+              "start": 310,
+              "end": 318
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 1,
+          "opportunity": 4,
+          "valid": true,
+          "value": 0.25,
+          "hits": [
+            {
+              "sentence": 1,
+              "text": "I think England and Germany are at each other's throats and if I were you, I would balance that power (make sure neither wins out) and consolidate gains against Italy.",
+              "marker": "if"
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g8-m813",
+      "text": "Because, I’m still committed to obtaining our optimal results. So, I’m asking what it would take for you not to overcommit to the south?",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 2,
+          "opportunity": 2,
+          "valid": true,
+          "value": 1.0,
+          "hits": [
+            {
+              "text": "I'm",
+              "start": 9,
+              "end": 12
+            },
+            {
+              "text": "I'm",
+              "start": 67,
+              "end": 70
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 2,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g9-m228",
+      "text": "Great, sounds like a plan then",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g9-m563",
+      "text": "Russia is planning on supporting Germany against France and England, if you did so as well that would slow them down. You could use your two Balkan units to help us against Turkey. We could get you Bul and help you keep it. I have some ideas for move combinations if you agree",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [
+            {
+              "text": "I have",
+              "start": 224,
+              "end": 230
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 2,
+          "opportunity": 4,
+          "valid": true,
+          "value": 0.5,
+          "hits": [
+            {
+              "sentence": 0,
+              "text": "Russia is planning on supporting Germany against France and England, if you did so as well that would slow them down.",
+              "marker": "if"
+            },
+            {
+              "sentence": 3,
+              "text": "I have some ideas for move combinations if you agree",
+              "marker": "if"
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g9-m704",
+      "text": "I'm mostly worried that they'll act alone or worse, make a move on me.",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 2,
+          "opportunity": 2,
+          "valid": true,
+          "value": 1.0,
+          "hits": [
+            {
+              "text": "I'm",
+              "start": 0,
+              "end": 3
+            },
+            {
+              "text": "they'll",
+              "start": 24,
+              "end": 31
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g9-m736",
+      "text": "Here I my view:\nTYS is more vulnerable for me than LYO is for you, it borders two of my home centers which as opposed to 1 home and 1 neutral for you. Additionally, you are in a very good position to defend those centers if I were to move into LYO. So I propose that I hold in TYS and you move from LYO to Spa SC, (I’m assuming you’re moving Spa to Gas) and when I see that I will leave TYS and our DMZ will be in effect.",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 2,
+          "opportunity": 4,
+          "valid": true,
+          "value": 0.5,
+          "hits": [
+            {
+              "text": "I'm",
+              "start": 315,
+              "end": 318
+            },
+            {
+              "text": "you're",
+              "start": 328,
+              "end": 334
+            },
+            {
+              "text": "you are",
+              "start": 165,
+              "end": 172
+            },
+            {
+              "text": "I will",
+              "start": 374,
+              "end": 380
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 1,
+          "opportunity": 4,
+          "valid": true,
+          "value": 0.25,
+          "hits": [
+            {
+              "sentence": 2,
+              "text": "Additionally, you are in a very good position to defend those centers if I were to move into LYO.",
+              "marker": "if"
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g9-m1160",
+      "text": "You could easily bounce off of Stp or Norway and tell anyone suspicious that you thought you could easily get tricky, or something of that nature.",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g10-m119",
+      "text": "Would you be interested in an adventure south?",
+      "features": {
+        "F07": {
+          "count": 1,
+          "opportunity": 1,
+          "valid": true,
+          "value": 1.0,
+          "hits": [
+            {
+              "sentence": 0,
+              "text": "Would you"
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g10-m181",
+      "text": "Scratch that",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g10-m282",
+      "text": "If you can put your fleets on the west so you can get around Spain and put pressure there that’d be great. Especially because France is all armies on the main area.",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 1,
+          "opportunity": 2,
+          "valid": true,
+          "value": 0.5,
+          "hits": [
+            {
+              "sentence": 0,
+              "text": "If you can put your fleets on the west so you can get around Spain and put pressure there that'd be great.",
+              "marker": "If"
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g10-m629",
+      "text": "Yep I'll get Gal out of the way and let you get up there to support yourself in the push toward Berlin.  As for moves, Bot-Bal, War S Lvn-Pru, Lvn-Pru might succeed if I ask France (who owes me a favor) to tap Sil?  Or you could counter attack next season after you have Gal in place.",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 1,
+          "opportunity": 2,
+          "valid": true,
+          "value": 0.5,
+          "hits": [
+            {
+              "text": "I'll",
+              "start": 4,
+              "end": 8
+            },
+            {
+              "text": "you have",
+              "start": 262,
+              "end": 270
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 1,
+          "opportunity": 3,
+          "valid": true,
+          "value": 0.3333333333333333,
+          "hits": [
+            {
+              "sentence": 1,
+              "text": "As for moves, Bot-Bal, War S Lvn-Pru, Lvn-Pru might succeed if I ask France (who owes me a favor) to tap Sil?",
+              "marker": "if"
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g10-m686",
+      "text": "My army in Pie will be supporting Mar!  Unless we're using Mar-Bur to cut the support Bur can give to Mun, in which case Pie can support Gol-Mar as a beleagured garrison to make sure you hold onto it.",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 1,
+          "opportunity": 1,
+          "valid": true,
+          "value": 1.0,
+          "hits": [
+            {
+              "text": "we're",
+              "start": 47,
+              "end": 52
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 1,
+          "opportunity": 2,
+          "valid": true,
+          "value": 0.5,
+          "hits": [
+            {
+              "sentence": 1,
+              "text": "Unless we're using Mar-Bur to cut the support Bur can give to Mun, in which case Pie can support Gol-Mar as a beleagured garrison to make sure you hold onto it.",
+              "marker": "Unless"
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g11-m256",
+      "text": "They have been nice to me but have not really wanted to share their plans unfortunately.",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 2,
+          "valid": true,
+          "value": 0.0,
+          "hits": [
+            {
+              "text": "They have",
+              "start": 0,
+              "end": 9
+            },
+            {
+              "text": "have not",
+              "start": 30,
+              "end": 38
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g11-m456",
+      "text": "You’re in tight with France and I haven’t seen anything to make me think otherwise. Unfortunate that Russia messed up. I hope we can work together against France. I can make a great ally.",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 2,
+          "opportunity": 2,
+          "valid": true,
+          "value": 1.0,
+          "hits": [
+            {
+              "text": "You're",
+              "start": 0,
+              "end": 6
+            },
+            {
+              "text": "haven't",
+              "start": 34,
+              "end": 41
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 4,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g11-m582",
+      "text": "Okay we’ll go ahead with that then",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 1,
+          "opportunity": 1,
+          "valid": true,
+          "value": 1.0,
+          "hits": [
+            {
+              "text": "we'll",
+              "start": 5,
+              "end": 10
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g11-m891",
+      "text": "Nervous part of the game for me",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g11-m1308",
+      "text": "good luck.  It's probably best to support Trieste in and try to slip into Venice.",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 2,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g12-m78",
+      "text": "I did the same",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g12-m110",
+      "text": "Speaking of Italy - they're the one I haven't heard from yet.  You?",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 2,
+          "opportunity": 2,
+          "valid": true,
+          "value": 1.0,
+          "hits": [
+            {
+              "text": "they're",
+              "start": 20,
+              "end": 27
+            },
+            {
+              "text": "haven't",
+              "start": 38,
+              "end": 45
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 2,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g12-m555",
+      "text": "Can you support me moving Nth into Hol? And support Kie if possible? Once I get Hol I think I should be pretty good to hold off Russia from the north.",
+      "features": {
+        "F07": {
+          "count": 1,
+          "opportunity": 1,
+          "valid": true,
+          "value": 1.0,
+          "hits": [
+            {
+              "sentence": 0,
+              "text": "Can you"
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 1,
+          "opportunity": 3,
+          "valid": true,
+          "value": 0.3333333333333333,
+          "hits": [
+            {
+              "sentence": 1,
+              "text": "And support Kie if possible?",
+              "marker": "if"
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g12-m1127",
+      "text": "Thing is, I have to gamble to not lose a center",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [
+            {
+              "text": "I have",
+              "start": 10,
+              "end": 16
+            }
+          ],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 1,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    },
+    {
+      "message_id": "g12-m1153",
+      "text": "why does Tyr attack Pie? Just for defense in the future?",
+      "features": {
+        "F07": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+        },
+        "F12": {
+          "count": 0,
+          "opportunity": 0,
+          "valid": false,
+          "value": null,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+        },
+        "F18": {
+          "count": 0,
+          "opportunity": 2,
+          "valid": true,
+          "value": 0.0,
+          "hits": [],
+          "requires_manual_review": true,
+          "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+        }
+      }
+    }
+  ],
+  "metrics": null,
+  "limitations": [
+    "Flags and linguistic interpretations are assistant audit proposals, not independent human gold labels.",
+    "The length-stratified development sample does not estimate population proportions.",
+    "Raw v0 definitions, prior user labels and neural embeddings remain unchanged."
+  ]
+}

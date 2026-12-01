@@ -1,0 +1,35 @@
+{
+  "version": "style-observations-v1",
+  "source_sha256": {
+    "datasets/diplomacy/train.jsonl": "833d8ef26561bbd1921e9f5e730b2ebea0a59cec24f7082bfdcacb8b6cf30792",
+    "datasets/diplomacy/validation.jsonl": "6b2ca19991c7596693ea61b34b1be2d6ada3fcf6710472edd4afed841556e571",
+    "datasets/diplomacy/test.jsonl": "2061ee7f040d6d8016760cb146d7821fef57cfbb4ced868f233e63854257c050"
+  },
+  "code_sha256": {
+    "project/experiments/style_observations/prepare.py": "df3c2ee483bc2dc758a060ad3247307842f4b0a20f42aa50716f9a1f06d03a34",
+    "project/experiments/style_observations/common.py": "d0befa1eedb4525aef05084458b24517a81f2835bfb033d499bd072d9e69b927",
+    "project/experiments/style_observations/protocol.json": "d6989b6f7c90fca1ae3e311e6a255c92a6cb7f3876b46399fa236fe51665e340",
+    "project/experiments/style_probe/baseline_features.py": "49774269e8c53e72c13445afc10760e25df5b757104419ffc37ebc9456368769",
+    "project/experiments/style_probe/baseline_features_v1.py": "15341b4093230475cd2844220008f78cc1df977362bc53ec3a19dacca00b90de"
+  },
+  "messages": 17289,
+  "games": 12,
+  "participants": 84,
+  "directed_streams": 484,
+  "phase_cells": 3707,
+  "feature_rows": 311202,
+  "artifact_sha256": {
+    "messages.jsonl": "66f7d4f045a4d063a61f4c30f67f789a64a982ce33baace53d12803360e98be7",
+    "annotations_not_model_inputs.jsonl": "633421c814f174768be7ff7082401e62407cef89473a365ca5918a6a35b7831a",
+    "streams.jsonl": "cb8101e8a1e0eaad8f633933910f20ad0346acec8217f41e8f700126150ff993",
+    "phase_cells.jsonl": "ff95b923315f0ec661e7560ff646f7e9671f9a7e4dc672f8c1523195f8437552",
+    "participants.json": "8f17576073780fe6a020870c4b5928d3b2b094c37219630db2282b51d22eb5de",
+    "history_index.jsonl": "cde2c00826a18bf1cd5fb4711202cf9d97a2e3f8b25826cf32a48d26f5a35bdd",
+    "leave_one_game_out.json": "eb5bf977c02f03a38770c25fc95e5e5c06d10cc0950f16ff2503044214c40e7f",
+    "baseline.npz": "a3431a582b96d074dcd363b7c9a0539deeae26025811a4633a66d9054a6f9be2",
+    "feature_schema.json": "3cc5cc3c1d24764da8a2db49dcfcc25a12f806822f6d5be8a1f6f9b7f398e8a7"
+  },
+  "sqlite_path": ".cache/style-probe/observations-v1/observations.sqlite",
+  "sqlite_before_embeddings_sha256": "566a9df561b80f99ea8675fe6eb98f05942e1ac7fcaca402dcb9cbb154f72007",
+  "sqlite_note": "Embedding status will be added; final hash recorded in release manifest"
+}

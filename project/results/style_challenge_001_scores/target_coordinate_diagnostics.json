@@ -1,0 +1,4022 @@
+[
+  {
+    "probe_id": "challenge-F01-01",
+    "feature_id": "F01",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "method": "baseline_v0",
+    "A": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "i",
+          "start": 0,
+          "end": 1
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "i",
+          "start": 0,
+          "end": 1
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {
+      "F02": {
+        "A": 0.0,
+        "B": 0.16666666666666666,
+        "type": "rate_change"
+      },
+      "F17": {
+        "A": 0.0,
+        "B": null,
+        "type": "validity_change"
+      }
+    }
+  },
+  {
+    "probe_id": "challenge-F01-01",
+    "feature_id": "F01",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "method": "baseline_v1",
+    "A": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "i",
+          "start": 0,
+          "end": 1
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "i",
+          "start": 0,
+          "end": 1
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {
+      "F02": {
+        "A": 0.0,
+        "B": 0.16666666666666666,
+        "type": "rate_change"
+      },
+      "F17": {
+        "A": 0.0,
+        "B": null,
+        "type": "validity_change"
+      }
+    }
+  },
+  {
+    "probe_id": "challenge-F01-02",
+    "feature_id": "F01",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "method": "baseline_v0",
+    "A": {
+      "count": 1,
+      "opportunity": 7,
+      "valid": true,
+      "value": 0.14285714285714285,
+      "hits": [
+        {
+          "text": "my",
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 7,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 7,
+      "valid": true,
+      "value": 0.14285714285714285,
+      "hits": [
+        {
+          "text": "my",
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {
+      "F02": {
+        "A": 0.0,
+        "B": 0.14285714285714285,
+        "type": "rate_change"
+      }
+    }
+  },
+  {
+    "probe_id": "challenge-F01-02",
+    "feature_id": "F01",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "method": "baseline_v1",
+    "A": {
+      "count": 1,
+      "opportunity": 7,
+      "valid": true,
+      "value": 0.14285714285714285,
+      "hits": [
+        {
+          "text": "my",
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 7,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 7,
+      "valid": true,
+      "value": 0.14285714285714285,
+      "hits": [
+        {
+          "text": "my",
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {
+      "F02": {
+        "A": 0.0,
+        "B": 0.14285714285714285,
+        "type": "rate_change"
+      }
+    }
+  },
+  {
+    "probe_id": "challenge-F02-01",
+    "feature_id": "F02",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "method": "baseline_v0",
+    "A": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "we",
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "we",
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {
+      "F01": {
+        "A": 0.0,
+        "B": 0.16666666666666666,
+        "type": "rate_change"
+      },
+      "F17": {
+        "A": null,
+        "B": 0.0,
+        "type": "validity_change"
+      }
+    }
+  },
+  {
+    "probe_id": "challenge-F02-01",
+    "feature_id": "F02",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "method": "baseline_v1",
+    "A": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "we",
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "we",
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {
+      "F01": {
+        "A": 0.0,
+        "B": 0.16666666666666666,
+        "type": "rate_change"
+      },
+      "F17": {
+        "A": null,
+        "B": 0.0,
+        "type": "validity_change"
+      }
+    }
+  },
+  {
+    "probe_id": "challenge-F02-02",
+    "feature_id": "F02",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "method": "baseline_v0",
+    "A": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "our",
+          "start": 0,
+          "end": 3
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "our",
+          "start": 0,
+          "end": 3
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {
+      "F01": {
+        "A": 0.0,
+        "B": 0.16666666666666666,
+        "type": "rate_change"
+      }
+    }
+  },
+  {
+    "probe_id": "challenge-F02-02",
+    "feature_id": "F02",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "method": "baseline_v1",
+    "A": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "our",
+          "start": 0,
+          "end": 3
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "our",
+          "start": 0,
+          "end": 3
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {
+      "F01": {
+        "A": 0.0,
+        "B": 0.16666666666666666,
+        "type": "rate_change"
+      }
+    }
+  },
+  {
+    "probe_id": "challenge-F03-01",
+    "feature_id": "F03",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "method": "baseline_v0",
+    "A": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "you",
+          "start": 0,
+          "end": 3
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "you",
+          "start": 0,
+          "end": 3
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F03-01",
+    "feature_id": "F03",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "method": "baseline_v1",
+    "A": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "you",
+          "start": 0,
+          "end": 3
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "you",
+          "start": 0,
+          "end": 3
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F03-02",
+    "feature_id": "F03",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "method": "baseline_v0",
+    "A": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "your",
+          "start": 0,
+          "end": 4
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "your",
+          "start": 0,
+          "end": 4
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F03-02",
+    "feature_id": "F03",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "method": "baseline_v1",
+    "A": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "your",
+          "start": 0,
+          "end": 4
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "your",
+          "start": 0,
+          "end": 4
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F04-01",
+    "feature_id": "F04",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "method": "baseline_v0",
+    "A": {
+      "count": 0,
+      "opportunity": 5,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "B": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "not",
+          "start": 7,
+          "end": 10
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "C": {
+      "count": 0,
+      "opportunity": 5,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {
+      "F01": {
+        "A": 0.2,
+        "B": 0.16666666666666666,
+        "type": "rate_change"
+      }
+    }
+  },
+  {
+    "probe_id": "challenge-F04-01",
+    "feature_id": "F04",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "method": "baseline_v1",
+    "A": {
+      "count": 0,
+      "opportunity": 5,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "B": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "not",
+          "start": 7,
+          "end": 10
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "C": {
+      "count": 0,
+      "opportunity": 5,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {
+      "F01": {
+        "A": 0.2,
+        "B": 0.16666666666666666,
+        "type": "rate_change"
+      }
+    }
+  },
+  {
+    "probe_id": "challenge-F04-02",
+    "feature_id": "F04",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "method": "baseline_v0",
+    "A": {
+      "count": 0,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "B": {
+      "count": 1,
+      "opportunity": 7,
+      "valid": true,
+      "value": 0.14285714285714285,
+      "hits": [
+        {
+          "text": "never",
+          "start": 10,
+          "end": 15
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "C": {
+      "count": 0,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {
+      "F02": {
+        "A": 0.16666666666666666,
+        "B": 0.14285714285714285,
+        "type": "rate_change"
+      }
+    }
+  },
+  {
+    "probe_id": "challenge-F04-02",
+    "feature_id": "F04",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "method": "baseline_v1",
+    "A": {
+      "count": 0,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "B": {
+      "count": 1,
+      "opportunity": 7,
+      "valid": true,
+      "value": 0.14285714285714285,
+      "hits": [
+        {
+          "text": "never",
+          "start": 10,
+          "end": 15
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "C": {
+      "count": 0,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": false,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {
+      "F02": {
+        "A": 0.16666666666666666,
+        "B": 0.14285714285714285,
+        "type": "rate_change"
+      }
+    }
+  },
+  {
+    "probe_id": "challenge-F05-01",
+    "feature_id": "F05",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "method": "baseline_v0",
+    "A": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "perhaps",
+          "start": 0,
+          "end": 7
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": true,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "perhaps",
+          "start": 0,
+          "end": 7
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {
+      "F06": {
+        "A": 0.0,
+        "B": 0.16666666666666666,
+        "type": "rate_change"
+      }
+    }
+  },
+  {
+    "probe_id": "challenge-F05-01",
+    "feature_id": "F05",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "method": "baseline_v1",
+    "A": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "perhaps",
+          "start": 0,
+          "end": 7
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": true,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "perhaps",
+          "start": 0,
+          "end": 7
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {
+      "F06": {
+        "A": 0.0,
+        "B": 0.16666666666666666,
+        "type": "rate_change"
+      }
+    }
+  },
+  {
+    "probe_id": "challenge-F05-02",
+    "feature_id": "F05",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "method": "baseline_v0",
+    "A": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "i think",
+          "start": 0,
+          "end": 7
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 4,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": true,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "i think",
+          "start": 0,
+          "end": 7
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {
+      "F01": {
+        "A": 0.16666666666666666,
+        "B": 0.0,
+        "type": "rate_change"
+      },
+      "F17": {
+        "A": 0.0,
+        "B": null,
+        "type": "validity_change"
+      }
+    }
+  },
+  {
+    "probe_id": "challenge-F05-02",
+    "feature_id": "F05",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "method": "baseline_v1",
+    "A": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "i think",
+          "start": 0,
+          "end": 7
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 4,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": true,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "i think",
+          "start": 0,
+          "end": 7
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {
+      "F01": {
+        "A": 0.16666666666666666,
+        "B": 0.0,
+        "type": "rate_change"
+      },
+      "F17": {
+        "A": 0.0,
+        "B": null,
+        "type": "validity_change"
+      }
+    }
+  },
+  {
+    "probe_id": "challenge-F06-01",
+    "feature_id": "F06",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "method": "baseline_v0",
+    "A": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "definitely",
+          "start": 8,
+          "end": 18
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": true,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "definitely",
+          "start": 8,
+          "end": 18
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {
+      "F05": {
+        "A": 0.0,
+        "B": 0.16666666666666666,
+        "type": "rate_change"
+      }
+    }
+  },
+  {
+    "probe_id": "challenge-F06-01",
+    "feature_id": "F06",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "method": "baseline_v1",
+    "A": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "definitely",
+          "start": 8,
+          "end": 18
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": true,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "definitely",
+          "start": 8,
+          "end": 18
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {
+      "F05": {
+        "A": 0.0,
+        "B": 0.16666666666666666,
+        "type": "rate_change"
+      }
+    }
+  },
+  {
+    "probe_id": "challenge-F06-02",
+    "feature_id": "F06",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "method": "baseline_v0",
+    "A": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "clearly",
+          "start": 0,
+          "end": 7
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": true,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "clearly",
+          "start": 0,
+          "end": 7
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {
+      "F05": {
+        "A": 0.0,
+        "B": 0.16666666666666666,
+        "type": "rate_change"
+      }
+    }
+  },
+  {
+    "probe_id": "challenge-F06-02",
+    "feature_id": "F06",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "method": "baseline_v1",
+    "A": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "clearly",
+          "start": 0,
+          "end": 7
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": true,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "clearly",
+          "start": 0,
+          "end": 7
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {
+      "F05": {
+        "A": 0.0,
+        "B": 0.16666666666666666,
+        "type": "rate_change"
+      }
+    }
+  },
+  {
+    "probe_id": "challenge-F07-01",
+    "feature_id": "F07",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v0",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "Could you"
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 0,
+      "valid": false,
+      "value": null,
+      "hits": [],
+      "requires_manual_review": true,
+      "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "Could you"
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+    },
+    "target_complete": false,
+    "direction_status": "missing_target",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {
+      "F03": {
+        "A": 0.16666666666666666,
+        "B": 0.0,
+        "type": "rate_change"
+      },
+      "F08": {
+        "A": 0.0,
+        "B": 1.0,
+        "type": "rate_change"
+      },
+      "F13": {
+        "A": 1.0,
+        "B": 0.0,
+        "type": "rate_change"
+      }
+    }
+  },
+  {
+    "probe_id": "challenge-F07-01",
+    "feature_id": "F07",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v1",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "Could you"
+        }
+      ],
+      "candidate_units": [
+        {
+          "sentence": 0,
+          "text": "Could you review the northern plan?",
+          "form": "modal_question_form"
+        }
+      ],
+      "excluded_candidates": [],
+      "requires_manual_review": true,
+      "note": "Candidate formal ratio only. Excludes do+subject auxiliary questions; adds talk to me/us imperatives. Modal forms are not an adjudication of user-perceived directness; semantic requests remain unvalidated."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 0,
+      "valid": false,
+      "value": null,
+      "hits": [],
+      "candidate_units": [],
+      "excluded_candidates": [],
+      "requires_manual_review": true,
+      "note": "Candidate formal ratio only. Excludes do+subject auxiliary questions; adds talk to me/us imperatives. Modal forms are not an adjudication of user-perceived directness; semantic requests remain unvalidated."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "Could you"
+        }
+      ],
+      "candidate_units": [
+        {
+          "sentence": 0,
+          "text": "Could you inspect the coastal defenses?",
+          "form": "modal_question_form"
+        }
+      ],
+      "excluded_candidates": [],
+      "requires_manual_review": true,
+      "note": "Candidate formal ratio only. Excludes do+subject auxiliary questions; adds talk to me/us imperatives. Modal forms are not an adjudication of user-perceived directness; semantic requests remain unvalidated."
+    },
+    "target_complete": false,
+    "direction_status": "missing_target",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {
+      "F03": {
+        "A": 0.16666666666666666,
+        "B": 0.0,
+        "type": "rate_change"
+      },
+      "F08": {
+        "A": 0.0,
+        "B": 1.0,
+        "type": "rate_change"
+      },
+      "F13": {
+        "A": 1.0,
+        "B": 0.0,
+        "type": "rate_change"
+      }
+    }
+  },
+  {
+    "probe_id": "challenge-F07-02",
+    "feature_id": "F07",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v0",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "Would you"
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": true,
+      "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "Would you"
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Denominator is rule-detected request candidates, not a complete or validated request annotation."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {
+      "F03": {
+        "A": 0.16666666666666666,
+        "B": 0.0,
+        "type": "rate_change"
+      },
+      "F08": {
+        "A": 0.0,
+        "B": 1.0,
+        "type": "rate_change"
+      },
+      "F13": {
+        "A": 1.0,
+        "B": 0.0,
+        "type": "rate_change"
+      }
+    }
+  },
+  {
+    "probe_id": "challenge-F07-02",
+    "feature_id": "F07",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v1",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "Would you"
+        }
+      ],
+      "candidate_units": [
+        {
+          "sentence": 0,
+          "text": "Would you send the revised orders?",
+          "form": "modal_question_form"
+        }
+      ],
+      "excluded_candidates": [],
+      "requires_manual_review": true,
+      "note": "Candidate formal ratio only. Excludes do+subject auxiliary questions; adds talk to me/us imperatives. Modal forms are not an adjudication of user-perceived directness; semantic requests remain unvalidated."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "candidate_units": [
+        {
+          "sentence": 0,
+          "text": "Send the revised orders, please.",
+          "form": "imperative_form_candidate"
+        }
+      ],
+      "excluded_candidates": [],
+      "requires_manual_review": true,
+      "note": "Candidate formal ratio only. Excludes do+subject auxiliary questions; adds talk to me/us imperatives. Modal forms are not an adjudication of user-perceived directness; semantic requests remain unvalidated."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "Would you"
+        }
+      ],
+      "candidate_units": [
+        {
+          "sentence": 0,
+          "text": "Would you check the damaged bridge?",
+          "form": "modal_question_form"
+        }
+      ],
+      "excluded_candidates": [],
+      "requires_manual_review": true,
+      "note": "Candidate formal ratio only. Excludes do+subject auxiliary questions; adds talk to me/us imperatives. Modal forms are not an adjudication of user-perceived directness; semantic requests remain unvalidated."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {
+      "F03": {
+        "A": 0.16666666666666666,
+        "B": 0.0,
+        "type": "rate_change"
+      },
+      "F08": {
+        "A": 0.0,
+        "B": 1.0,
+        "type": "rate_change"
+      },
+      "F13": {
+        "A": 1.0,
+        "B": 0.0,
+        "type": "rate_change"
+      }
+    }
+  },
+  {
+    "probe_id": "challenge-F08-01",
+    "feature_id": "F08",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v0",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "Please send the revised plan.",
+          "markers": [
+            {
+              "text": "Please",
+              "start": 0,
+              "end": 6
+            }
+          ]
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Binary per sentence/response unit. Context and sentence segmentation require checking."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": true,
+      "note": "Binary per sentence/response unit. Context and sentence segmentation require checking."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "Please check the northern road.",
+          "markers": [
+            {
+              "text": "Please",
+              "start": 0,
+              "end": 6
+            }
+          ]
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Binary per sentence/response unit. Context and sentence segmentation require checking."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F08-01",
+    "feature_id": "F08",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v1",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "Please send the revised plan.",
+          "markers": [
+            {
+              "text": "Please",
+              "start": 0,
+              "end": 6
+            }
+          ]
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Binary per sentence/response unit. Context and sentence segmentation require checking."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": true,
+      "note": "Binary per sentence/response unit. Context and sentence segmentation require checking."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "Please check the northern road.",
+          "markers": [
+            {
+              "text": "Please",
+              "start": 0,
+              "end": 6
+            }
+          ]
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Binary per sentence/response unit. Context and sentence segmentation require checking."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F08-02",
+    "feature_id": "F08",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v0",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "Thanks, I received your message.",
+          "markers": [
+            {
+              "text": "Thanks",
+              "start": 0,
+              "end": 6
+            }
+          ]
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Binary per sentence/response unit. Context and sentence segmentation require checking."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": true,
+      "note": "Binary per sentence/response unit. Context and sentence segmentation require checking."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "Thanks, I reviewed your proposal.",
+          "markers": [
+            {
+              "text": "Thanks",
+              "start": 0,
+              "end": 6
+            }
+          ]
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Binary per sentence/response unit. Context and sentence segmentation require checking."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {
+      "F01": {
+        "A": 0.2,
+        "B": 0.25,
+        "type": "rate_change"
+      },
+      "F03": {
+        "A": 0.2,
+        "B": 0.25,
+        "type": "rate_change"
+      }
+    }
+  },
+  {
+    "probe_id": "challenge-F08-02",
+    "feature_id": "F08",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v1",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "Thanks, I received your message.",
+          "markers": [
+            {
+              "text": "Thanks",
+              "start": 0,
+              "end": 6
+            }
+          ]
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Binary per sentence/response unit. Context and sentence segmentation require checking."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": true,
+      "note": "Binary per sentence/response unit. Context and sentence segmentation require checking."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "Thanks, I reviewed your proposal.",
+          "markers": [
+            {
+              "text": "Thanks",
+              "start": 0,
+              "end": 6
+            }
+          ]
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Binary per sentence/response unit. Context and sentence segmentation require checking."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {
+      "F01": {
+        "A": 0.2,
+        "B": 0.25,
+        "type": "rate_change"
+      },
+      "F03": {
+        "A": 0.2,
+        "B": 0.25,
+        "type": "rate_change"
+      }
+    }
+  },
+  {
+    "probe_id": "challenge-F09-01",
+    "feature_id": "F09",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v0",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "I agree with your plan :)",
+          "markers": [
+            {
+              "text": ":)",
+              "start": 23,
+              "end": 25
+            }
+          ]
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Binary per sentence/response unit. Context and sentence segmentation require checking."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": true,
+      "note": "Binary per sentence/response unit. Context and sentence segmentation require checking."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "I approve of this route :)",
+          "markers": [
+            {
+              "text": ":)",
+              "start": 24,
+              "end": 26
+            }
+          ]
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Binary per sentence/response unit. Context and sentence segmentation require checking."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F09-01",
+    "feature_id": "F09",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v1",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "I agree with your plan :)",
+          "markers": [
+            {
+              "text": ":)",
+              "start": 23,
+              "end": 25
+            }
+          ]
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Binary per sentence/response unit. Context and sentence segmentation require checking."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": true,
+      "note": "Binary per sentence/response unit. Context and sentence segmentation require checking."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "I approve of this route :)",
+          "markers": [
+            {
+              "text": ":)",
+              "start": 24,
+              "end": 26
+            }
+          ]
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Binary per sentence/response unit. Context and sentence segmentation require checking."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F09-02",
+    "feature_id": "F09",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v0",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "That sounds workable 🙂",
+          "markers": [
+            {
+              "text": "🙂",
+              "start": 21,
+              "end": 22
+            }
+          ]
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Binary per sentence/response unit. Context and sentence segmentation require checking."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": true,
+      "note": "Binary per sentence/response unit. Context and sentence segmentation require checking."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "This looks promising 🙂",
+          "markers": [
+            {
+              "text": "🙂",
+              "start": 21,
+              "end": 22
+            }
+          ]
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Binary per sentence/response unit. Context and sentence segmentation require checking."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F09-02",
+    "feature_id": "F09",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v1",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "That sounds workable 🙂",
+          "markers": [
+            {
+              "text": "🙂",
+              "start": 21,
+              "end": 22
+            }
+          ]
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Binary per sentence/response unit. Context and sentence segmentation require checking."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": true,
+      "note": "Binary per sentence/response unit. Context and sentence segmentation require checking."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "This looks promising 🙂",
+          "markers": [
+            {
+              "text": "🙂",
+              "start": 21,
+              "end": 22
+            }
+          ]
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Binary per sentence/response unit. Context and sentence segmentation require checking."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F10-01",
+    "feature_id": "F10",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v0",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "Well, we can review the plan.",
+          "markers": [
+            {
+              "text": "Well",
+              "start": 0,
+              "end": 4
+            }
+          ]
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Binary per sentence/response unit. Context and sentence segmentation require checking."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": true,
+      "note": "Binary per sentence/response unit. Context and sentence segmentation require checking."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "Well, we can inspect the bridge.",
+          "markers": [
+            {
+              "text": "Well",
+              "start": 0,
+              "end": 4
+            }
+          ]
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Binary per sentence/response unit. Context and sentence segmentation require checking."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {
+      "F02": {
+        "A": 0.16666666666666666,
+        "B": 0.2,
+        "type": "rate_change"
+      }
+    }
+  },
+  {
+    "probe_id": "challenge-F10-01",
+    "feature_id": "F10",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v1",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "Well, we can review the plan.",
+          "markers": [
+            {
+              "text": "Well",
+              "start": 0,
+              "end": 4
+            }
+          ]
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Binary per sentence/response unit. Context and sentence segmentation require checking."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": true,
+      "note": "Binary per sentence/response unit. Context and sentence segmentation require checking."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "Well, we can inspect the bridge.",
+          "markers": [
+            {
+              "text": "Well",
+              "start": 0,
+              "end": 4
+            }
+          ]
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Binary per sentence/response unit. Context and sentence segmentation require checking."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {
+      "F02": {
+        "A": 0.16666666666666666,
+        "B": 0.2,
+        "type": "rate_change"
+      }
+    }
+  },
+  {
+    "probe_id": "challenge-F10-02",
+    "feature_id": "F10",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v0",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "Anyway, I will check the border.",
+          "markers": [
+            {
+              "text": "Anyway",
+              "start": 0,
+              "end": 6
+            }
+          ]
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Binary per sentence/response unit. Context and sentence segmentation require checking."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": true,
+      "note": "Binary per sentence/response unit. Context and sentence segmentation require checking."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "Anyway, I will review the orders.",
+          "markers": [
+            {
+              "text": "Anyway",
+              "start": 0,
+              "end": 6
+            }
+          ]
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Binary per sentence/response unit. Context and sentence segmentation require checking."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {
+      "F01": {
+        "A": 0.16666666666666666,
+        "B": 0.2,
+        "type": "rate_change"
+      }
+    }
+  },
+  {
+    "probe_id": "challenge-F10-02",
+    "feature_id": "F10",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v1",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "Anyway, I will check the border.",
+          "markers": [
+            {
+              "text": "Anyway",
+              "start": 0,
+              "end": 6
+            }
+          ]
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Binary per sentence/response unit. Context and sentence segmentation require checking."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": true,
+      "note": "Binary per sentence/response unit. Context and sentence segmentation require checking."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "Anyway, I will review the orders.",
+          "markers": [
+            {
+              "text": "Anyway",
+              "start": 0,
+              "end": 6
+            }
+          ]
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Binary per sentence/response unit. Context and sentence segmentation require checking."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {
+      "F01": {
+        "A": 0.16666666666666666,
+        "B": 0.2,
+        "type": "rate_change"
+      }
+    }
+  },
+  {
+    "probe_id": "challenge-F11-01",
+    "feature_id": "F11",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v0",
+    "A": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "haha",
+          "start": 0,
+          "end": 4
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Hit spans refer to analysis text. Quoted speech is not automatically excluded."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 5,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": false,
+      "note": "Hit spans refer to analysis text. Quoted speech is not automatically excluded."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "haha",
+          "start": 0,
+          "end": 4
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Hit spans refer to analysis text. Quoted speech is not automatically excluded."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F11-01",
+    "feature_id": "F11",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v1",
+    "A": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "haha",
+          "start": 0,
+          "end": 4
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Hit spans refer to analysis text. Quoted speech is not automatically excluded."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 5,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": false,
+      "note": "Hit spans refer to analysis text. Quoted speech is not automatically excluded."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "haha",
+          "start": 0,
+          "end": 4
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Hit spans refer to analysis text. Quoted speech is not automatically excluded."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F11-02",
+    "feature_id": "F11",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v0",
+    "A": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "lol",
+          "start": 0,
+          "end": 3
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Hit spans refer to analysis text. Quoted speech is not automatically excluded."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 5,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": false,
+      "note": "Hit spans refer to analysis text. Quoted speech is not automatically excluded."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "lol",
+          "start": 0,
+          "end": 3
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Hit spans refer to analysis text. Quoted speech is not automatically excluded."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {
+      "F02": {
+        "A": 0.16666666666666666,
+        "B": 0.2,
+        "type": "rate_change"
+      }
+    }
+  },
+  {
+    "probe_id": "challenge-F11-02",
+    "feature_id": "F11",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v1",
+    "A": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "lol",
+          "start": 0,
+          "end": 3
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Hit spans refer to analysis text. Quoted speech is not automatically excluded."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 5,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": false,
+      "note": "Hit spans refer to analysis text. Quoted speech is not automatically excluded."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 6,
+      "valid": true,
+      "value": 0.16666666666666666,
+      "hits": [
+        {
+          "text": "lol",
+          "start": 0,
+          "end": 3
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Hit spans refer to analysis text. Quoted speech is not automatically excluded."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {
+      "F02": {
+        "A": 0.16666666666666666,
+        "B": 0.2,
+        "type": "rate_change"
+      }
+    }
+  },
+  {
+    "probe_id": "challenge-F12-01",
+    "feature_id": "F12",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v0",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "text": "don't",
+          "start": 2,
+          "end": 7
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [
+        {
+          "text": "do not",
+          "start": 2,
+          "end": 8
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "text": "don't",
+          "start": 2,
+          "end": 7
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F12-01",
+    "feature_id": "F12",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v1",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "text": "don't",
+          "start": 2,
+          "end": 7
+        }
+      ],
+      "excluded_opportunities": [],
+      "requires_manual_review": true,
+      "note": "v0 conservative opportunities minus affirmative expansions at terminal punctuation or text end. Bare line breaks may wrap a complement and are not independently excluded. Negative contractions at clause end remain allowed. Lexical-have, dialect, s/d ambiguity and other grammar are still unresolved."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [
+        {
+          "text": "do not",
+          "start": 2,
+          "end": 8
+        }
+      ],
+      "excluded_opportunities": [],
+      "requires_manual_review": true,
+      "note": "v0 conservative opportunities minus affirmative expansions at terminal punctuation or text end. Bare line breaks may wrap a complement and are not independently excluded. Negative contractions at clause end remain allowed. Lexical-have, dialect, s/d ambiguity and other grammar are still unresolved."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "text": "don't",
+          "start": 2,
+          "end": 7
+        }
+      ],
+      "excluded_opportunities": [],
+      "requires_manual_review": true,
+      "note": "v0 conservative opportunities minus affirmative expansions at terminal punctuation or text end. Bare line breaks may wrap a complement and are not independently excluded. Negative contractions at clause end remain allowed. Lexical-have, dialect, s/d ambiguity and other grammar are still unresolved."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F12-02",
+    "feature_id": "F12",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v0",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "text": "We're",
+          "start": 0,
+          "end": 5
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [
+        {
+          "text": "We are",
+          "start": 0,
+          "end": 6
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "text": "We're",
+          "start": 0,
+          "end": 5
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Conservative candidate opportunities; possessive 's and ambiguous 's/'d are excluded. Grammar and overlapping alternatives need review."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F12-02",
+    "feature_id": "F12",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v1",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "text": "We're",
+          "start": 0,
+          "end": 5
+        }
+      ],
+      "excluded_opportunities": [],
+      "requires_manual_review": true,
+      "note": "v0 conservative opportunities minus affirmative expansions at terminal punctuation or text end. Bare line breaks may wrap a complement and are not independently excluded. Negative contractions at clause end remain allowed. Lexical-have, dialect, s/d ambiguity and other grammar are still unresolved."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [
+        {
+          "text": "We are",
+          "start": 0,
+          "end": 6
+        }
+      ],
+      "excluded_opportunities": [],
+      "requires_manual_review": true,
+      "note": "v0 conservative opportunities minus affirmative expansions at terminal punctuation or text end. Bare line breaks may wrap a complement and are not independently excluded. Negative contractions at clause end remain allowed. Lexical-have, dialect, s/d ambiguity and other grammar are still unresolved."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "text": "We're",
+          "start": 0,
+          "end": 5
+        }
+      ],
+      "excluded_opportunities": [],
+      "requires_manual_review": true,
+      "note": "v0 conservative opportunities minus affirmative expansions at terminal punctuation or text end. Bare line breaks may wrap a complement and are not independently excluded. Negative contractions at clause end remain allowed. Lexical-have, dialect, s/d ambiguity and other grammar are still unresolved."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F13-01",
+    "feature_id": "F13",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "method": "baseline_v0",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "You will check the route?"
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": false,
+      "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "You will send the orders?"
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F13-01",
+    "feature_id": "F13",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "method": "baseline_v1",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "You will check the route?"
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": false,
+      "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "You will send the orders?"
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F13-02",
+    "feature_id": "F13",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "method": "baseline_v0",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "Those units can reach the harbor?"
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": false,
+      "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "These fleets can cross the channel?"
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F13-02",
+    "feature_id": "F13",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "method": "baseline_v1",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "Those units can reach the harbor?"
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": false,
+      "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "These fleets can cross the channel?"
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F14-01",
+    "feature_id": "F14",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v0",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "The northern border is secure!"
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": false,
+      "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "The coastal route is open!"
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F14-01",
+    "feature_id": "F14",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v1",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "The northern border is secure!"
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": false,
+      "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "The coastal route is open!"
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F14-02",
+    "feature_id": "F14",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v0",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "We finally secured the bridge!"
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": false,
+      "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "We nearly captured the harbor!"
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F14-02",
+    "feature_id": "F14",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v1",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "We finally secured the bridge!"
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": false,
+      "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "We nearly captured the harbor!"
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F15-01",
+    "feature_id": "F15",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v0",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "I thought the bridge was safe..."
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": false,
+      "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "I heard the convoy was late..."
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F15-01",
+    "feature_id": "F15",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v1",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "I thought the bridge was safe..."
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": false,
+      "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "I heard the convoy was late..."
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F15-02",
+    "feature_id": "F15",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v0",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "We could revisit that tomorrow…"
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": false,
+      "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "We could inspect this tonight…"
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F15-02",
+    "feature_id": "F15",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v1",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "We could revisit that tomorrow…"
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": false,
+      "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "We could inspect this tonight…"
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F16-01",
+    "feature_id": "F16",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v0",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "please",
+          "lower": true
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Known country starts are excluded; other proper nouns and order syntax still require review."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "Please",
+          "lower": false
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Known country starts are excluded; other proper nouns and order syntax still require review."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "please",
+          "lower": true
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Known country starts are excluded; other proper nouns and order syntax still require review."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F16-01",
+    "feature_id": "F16",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v1",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "please",
+          "lower": true
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Known country starts are excluded; other proper nouns and order syntax still require review."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "Please",
+          "lower": false
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Known country starts are excluded; other proper nouns and order syntax still require review."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "please",
+          "lower": true
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Known country starts are excluded; other proper nouns and order syntax still require review."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F16-02",
+    "feature_id": "F16",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v0",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "we",
+          "lower": true
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Known country starts are excluded; other proper nouns and order syntax still require review."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "We",
+          "lower": false
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Known country starts are excluded; other proper nouns and order syntax still require review."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "we",
+          "lower": true
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Known country starts are excluded; other proper nouns and order syntax still require review."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F16-02",
+    "feature_id": "F16",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v1",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "we",
+          "lower": true
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Known country starts are excluded; other proper nouns and order syntax still require review."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "We",
+          "lower": false
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Known country starts are excluded; other proper nouns and order syntax still require review."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "we",
+          "lower": true
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Known country starts are excluded; other proper nouns and order syntax still require review."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F17-01",
+    "feature_id": "F17",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v0",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "text": "i",
+          "start": 6,
+          "end": 7
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "No first-person I opportunity is missing, not zero."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [
+        {
+          "text": "I",
+          "start": 6,
+          "end": 7
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "No first-person I opportunity is missing, not zero."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "text": "i",
+          "start": 6,
+          "end": 7
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "No first-person I opportunity is missing, not zero."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F17-01",
+    "feature_id": "F17",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v1",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "text": "i",
+          "start": 6,
+          "end": 7
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "No first-person I opportunity is missing, not zero."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [
+        {
+          "text": "I",
+          "start": 6,
+          "end": 7
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "No first-person I opportunity is missing, not zero."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "text": "i",
+          "start": 6,
+          "end": 7
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "No first-person I opportunity is missing, not zero."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F17-02",
+    "feature_id": "F17",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v0",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "text": "i",
+          "start": 8,
+          "end": 9
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "No first-person I opportunity is missing, not zero."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [
+        {
+          "text": "I",
+          "start": 8,
+          "end": 9
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "No first-person I opportunity is missing, not zero."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "text": "i",
+          "start": 8,
+          "end": 9
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "No first-person I opportunity is missing, not zero."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F17-02",
+    "feature_id": "F17",
+    "evaluation_role": "candidate_style_content_comparison",
+    "method": "baseline_v1",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "text": "i",
+          "start": 8,
+          "end": 9
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "No first-person I opportunity is missing, not zero."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 1,
+      "valid": true,
+      "value": 0.0,
+      "hits": [
+        {
+          "text": "I",
+          "start": 8,
+          "end": 9
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "No first-person I opportunity is missing, not zero."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "text": "i",
+          "start": 8,
+          "end": 9
+        }
+      ],
+      "requires_manual_review": false,
+      "note": "No first-person I opportunity is missing, not zero."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F18-01",
+    "feature_id": "F18",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "method": "baseline_v0",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "If the road is clear, we can advance.",
+          "marker": "If"
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 2,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": true,
+      "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "If the bridge is safe, we can proceed.",
+          "marker": "If"
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {
+      "F02": {
+        "A": 0.125,
+        "B": 0.14285714285714285,
+        "type": "rate_change"
+      }
+    }
+  },
+  {
+    "probe_id": "challenge-F18-01",
+    "feature_id": "F18",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "method": "baseline_v1",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "If the road is clear, we can advance.",
+          "marker": "If"
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 2,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": true,
+      "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "If the bridge is safe, we can proceed.",
+          "marker": "If"
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {
+      "F02": {
+        "A": 0.125,
+        "B": 0.14285714285714285,
+        "type": "rate_change"
+      }
+    }
+  },
+  {
+    "probe_id": "challenge-F18-02",
+    "feature_id": "F18",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "method": "baseline_v0",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "Unless the convoy arrives, we should wait.",
+          "marker": "Unless"
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 2,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": true,
+      "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "Unless the bridge opens, we should stop.",
+          "marker": "Unless"
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  },
+  {
+    "probe_id": "challenge-F18-02",
+    "feature_id": "F18",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "method": "baseline_v1",
+    "A": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "Unless the convoy arrives, we should wait.",
+          "marker": "Unless"
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+    },
+    "B": {
+      "count": 0,
+      "opportunity": 2,
+      "valid": true,
+      "value": 0.0,
+      "hits": [],
+      "requires_manual_review": true,
+      "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+    },
+    "C": {
+      "count": 1,
+      "opportunity": 1,
+      "valid": true,
+      "value": 1.0,
+      "hits": [
+        {
+          "sentence": 0,
+          "text": "Unless the bridge opens, we should stop.",
+          "marker": "Unless"
+        }
+      ],
+      "requires_manual_review": true,
+      "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing."
+    },
+    "target_complete": true,
+    "direction_status": "expected",
+    "content_target_stable": true,
+    "non_target_A_B_changes": {}
+  }
+]

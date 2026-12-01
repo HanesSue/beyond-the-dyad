@@ -1,0 +1,110 @@
+[
+  {
+    "game_id": 1,
+    "messages": 2618,
+    "median_words": 21.0,
+    "directed_phase_cells": 460,
+    "cells_ge_5": 146,
+    "cells_ge_10": 66,
+    "cells_ge_20": 27
+  },
+  {
+    "game_id": 2,
+    "messages": 3302,
+    "median_words": 9.0,
+    "directed_phase_cells": 378,
+    "cells_ge_5": 165,
+    "cells_ge_10": 95,
+    "cells_ge_20": 47
+  },
+  {
+    "game_id": 3,
+    "messages": 1914,
+    "median_words": 14.0,
+    "directed_phase_cells": 404,
+    "cells_ge_5": 139,
+    "cells_ge_10": 47,
+    "cells_ge_20": 11
+  },
+  {
+    "game_id": 4,
+    "messages": 1546,
+    "median_words": 16.0,
+    "directed_phase_cells": 343,
+    "cells_ge_5": 112,
+    "cells_ge_10": 41,
+    "cells_ge_20": 9
+  },
+  {
+    "game_id": 5,
+    "messages": 427,
+    "median_words": 12,
+    "directed_phase_cells": 160,
+    "cells_ge_5": 22,
+    "cells_ge_10": 4,
+    "cells_ge_20": 0
+  },
+  {
+    "game_id": 6,
+    "messages": 521,
+    "median_words": 20,
+    "directed_phase_cells": 200,
+    "cells_ge_5": 25,
+    "cells_ge_10": 5,
+    "cells_ge_20": 2
+  },
+  {
+    "game_id": 7,
+    "messages": 1003,
+    "median_words": 14,
+    "directed_phase_cells": 279,
+    "cells_ge_5": 68,
+    "cells_ge_10": 17,
+    "cells_ge_20": 2
+  },
+  {
+    "game_id": 8,
+    "messages": 905,
+    "median_words": 12,
+    "directed_phase_cells": 325,
+    "cells_ge_5": 50,
+    "cells_ge_10": 10,
+    "cells_ge_20": 0
+  },
+  {
+    "game_id": 9,
+    "messages": 1611,
+    "median_words": 15,
+    "directed_phase_cells": 256,
+    "cells_ge_5": 110,
+    "cells_ge_10": 53,
+    "cells_ge_20": 14
+  },
+  {
+    "game_id": 10,
+    "messages": 831,
+    "median_words": 21,
+    "directed_phase_cells": 285,
+    "cells_ge_5": 59,
+    "cells_ge_10": 8,
+    "cells_ge_20": 0
+  },
+  {
+    "game_id": 11,
+    "messages": 1416,
+    "median_words": 14.0,
+    "directed_phase_cells": 361,
+    "cells_ge_5": 83,
+    "cells_ge_10": 31,
+    "cells_ge_20": 7
+  },
+  {
+    "game_id": 12,
+    "messages": 1195,
+    "median_words": 12,
+    "directed_phase_cells": 256,
+    "cells_ge_5": 71,
+    "cells_ge_10": 32,
+    "cells_ge_20": 13
+  }
+]

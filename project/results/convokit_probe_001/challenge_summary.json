@@ -1,0 +1,182 @@
+{
+  "n_primary": 20,
+  "n_semantic_diagnostic": 16,
+  "comparison_caution": "Unequal feature scopes and geometries; development diagnostics, not a general style accuracy leaderboard",
+  "existing_methods": {
+    "baseline_v1": {
+      "total": 20,
+      "positive": 20,
+      "tie": 0,
+      "negative": 0,
+      "unscorable": 0,
+      "scorable": 20,
+      "median_within_method_margin": 0.05,
+      "mean_tie_half_diagnostic": 1.0,
+      "note": "Descriptive development diagnostic, not independent population accuracy."
+    },
+    "cisr": {
+      "total": 20,
+      "positive": 20,
+      "tie": 0,
+      "negative": 0,
+      "unscorable": 0,
+      "scorable": 20,
+      "median_within_method_margin": 0.5220136642456055,
+      "mean_tie_half_diagnostic": 1.0,
+      "note": "Descriptive development diagnostic, not independent population accuracy."
+    },
+    "styledistance": {
+      "total": 20,
+      "positive": 18,
+      "tie": 0,
+      "negative": 2,
+      "unscorable": 0,
+      "scorable": 20,
+      "median_within_method_margin": 0.14973077178001404,
+      "mean_tie_half_diagnostic": 0.9,
+      "note": "Descriptive development diagnostic, not independent population accuracy."
+    }
+  },
+  "convokit": {
+    "politeness_api": {
+      "total": 20,
+      "positive": 6,
+      "tie": 8,
+      "negative": 6,
+      "unscorable": 0,
+      "scorable": 20,
+      "median_within_method_margin": 0.0,
+      "mean_tie_half_diagnostic": 0.5,
+      "note": "Descriptive development diagnostic, not independent population accuracy."
+    },
+    "politeness_local": {
+      "total": 20,
+      "positive": 4,
+      "tie": 15,
+      "negative": 1,
+      "unscorable": 0,
+      "scorable": 20,
+      "median_within_method_margin": 0.0,
+      "mean_tie_half_diagnostic": 0.575,
+      "note": "Descriptive development diagnostic, not independent population accuracy."
+    },
+    "coordination_markers": {
+      "total": 20,
+      "positive": 5,
+      "tie": 12,
+      "negative": 3,
+      "unscorable": 0,
+      "scorable": 20,
+      "median_within_method_margin": 0.0,
+      "mean_tie_half_diagnostic": 0.55,
+      "note": "Descriptive development diagnostic, not independent population accuracy."
+    }
+  },
+  "by_feature": {
+    "politeness_api": {
+      "F07": {
+        "positive": 2
+      },
+      "F08": {
+        "positive": 2
+      },
+      "F09": {
+        "negative": 1,
+        "tie": 1
+      },
+      "F10": {
+        "positive": 2
+      },
+      "F11": {
+        "negative": 2
+      },
+      "F12": {
+        "tie": 2
+      },
+      "F14": {
+        "negative": 1,
+        "tie": 1
+      },
+      "F15": {
+        "negative": 1,
+        "tie": 1
+      },
+      "F16": {
+        "tie": 1,
+        "negative": 1
+      },
+      "F17": {
+        "tie": 2
+      }
+    },
+    "politeness_local": {
+      "F07": {
+        "positive": 2
+      },
+      "F08": {
+        "positive": 2
+      },
+      "F09": {
+        "tie": 2
+      },
+      "F10": {
+        "tie": 2
+      },
+      "F11": {
+        "tie": 1,
+        "negative": 1
+      },
+      "F12": {
+        "tie": 2
+      },
+      "F14": {
+        "tie": 2
+      },
+      "F15": {
+        "tie": 2
+      },
+      "F16": {
+        "tie": 2
+      },
+      "F17": {
+        "tie": 2
+      }
+    },
+    "coordination_markers": {
+      "F07": {
+        "positive": 2
+      },
+      "F08": {
+        "tie": 2
+      },
+      "F09": {
+        "negative": 1,
+        "tie": 1
+      },
+      "F10": {
+        "positive": 2
+      },
+      "F11": {
+        "tie": 1,
+        "negative": 1
+      },
+      "F12": {
+        "tie": 1,
+        "positive": 1
+      },
+      "F14": {
+        "tie": 1,
+        "negative": 1
+      },
+      "F15": {
+        "tie": 2
+      },
+      "F16": {
+        "tie": 2
+      },
+      "F17": {
+        "tie": 2
+      }
+    }
+  }
+}

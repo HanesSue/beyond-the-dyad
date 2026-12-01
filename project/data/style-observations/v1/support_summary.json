@@ -1,0 +1,2532 @@
+{
+  "messages": 17289,
+  "games": 12,
+  "participants": 84,
+  "participants_with_outgoing_messages": 83,
+  "directed_streams": 484,
+  "phase_cells": 3707,
+  "flags": {
+    "empty_text": 0,
+    "short_le_7_whitespace_words": 4703,
+    "contains_quote_character": 368,
+    "contains_country_name": 6138,
+    "contains_explicit_unit_order": 43
+  },
+  "zero_analysis_word_messages": 80,
+  "messages_with_repeated_exact_text_in_game_audit_only": 458,
+  "incoming_only_participants": [
+    "g6:italy"
+  ],
+  "feature_support": [
+    {
+      "feature_id": "F01",
+      "messages": 17289,
+      "valid_messages": 17209,
+      "missing_messages": 80,
+      "hit_messages": 10483,
+      "total_count": 22578,
+      "total_opportunity": 362867,
+      "pooled_rate": 0.062221144386235175
+    },
+    {
+      "feature_id": "F02",
+      "messages": 17289,
+      "valid_messages": 17209,
+      "missing_messages": 80,
+      "hit_messages": 2952,
+      "total_count": 4134,
+      "total_opportunity": 362867,
+      "pooled_rate": 0.011392603901705033
+    },
+    {
+      "feature_id": "F03",
+      "messages": 17289,
+      "valid_messages": 17209,
+      "missing_messages": 80,
+      "hit_messages": 8031,
+      "total_count": 14115,
+      "total_opportunity": 362867,
+      "pooled_rate": 0.038898549606329595
+    },
+    {
+      "feature_id": "F04",
+      "messages": 17289,
+      "valid_messages": 17209,
+      "missing_messages": 80,
+      "hit_messages": 5247,
+      "total_count": 7118,
+      "total_opportunity": 362867,
+      "pooled_rate": 0.019616002557410844
+    },
+    {
+      "feature_id": "F05",
+      "messages": 17289,
+      "valid_messages": 17209,
+      "missing_messages": 80,
+      "hit_messages": 2481,
+      "total_count": 2965,
+      "total_opportunity": 362867,
+      "pooled_rate": 0.008171037873380605
+    },
+    {
+      "feature_id": "F06",
+      "messages": 17289,
+      "valid_messages": 17209,
+      "missing_messages": 80,
+      "hit_messages": 496,
+      "total_count": 509,
+      "total_opportunity": 362867,
+      "pooled_rate": 0.001402717800185743
+    },
+    {
+      "feature_id": "F07",
+      "messages": 17289,
+      "valid_messages": 594,
+      "missing_messages": 16695,
+      "hit_messages": 247,
+      "total_count": 247,
+      "total_opportunity": 609,
+      "pooled_rate": 0.40558292282430214
+    },
+    {
+      "feature_id": "F08",
+      "messages": 17289,
+      "valid_messages": 17289,
+      "missing_messages": 0,
+      "hit_messages": 770,
+      "total_count": 786,
+      "total_opportunity": 31815,
+      "pooled_rate": 0.024705327675624705
+    },
+    {
+      "feature_id": "F09",
+      "messages": 17289,
+      "valid_messages": 17289,
+      "missing_messages": 0,
+      "hit_messages": 728,
+      "total_count": 736,
+      "total_opportunity": 31815,
+      "pooled_rate": 0.023133741945623135
+    },
+    {
+      "feature_id": "F10",
+      "messages": 17289,
+      "valid_messages": 17289,
+      "missing_messages": 0,
+      "hit_messages": 1761,
+      "total_count": 1852,
+      "total_opportunity": 31815,
+      "pooled_rate": 0.058211535439258215
+    },
+    {
+      "feature_id": "F11",
+      "messages": 17289,
+      "valid_messages": 17209,
+      "missing_messages": 80,
+      "hit_messages": 505,
+      "total_count": 516,
+      "total_opportunity": 362867,
+      "pooled_rate": 0.0014220086147266077
+    },
+    {
+      "feature_id": "F12",
+      "messages": 17289,
+      "valid_messages": 7773,
+      "missing_messages": 9516,
+      "hit_messages": 6565,
+      "total_count": 9861,
+      "total_opportunity": 12635,
+      "pooled_rate": 0.7804511278195488
+    },
+    {
+      "feature_id": "F13",
+      "messages": 17289,
+      "valid_messages": 17289,
+      "missing_messages": 0,
+      "hit_messages": 4242,
+      "total_count": 4873,
+      "total_opportunity": 31815,
+      "pooled_rate": 0.15316674524595317
+    },
+    {
+      "feature_id": "F14",
+      "messages": 17289,
+      "valid_messages": 17289,
+      "missing_messages": 0,
+      "hit_messages": 1296,
+      "total_count": 1438,
+      "total_opportunity": 31815,
+      "pooled_rate": 0.045198805594845196
+    },
+    {
+      "feature_id": "F15",
+      "messages": 17289,
+      "valid_messages": 17289,
+      "missing_messages": 0,
+      "hit_messages": 641,
+      "total_count": 687,
+      "total_opportunity": 31815,
+      "pooled_rate": 0.021593587930221595
+    },
+    {
+      "feature_id": "F16",
+      "messages": 17289,
+      "valid_messages": 16951,
+      "missing_messages": 338,
+      "hit_messages": 1219,
+      "total_count": 1366,
+      "total_opportunity": 30613,
+      "pooled_rate": 0.044621566001371966
+    },
+    {
+      "feature_id": "F17",
+      "messages": 17289,
+      "valid_messages": 9052,
+      "missing_messages": 8237,
+      "hit_messages": 261,
+      "total_count": 329,
+      "total_opportunity": 16498,
+      "pooled_rate": 0.019941811128621652
+    },
+    {
+      "feature_id": "F18",
+      "messages": 17289,
+      "valid_messages": 17289,
+      "missing_messages": 0,
+      "hit_messages": 2930,
+      "total_count": 3337,
+      "total_opportunity": 31815,
+      "pooled_rate": 0.10488763162030489
+    }
+  ],
+  "by_game": {
+    "1": {
+      "messages": 2618,
+      "median_words": 21.0,
+      "cells_ge_k": {
+        "5": 146,
+        "10": 66,
+        "20": 27
+      },
+      "feature_support": [
+        {
+          "feature_id": "F01",
+          "messages": 2618,
+          "valid_messages": 2598,
+          "missing_messages": 20,
+          "hit_messages": 1896,
+          "total_count": 5156,
+          "total_opportunity": 77473,
+          "pooled_rate": 0.06655221819214437
+        },
+        {
+          "feature_id": "F02",
+          "messages": 2618,
+          "valid_messages": 2598,
+          "missing_messages": 20,
+          "hit_messages": 523,
+          "total_count": 753,
+          "total_opportunity": 77473,
+          "pooled_rate": 0.009719515185935746
+        },
+        {
+          "feature_id": "F03",
+          "messages": 2618,
+          "valid_messages": 2598,
+          "missing_messages": 20,
+          "hit_messages": 1436,
+          "total_count": 2914,
+          "total_opportunity": 77473,
+          "pooled_rate": 0.03761310392007538
+        },
+        {
+          "feature_id": "F04",
+          "messages": 2618,
+          "valid_messages": 2598,
+          "missing_messages": 20,
+          "hit_messages": 1050,
+          "total_count": 1556,
+          "total_opportunity": 77473,
+          "pooled_rate": 0.020084416506395777
+        },
+        {
+          "feature_id": "F05",
+          "messages": 2618,
+          "valid_messages": 2598,
+          "missing_messages": 20,
+          "hit_messages": 578,
+          "total_count": 747,
+          "total_opportunity": 77473,
+          "pooled_rate": 0.009642068849792832
+        },
+        {
+          "feature_id": "F06",
+          "messages": 2618,
+          "valid_messages": 2598,
+          "missing_messages": 20,
+          "hit_messages": 97,
+          "total_count": 97,
+          "total_opportunity": 77473,
+          "pooled_rate": 0.0012520491009771146
+        },
+        {
+          "feature_id": "F07",
+          "messages": 2618,
+          "valid_messages": 97,
+          "missing_messages": 2521,
+          "hit_messages": 32,
+          "total_count": 32,
+          "total_opportunity": 99,
+          "pooled_rate": 0.32323232323232326
+        },
+        {
+          "feature_id": "F08",
+          "messages": 2618,
+          "valid_messages": 2618,
+          "missing_messages": 0,
+          "hit_messages": 158,
+          "total_count": 162,
+          "total_opportunity": 6350,
+          "pooled_rate": 0.025511811023622048
+        },
+        {
+          "feature_id": "F09",
+          "messages": 2618,
+          "valid_messages": 2618,
+          "missing_messages": 0,
+          "hit_messages": 124,
+          "total_count": 125,
+          "total_opportunity": 6350,
+          "pooled_rate": 0.01968503937007874
+        },
+        {
+          "feature_id": "F10",
+          "messages": 2618,
+          "valid_messages": 2618,
+          "missing_messages": 0,
+          "hit_messages": 456,
+          "total_count": 485,
+          "total_opportunity": 6350,
+          "pooled_rate": 0.07637795275590552
+        },
+        {
+          "feature_id": "F11",
+          "messages": 2618,
+          "valid_messages": 2598,
+          "missing_messages": 20,
+          "hit_messages": 56,
+          "total_count": 56,
+          "total_opportunity": 77473,
+          "pooled_rate": 0.0007228324706672002
+        },
+        {
+          "feature_id": "F12",
+          "messages": 2618,
+          "valid_messages": 1482,
+          "missing_messages": 1136,
+          "hit_messages": 1289,
+          "total_count": 2119,
+          "total_opportunity": 2745,
+          "pooled_rate": 0.7719489981785064
+        },
+        {
+          "feature_id": "F13",
+          "messages": 2618,
+          "valid_messages": 2618,
+          "missing_messages": 0,
+          "hit_messages": 713,
+          "total_count": 844,
+          "total_opportunity": 6350,
+          "pooled_rate": 0.13291338582677165
+        },
+        {
+          "feature_id": "F14",
+          "messages": 2618,
+          "valid_messages": 2618,
+          "missing_messages": 0,
+          "hit_messages": 217,
+          "total_count": 240,
+          "total_opportunity": 6350,
+          "pooled_rate": 0.03779527559055118
+        },
+        {
+          "feature_id": "F15",
+          "messages": 2618,
+          "valid_messages": 2618,
+          "missing_messages": 0,
+          "hit_messages": 103,
+          "total_count": 109,
+          "total_opportunity": 6350,
+          "pooled_rate": 0.017165354330708663
+        },
+        {
+          "feature_id": "F16",
+          "messages": 2618,
+          "valid_messages": 2573,
+          "missing_messages": 45,
+          "hit_messages": 173,
+          "total_count": 187,
+          "total_opportunity": 6107,
+          "pooled_rate": 0.030620599312264615
+        },
+        {
+          "feature_id": "F17",
+          "messages": 2618,
+          "valid_messages": 1698,
+          "missing_messages": 920,
+          "hit_messages": 82,
+          "total_count": 117,
+          "total_opportunity": 3731,
+          "pooled_rate": 0.0313588850174216
+        },
+        {
+          "feature_id": "F18",
+          "messages": 2618,
+          "valid_messages": 2618,
+          "missing_messages": 0,
+          "hit_messages": 609,
+          "total_count": 729,
+          "total_opportunity": 6350,
+          "pooled_rate": 0.11480314960629921
+        }
+      ]
+    },
+    "2": {
+      "messages": 3302,
+      "median_words": 9.0,
+      "cells_ge_k": {
+        "5": 165,
+        "10": 95,
+        "20": 47
+      },
+      "feature_support": [
+        {
+          "feature_id": "F01",
+          "messages": 3302,
+          "valid_messages": 3290,
+          "missing_messages": 12,
+          "hit_messages": 1687,
+          "total_count": 2747,
+          "total_opportunity": 41091,
+          "pooled_rate": 0.06685162200968582
+        },
+        {
+          "feature_id": "F02",
+          "messages": 3302,
+          "valid_messages": 3290,
+          "missing_messages": 12,
+          "hit_messages": 405,
+          "total_count": 490,
+          "total_opportunity": 41091,
+          "pooled_rate": 0.011924752378866418
+        },
+        {
+          "feature_id": "F03",
+          "messages": 3302,
+          "valid_messages": 3290,
+          "missing_messages": 12,
+          "hit_messages": 1183,
+          "total_count": 1602,
+          "total_opportunity": 41091,
+          "pooled_rate": 0.0389866394100898
+        },
+        {
+          "feature_id": "F04",
+          "messages": 3302,
+          "valid_messages": 3290,
+          "missing_messages": 12,
+          "hit_messages": 801,
+          "total_count": 944,
+          "total_opportunity": 41091,
+          "pooled_rate": 0.022973400501326326
+        },
+        {
+          "feature_id": "F05",
+          "messages": 3302,
+          "valid_messages": 3290,
+          "missing_messages": 12,
+          "hit_messages": 260,
+          "total_count": 284,
+          "total_opportunity": 41091,
+          "pooled_rate": 0.006911489133873598
+        },
+        {
+          "feature_id": "F06",
+          "messages": 3302,
+          "valid_messages": 3290,
+          "missing_messages": 12,
+          "hit_messages": 57,
+          "total_count": 59,
+          "total_opportunity": 41091,
+          "pooled_rate": 0.0014358375313328954
+        },
+        {
+          "feature_id": "F07",
+          "messages": 3302,
+          "valid_messages": 112,
+          "missing_messages": 3190,
+          "hit_messages": 48,
+          "total_count": 48,
+          "total_opportunity": 113,
+          "pooled_rate": 0.4247787610619469
+        },
+        {
+          "feature_id": "F08",
+          "messages": 3302,
+          "valid_messages": 3302,
+          "missing_messages": 0,
+          "hit_messages": 102,
+          "total_count": 105,
+          "total_opportunity": 4596,
+          "pooled_rate": 0.022845953002610966
+        },
+        {
+          "feature_id": "F09",
+          "messages": 3302,
+          "valid_messages": 3302,
+          "missing_messages": 0,
+          "hit_messages": 72,
+          "total_count": 72,
+          "total_opportunity": 4596,
+          "pooled_rate": 0.015665796344647518
+        },
+        {
+          "feature_id": "F10",
+          "messages": 3302,
+          "valid_messages": 3302,
+          "missing_messages": 0,
+          "hit_messages": 199,
+          "total_count": 202,
+          "total_opportunity": 4596,
+          "pooled_rate": 0.043951261966927765
+        },
+        {
+          "feature_id": "F11",
+          "messages": 3302,
+          "valid_messages": 3290,
+          "missing_messages": 12,
+          "hit_messages": 137,
+          "total_count": 138,
+          "total_opportunity": 41091,
+          "pooled_rate": 0.0033583996495582975
+        },
+        {
+          "feature_id": "F12",
+          "messages": 3302,
+          "valid_messages": 1179,
+          "missing_messages": 2123,
+          "hit_messages": 1035,
+          "total_count": 1325,
+          "total_opportunity": 1594,
+          "pooled_rate": 0.8312421580928482
+        },
+        {
+          "feature_id": "F13",
+          "messages": 3302,
+          "valid_messages": 3302,
+          "missing_messages": 0,
+          "hit_messages": 644,
+          "total_count": 689,
+          "total_opportunity": 4596,
+          "pooled_rate": 0.1499129677980853
+        },
+        {
+          "feature_id": "F14",
+          "messages": 3302,
+          "valid_messages": 3302,
+          "missing_messages": 0,
+          "hit_messages": 144,
+          "total_count": 161,
+          "total_opportunity": 4596,
+          "pooled_rate": 0.035030461270670145
+        },
+        {
+          "feature_id": "F15",
+          "messages": 3302,
+          "valid_messages": 3302,
+          "missing_messages": 0,
+          "hit_messages": 60,
+          "total_count": 61,
+          "total_opportunity": 4596,
+          "pooled_rate": 0.013272410791993037
+        },
+        {
+          "feature_id": "F16",
+          "messages": 3302,
+          "valid_messages": 3219,
+          "missing_messages": 83,
+          "hit_messages": 126,
+          "total_count": 129,
+          "total_opportunity": 4435,
+          "pooled_rate": 0.029086809470124014
+        },
+        {
+          "feature_id": "F17",
+          "messages": 3302,
+          "valid_messages": 1411,
+          "missing_messages": 1891,
+          "hit_messages": 19,
+          "total_count": 20,
+          "total_opportunity": 2026,
+          "pooled_rate": 0.009871668311944718
+        },
+        {
+          "feature_id": "F18",
+          "messages": 3302,
+          "valid_messages": 3302,
+          "missing_messages": 0,
+          "hit_messages": 328,
+          "total_count": 344,
+          "total_opportunity": 4596,
+          "pooled_rate": 0.07484769364664925
+        }
+      ]
+    },
+    "3": {
+      "messages": 1914,
+      "median_words": 14.0,
+      "cells_ge_k": {
+        "5": 139,
+        "10": 47,
+        "20": 11
+      },
+      "feature_support": [
+        {
+          "feature_id": "F01",
+          "messages": 1914,
+          "valid_messages": 1904,
+          "missing_messages": 10,
+          "hit_messages": 1246,
+          "total_count": 2828,
+          "total_opportunity": 40739,
+          "pooled_rate": 0.06941751147549031
+        },
+        {
+          "feature_id": "F02",
+          "messages": 1914,
+          "valid_messages": 1904,
+          "missing_messages": 10,
+          "hit_messages": 365,
+          "total_count": 525,
+          "total_opportunity": 40739,
+          "pooled_rate": 0.012886914259063796
+        },
+        {
+          "feature_id": "F03",
+          "messages": 1914,
+          "valid_messages": 1904,
+          "missing_messages": 10,
+          "hit_messages": 949,
+          "total_count": 1557,
+          "total_opportunity": 40739,
+          "pooled_rate": 0.03821890571688063
+        },
+        {
+          "feature_id": "F04",
+          "messages": 1914,
+          "valid_messages": 1904,
+          "missing_messages": 10,
+          "hit_messages": 553,
+          "total_count": 733,
+          "total_opportunity": 40739,
+          "pooled_rate": 0.01799258695598812
+        },
+        {
+          "feature_id": "F05",
+          "messages": 1914,
+          "valid_messages": 1904,
+          "missing_messages": 10,
+          "hit_messages": 256,
+          "total_count": 304,
+          "total_opportunity": 40739,
+          "pooled_rate": 0.007462137018581703
+        },
+        {
+          "feature_id": "F06",
+          "messages": 1914,
+          "valid_messages": 1904,
+          "missing_messages": 10,
+          "hit_messages": 47,
+          "total_count": 47,
+          "total_opportunity": 40739,
+          "pooled_rate": 0.0011536856574780921
+        },
+        {
+          "feature_id": "F07",
+          "messages": 1914,
+          "valid_messages": 66,
+          "missing_messages": 1848,
+          "hit_messages": 28,
+          "total_count": 28,
+          "total_opportunity": 68,
+          "pooled_rate": 0.4117647058823529
+        },
+        {
+          "feature_id": "F08",
+          "messages": 1914,
+          "valid_messages": 1914,
+          "missing_messages": 0,
+          "hit_messages": 131,
+          "total_count": 136,
+          "total_opportunity": 3506,
+          "pooled_rate": 0.0387906446092413
+        },
+        {
+          "feature_id": "F09",
+          "messages": 1914,
+          "valid_messages": 1914,
+          "missing_messages": 0,
+          "hit_messages": 135,
+          "total_count": 136,
+          "total_opportunity": 3506,
+          "pooled_rate": 0.0387906446092413
+        },
+        {
+          "feature_id": "F10",
+          "messages": 1914,
+          "valid_messages": 1914,
+          "missing_messages": 0,
+          "hit_messages": 212,
+          "total_count": 217,
+          "total_opportunity": 3506,
+          "pooled_rate": 0.061893896177980606
+        },
+        {
+          "feature_id": "F11",
+          "messages": 1914,
+          "valid_messages": 1904,
+          "missing_messages": 10,
+          "hit_messages": 138,
+          "total_count": 143,
+          "total_opportunity": 40739,
+          "pooled_rate": 0.003510149979135472
+        },
+        {
+          "feature_id": "F12",
+          "messages": 1914,
+          "valid_messages": 850,
+          "missing_messages": 1064,
+          "hit_messages": 732,
+          "total_count": 1135,
+          "total_opportunity": 1375,
+          "pooled_rate": 0.8254545454545454
+        },
+        {
+          "feature_id": "F13",
+          "messages": 1914,
+          "valid_messages": 1914,
+          "missing_messages": 0,
+          "hit_messages": 586,
+          "total_count": 684,
+          "total_opportunity": 3506,
+          "pooled_rate": 0.195094124358243
+        },
+        {
+          "feature_id": "F14",
+          "messages": 1914,
+          "valid_messages": 1914,
+          "missing_messages": 0,
+          "hit_messages": 244,
+          "total_count": 260,
+          "total_opportunity": 3506,
+          "pooled_rate": 0.07415858528237307
+        },
+        {
+          "feature_id": "F15",
+          "messages": 1914,
+          "valid_messages": 1914,
+          "missing_messages": 0,
+          "hit_messages": 97,
+          "total_count": 99,
+          "total_opportunity": 3506,
+          "pooled_rate": 0.028237307472903594
+        },
+        {
+          "feature_id": "F16",
+          "messages": 1914,
+          "valid_messages": 1884,
+          "missing_messages": 30,
+          "hit_messages": 132,
+          "total_count": 134,
+          "total_opportunity": 3377,
+          "pooled_rate": 0.03968018951732307
+        },
+        {
+          "feature_id": "F17",
+          "messages": 1914,
+          "valid_messages": 1072,
+          "missing_messages": 842,
+          "hit_messages": 27,
+          "total_count": 27,
+          "total_opportunity": 1995,
+          "pooled_rate": 0.013533834586466165
+        },
+        {
+          "feature_id": "F18",
+          "messages": 1914,
+          "valid_messages": 1914,
+          "missing_messages": 0,
+          "hit_messages": 284,
+          "total_count": 319,
+          "total_opportunity": 3506,
+          "pooled_rate": 0.09098687963491157
+        }
+      ]
+    },
+    "4": {
+      "messages": 1546,
+      "median_words": 16.0,
+      "cells_ge_k": {
+        "5": 112,
+        "10": 41,
+        "20": 9
+      },
+      "feature_support": [
+        {
+          "feature_id": "F01",
+          "messages": 1546,
+          "valid_messages": 1537,
+          "missing_messages": 9,
+          "hit_messages": 917,
+          "total_count": 1936,
+          "total_opportunity": 32630,
+          "pooled_rate": 0.05933190315660435
+        },
+        {
+          "feature_id": "F02",
+          "messages": 1546,
+          "valid_messages": 1537,
+          "missing_messages": 9,
+          "hit_messages": 297,
+          "total_count": 419,
+          "total_opportunity": 32630,
+          "pooled_rate": 0.012840943916641128
+        },
+        {
+          "feature_id": "F03",
+          "messages": 1546,
+          "valid_messages": 1537,
+          "missing_messages": 9,
+          "hit_messages": 751,
+          "total_count": 1297,
+          "total_opportunity": 32630,
+          "pooled_rate": 0.03974869751762182
+        },
+        {
+          "feature_id": "F04",
+          "messages": 1546,
+          "valid_messages": 1537,
+          "missing_messages": 9,
+          "hit_messages": 456,
+          "total_count": 635,
+          "total_opportunity": 32630,
+          "pooled_rate": 0.01946061906221269
+        },
+        {
+          "feature_id": "F05",
+          "messages": 1546,
+          "valid_messages": 1537,
+          "missing_messages": 9,
+          "hit_messages": 278,
+          "total_count": 329,
+          "total_opportunity": 32630,
+          "pooled_rate": 0.010082745939319645
+        },
+        {
+          "feature_id": "F06",
+          "messages": 1546,
+          "valid_messages": 1537,
+          "missing_messages": 9,
+          "hit_messages": 39,
+          "total_count": 40,
+          "total_opportunity": 32630,
+          "pooled_rate": 0.001225865767698437
+        },
+        {
+          "feature_id": "F07",
+          "messages": 1546,
+          "valid_messages": 37,
+          "missing_messages": 1509,
+          "hit_messages": 17,
+          "total_count": 17,
+          "total_opportunity": 38,
+          "pooled_rate": 0.4473684210526316
+        },
+        {
+          "feature_id": "F08",
+          "messages": 1546,
+          "valid_messages": 1546,
+          "missing_messages": 0,
+          "hit_messages": 81,
+          "total_count": 82,
+          "total_opportunity": 2862,
+          "pooled_rate": 0.0286512928022362
+        },
+        {
+          "feature_id": "F09",
+          "messages": 1546,
+          "valid_messages": 1546,
+          "missing_messages": 0,
+          "hit_messages": 58,
+          "total_count": 59,
+          "total_opportunity": 2862,
+          "pooled_rate": 0.02061495457721873
+        },
+        {
+          "feature_id": "F10",
+          "messages": 1546,
+          "valid_messages": 1546,
+          "missing_messages": 0,
+          "hit_messages": 129,
+          "total_count": 139,
+          "total_opportunity": 2862,
+          "pooled_rate": 0.04856743535988819
+        },
+        {
+          "feature_id": "F11",
+          "messages": 1546,
+          "valid_messages": 1537,
+          "missing_messages": 9,
+          "hit_messages": 40,
+          "total_count": 41,
+          "total_opportunity": 32630,
+          "pooled_rate": 0.001256512411890898
+        },
+        {
+          "feature_id": "F12",
+          "messages": 1546,
+          "valid_messages": 684,
+          "missing_messages": 862,
+          "hit_messages": 517,
+          "total_count": 749,
+          "total_opportunity": 1123,
+          "pooled_rate": 0.6669634906500446
+        },
+        {
+          "feature_id": "F13",
+          "messages": 1546,
+          "valid_messages": 1546,
+          "missing_messages": 0,
+          "hit_messages": 406,
+          "total_count": 463,
+          "total_opportunity": 2862,
+          "pooled_rate": 0.16177498252969952
+        },
+        {
+          "feature_id": "F14",
+          "messages": 1546,
+          "valid_messages": 1546,
+          "missing_messages": 0,
+          "hit_messages": 77,
+          "total_count": 91,
+          "total_opportunity": 2862,
+          "pooled_rate": 0.03179594689028651
+        },
+        {
+          "feature_id": "F15",
+          "messages": 1546,
+          "valid_messages": 1546,
+          "missing_messages": 0,
+          "hit_messages": 54,
+          "total_count": 61,
+          "total_opportunity": 2862,
+          "pooled_rate": 0.021313766596785466
+        },
+        {
+          "feature_id": "F16",
+          "messages": 1546,
+          "valid_messages": 1508,
+          "missing_messages": 38,
+          "hit_messages": 118,
+          "total_count": 124,
+          "total_opportunity": 2753,
+          "pooled_rate": 0.04504177261169633
+        },
+        {
+          "feature_id": "F17",
+          "messages": 1546,
+          "valid_messages": 802,
+          "missing_messages": 744,
+          "hit_messages": 17,
+          "total_count": 18,
+          "total_opportunity": 1426,
+          "pooled_rate": 0.012622720897615708
+        },
+        {
+          "feature_id": "F18",
+          "messages": 1546,
+          "valid_messages": 1546,
+          "missing_messages": 0,
+          "hit_messages": 307,
+          "total_count": 344,
+          "total_opportunity": 2862,
+          "pooled_rate": 0.12019566736547868
+        }
+      ]
+    },
+    "5": {
+      "messages": 427,
+      "median_words": 12.0,
+      "cells_ge_k": {
+        "5": 22,
+        "10": 4,
+        "20": 0
+      },
+      "feature_support": [
+        {
+          "feature_id": "F01",
+          "messages": 427,
+          "valid_messages": 424,
+          "missing_messages": 3,
+          "hit_messages": 255,
+          "total_count": 421,
+          "total_opportunity": 6615,
+          "pooled_rate": 0.0636432350718065
+        },
+        {
+          "feature_id": "F02",
+          "messages": 427,
+          "valid_messages": 424,
+          "missing_messages": 3,
+          "hit_messages": 104,
+          "total_count": 135,
+          "total_opportunity": 6615,
+          "pooled_rate": 0.02040816326530612
+        },
+        {
+          "feature_id": "F03",
+          "messages": 427,
+          "valid_messages": 424,
+          "missing_messages": 3,
+          "hit_messages": 190,
+          "total_count": 251,
+          "total_opportunity": 6615,
+          "pooled_rate": 0.03794406651549509
+        },
+        {
+          "feature_id": "F04",
+          "messages": 427,
+          "valid_messages": 424,
+          "missing_messages": 3,
+          "hit_messages": 89,
+          "total_count": 102,
+          "total_opportunity": 6615,
+          "pooled_rate": 0.015419501133786848
+        },
+        {
+          "feature_id": "F05",
+          "messages": 427,
+          "valid_messages": 424,
+          "missing_messages": 3,
+          "hit_messages": 47,
+          "total_count": 57,
+          "total_opportunity": 6615,
+          "pooled_rate": 0.008616780045351474
+        },
+        {
+          "feature_id": "F06",
+          "messages": 427,
+          "valid_messages": 424,
+          "missing_messages": 3,
+          "hit_messages": 10,
+          "total_count": 10,
+          "total_opportunity": 6615,
+          "pooled_rate": 0.0015117157974300832
+        },
+        {
+          "feature_id": "F07",
+          "messages": 427,
+          "valid_messages": 10,
+          "missing_messages": 417,
+          "hit_messages": 2,
+          "total_count": 2,
+          "total_opportunity": 10,
+          "pooled_rate": 0.2
+        },
+        {
+          "feature_id": "F08",
+          "messages": 427,
+          "valid_messages": 427,
+          "missing_messages": 0,
+          "hit_messages": 16,
+          "total_count": 16,
+          "total_opportunity": 595,
+          "pooled_rate": 0.02689075630252101
+        },
+        {
+          "feature_id": "F09",
+          "messages": 427,
+          "valid_messages": 427,
+          "missing_messages": 0,
+          "hit_messages": 16,
+          "total_count": 16,
+          "total_opportunity": 595,
+          "pooled_rate": 0.02689075630252101
+        },
+        {
+          "feature_id": "F10",
+          "messages": 427,
+          "valid_messages": 427,
+          "missing_messages": 0,
+          "hit_messages": 40,
+          "total_count": 41,
+          "total_opportunity": 595,
+          "pooled_rate": 0.06890756302521009
+        },
+        {
+          "feature_id": "F11",
+          "messages": 427,
+          "valid_messages": 424,
+          "missing_messages": 3,
+          "hit_messages": 6,
+          "total_count": 6,
+          "total_opportunity": 6615,
+          "pooled_rate": 0.0009070294784580499
+        },
+        {
+          "feature_id": "F12",
+          "messages": 427,
+          "valid_messages": 176,
+          "missing_messages": 251,
+          "hit_messages": 149,
+          "total_count": 188,
+          "total_opportunity": 228,
+          "pooled_rate": 0.8245614035087719
+        },
+        {
+          "feature_id": "F13",
+          "messages": 427,
+          "valid_messages": 427,
+          "missing_messages": 0,
+          "hit_messages": 110,
+          "total_count": 115,
+          "total_opportunity": 595,
+          "pooled_rate": 0.19327731092436976
+        },
+        {
+          "feature_id": "F14",
+          "messages": 427,
+          "valid_messages": 427,
+          "missing_messages": 0,
+          "hit_messages": 21,
+          "total_count": 21,
+          "total_opportunity": 595,
+          "pooled_rate": 0.03529411764705882
+        },
+        {
+          "feature_id": "F15",
+          "messages": 427,
+          "valid_messages": 427,
+          "missing_messages": 0,
+          "hit_messages": 3,
+          "total_count": 3,
+          "total_opportunity": 595,
+          "pooled_rate": 0.005042016806722689
+        },
+        {
+          "feature_id": "F16",
+          "messages": 427,
+          "valid_messages": 413,
+          "missing_messages": 14,
+          "hit_messages": 34,
+          "total_count": 39,
+          "total_opportunity": 576,
+          "pooled_rate": 0.06770833333333333
+        },
+        {
+          "feature_id": "F17",
+          "messages": 427,
+          "valid_messages": 224,
+          "missing_messages": 203,
+          "hit_messages": 4,
+          "total_count": 5,
+          "total_opportunity": 336,
+          "pooled_rate": 0.01488095238095238
+        },
+        {
+          "feature_id": "F18",
+          "messages": 427,
+          "valid_messages": 427,
+          "missing_messages": 0,
+          "hit_messages": 61,
+          "total_count": 61,
+          "total_opportunity": 595,
+          "pooled_rate": 0.10252100840336134
+        }
+      ]
+    },
+    "6": {
+      "messages": 521,
+      "median_words": 20.0,
+      "cells_ge_k": {
+        "5": 25,
+        "10": 5,
+        "20": 2
+      },
+      "feature_support": [
+        {
+          "feature_id": "F01",
+          "messages": 521,
+          "valid_messages": 521,
+          "missing_messages": 0,
+          "hit_messages": 327,
+          "total_count": 965,
+          "total_opportunity": 18385,
+          "pooled_rate": 0.05248844166440032
+        },
+        {
+          "feature_id": "F02",
+          "messages": 521,
+          "valid_messages": 521,
+          "missing_messages": 0,
+          "hit_messages": 131,
+          "total_count": 210,
+          "total_opportunity": 18385,
+          "pooled_rate": 0.011422355180853957
+        },
+        {
+          "feature_id": "F03",
+          "messages": 521,
+          "valid_messages": 521,
+          "missing_messages": 0,
+          "hit_messages": 284,
+          "total_count": 677,
+          "total_opportunity": 18385,
+          "pooled_rate": 0.036823497416372045
+        },
+        {
+          "feature_id": "F04",
+          "messages": 521,
+          "valid_messages": 521,
+          "missing_messages": 0,
+          "hit_messages": 214,
+          "total_count": 385,
+          "total_opportunity": 18385,
+          "pooled_rate": 0.020940984498232253
+        },
+        {
+          "feature_id": "F05",
+          "messages": 521,
+          "valid_messages": 521,
+          "missing_messages": 0,
+          "hit_messages": 112,
+          "total_count": 140,
+          "total_opportunity": 18385,
+          "pooled_rate": 0.007614903453902638
+        },
+        {
+          "feature_id": "F06",
+          "messages": 521,
+          "valid_messages": 521,
+          "missing_messages": 0,
+          "hit_messages": 25,
+          "total_count": 28,
+          "total_opportunity": 18385,
+          "pooled_rate": 0.0015229806907805276
+        },
+        {
+          "feature_id": "F07",
+          "messages": 521,
+          "valid_messages": 37,
+          "missing_messages": 484,
+          "hit_messages": 9,
+          "total_count": 9,
+          "total_opportunity": 38,
+          "pooled_rate": 0.23684210526315788
+        },
+        {
+          "feature_id": "F08",
+          "messages": 521,
+          "valid_messages": 521,
+          "missing_messages": 0,
+          "hit_messages": 18,
+          "total_count": 19,
+          "total_opportunity": 1627,
+          "pooled_rate": 0.011677934849416103
+        },
+        {
+          "feature_id": "F09",
+          "messages": 521,
+          "valid_messages": 521,
+          "missing_messages": 0,
+          "hit_messages": 31,
+          "total_count": 31,
+          "total_opportunity": 1627,
+          "pooled_rate": 0.019053472649047325
+        },
+        {
+          "feature_id": "F10",
+          "messages": 521,
+          "valid_messages": 521,
+          "missing_messages": 0,
+          "hit_messages": 82,
+          "total_count": 91,
+          "total_opportunity": 1627,
+          "pooled_rate": 0.055931161647203444
+        },
+        {
+          "feature_id": "F11",
+          "messages": 521,
+          "valid_messages": 521,
+          "missing_messages": 0,
+          "hit_messages": 6,
+          "total_count": 7,
+          "total_opportunity": 18385,
+          "pooled_rate": 0.0003807451726951319
+        },
+        {
+          "feature_id": "F12",
+          "messages": 521,
+          "valid_messages": 278,
+          "missing_messages": 243,
+          "hit_messages": 236,
+          "total_count": 484,
+          "total_opportunity": 619,
+          "pooled_rate": 0.7819063004846527
+        },
+        {
+          "feature_id": "F13",
+          "messages": 521,
+          "valid_messages": 521,
+          "missing_messages": 0,
+          "hit_messages": 165,
+          "total_count": 209,
+          "total_opportunity": 1627,
+          "pooled_rate": 0.12845728334357714
+        },
+        {
+          "feature_id": "F14",
+          "messages": 521,
+          "valid_messages": 521,
+          "missing_messages": 0,
+          "hit_messages": 26,
+          "total_count": 32,
+          "total_opportunity": 1627,
+          "pooled_rate": 0.019668100799016593
+        },
+        {
+          "feature_id": "F15",
+          "messages": 521,
+          "valid_messages": 521,
+          "missing_messages": 0,
+          "hit_messages": 61,
+          "total_count": 64,
+          "total_opportunity": 1627,
+          "pooled_rate": 0.03933620159803319
+        },
+        {
+          "feature_id": "F16",
+          "messages": 521,
+          "valid_messages": 517,
+          "missing_messages": 4,
+          "hit_messages": 48,
+          "total_count": 53,
+          "total_opportunity": 1553,
+          "pooled_rate": 0.03412749517063748
+        },
+        {
+          "feature_id": "F17",
+          "messages": 521,
+          "valid_messages": 292,
+          "missing_messages": 229,
+          "hit_messages": 4,
+          "total_count": 4,
+          "total_opportunity": 732,
+          "pooled_rate": 0.00546448087431694
+        },
+        {
+          "feature_id": "F18",
+          "messages": 521,
+          "valid_messages": 521,
+          "missing_messages": 0,
+          "hit_messages": 108,
+          "total_count": 153,
+          "total_opportunity": 1627,
+          "pooled_rate": 0.0940381069452981
+        }
+      ]
+    },
+    "7": {
+      "messages": 1003,
+      "median_words": 14.0,
+      "cells_ge_k": {
+        "5": 68,
+        "10": 17,
+        "20": 2
+      },
+      "feature_support": [
+        {
+          "feature_id": "F01",
+          "messages": 1003,
+          "valid_messages": 1001,
+          "missing_messages": 2,
+          "hit_messages": 662,
+          "total_count": 1515,
+          "total_opportunity": 21551,
+          "pooled_rate": 0.07029836202496403
+        },
+        {
+          "feature_id": "F02",
+          "messages": 1003,
+          "valid_messages": 1001,
+          "missing_messages": 2,
+          "hit_messages": 142,
+          "total_count": 179,
+          "total_opportunity": 21551,
+          "pooled_rate": 0.008305879077537005
+        },
+        {
+          "feature_id": "F03",
+          "messages": 1003,
+          "valid_messages": 1001,
+          "missing_messages": 2,
+          "hit_messages": 554,
+          "total_count": 1054,
+          "total_opportunity": 21551,
+          "pooled_rate": 0.04890724328337432
+        },
+        {
+          "feature_id": "F04",
+          "messages": 1003,
+          "valid_messages": 1001,
+          "missing_messages": 2,
+          "hit_messages": 315,
+          "total_count": 421,
+          "total_opportunity": 21551,
+          "pooled_rate": 0.019535056377894298
+        },
+        {
+          "feature_id": "F05",
+          "messages": 1003,
+          "valid_messages": 1001,
+          "missing_messages": 2,
+          "hit_messages": 132,
+          "total_count": 152,
+          "total_opportunity": 21551,
+          "pooled_rate": 0.007053036982042597
+        },
+        {
+          "feature_id": "F06",
+          "messages": 1003,
+          "valid_messages": 1001,
+          "missing_messages": 2,
+          "hit_messages": 32,
+          "total_count": 33,
+          "total_opportunity": 21551,
+          "pooled_rate": 0.0015312514500487216
+        },
+        {
+          "feature_id": "F07",
+          "messages": 1003,
+          "valid_messages": 47,
+          "missing_messages": 956,
+          "hit_messages": 24,
+          "total_count": 24,
+          "total_opportunity": 49,
+          "pooled_rate": 0.4897959183673469
+        },
+        {
+          "feature_id": "F08",
+          "messages": 1003,
+          "valid_messages": 1003,
+          "missing_messages": 0,
+          "hit_messages": 41,
+          "total_count": 42,
+          "total_opportunity": 1929,
+          "pooled_rate": 0.02177293934681182
+        },
+        {
+          "feature_id": "F09",
+          "messages": 1003,
+          "valid_messages": 1003,
+          "missing_messages": 0,
+          "hit_messages": 39,
+          "total_count": 39,
+          "total_opportunity": 1929,
+          "pooled_rate": 0.02021772939346812
+        },
+        {
+          "feature_id": "F10",
+          "messages": 1003,
+          "valid_messages": 1003,
+          "missing_messages": 0,
+          "hit_messages": 102,
+          "total_count": 107,
+          "total_opportunity": 1929,
+          "pooled_rate": 0.055469155002592016
+        },
+        {
+          "feature_id": "F11",
+          "messages": 1003,
+          "valid_messages": 1001,
+          "missing_messages": 2,
+          "hit_messages": 13,
+          "total_count": 13,
+          "total_opportunity": 21551,
+          "pooled_rate": 0.0006032202682010115
+        },
+        {
+          "feature_id": "F12",
+          "messages": 1003,
+          "valid_messages": 498,
+          "missing_messages": 505,
+          "hit_messages": 399,
+          "total_count": 570,
+          "total_opportunity": 789,
+          "pooled_rate": 0.7224334600760456
+        },
+        {
+          "feature_id": "F13",
+          "messages": 1003,
+          "valid_messages": 1003,
+          "missing_messages": 0,
+          "hit_messages": 262,
+          "total_count": 307,
+          "total_opportunity": 1929,
+          "pooled_rate": 0.15914981855883878
+        },
+        {
+          "feature_id": "F14",
+          "messages": 1003,
+          "valid_messages": 1003,
+          "missing_messages": 0,
+          "hit_messages": 47,
+          "total_count": 47,
+          "total_opportunity": 1929,
+          "pooled_rate": 0.02436495593571799
+        },
+        {
+          "feature_id": "F15",
+          "messages": 1003,
+          "valid_messages": 1003,
+          "missing_messages": 0,
+          "hit_messages": 38,
+          "total_count": 42,
+          "total_opportunity": 1929,
+          "pooled_rate": 0.02177293934681182
+        },
+        {
+          "feature_id": "F16",
+          "messages": 1003,
+          "valid_messages": 984,
+          "missing_messages": 19,
+          "hit_messages": 81,
+          "total_count": 93,
+          "total_opportunity": 1824,
+          "pooled_rate": 0.05098684210526316
+        },
+        {
+          "feature_id": "F17",
+          "messages": 1003,
+          "valid_messages": 564,
+          "missing_messages": 439,
+          "hit_messages": 15,
+          "total_count": 18,
+          "total_opportunity": 1081,
+          "pooled_rate": 0.016651248843663275
+        },
+        {
+          "feature_id": "F18",
+          "messages": 1003,
+          "valid_messages": 1003,
+          "missing_messages": 0,
+          "hit_messages": 192,
+          "total_count": 218,
+          "total_opportunity": 1929,
+          "pooled_rate": 0.11301192327630896
+        }
+      ]
+    },
+    "8": {
+      "messages": 905,
+      "median_words": 12.0,
+      "cells_ge_k": {
+        "5": 50,
+        "10": 10,
+        "20": 0
+      },
+      "feature_support": [
+        {
+          "feature_id": "F01",
+          "messages": 905,
+          "valid_messages": 899,
+          "missing_messages": 6,
+          "hit_messages": 554,
+          "total_count": 1239,
+          "total_opportunity": 18654,
+          "pooled_rate": 0.066420070762303
+        },
+        {
+          "feature_id": "F02",
+          "messages": 905,
+          "valid_messages": 899,
+          "missing_messages": 6,
+          "hit_messages": 135,
+          "total_count": 176,
+          "total_opportunity": 18654,
+          "pooled_rate": 0.009434973732175405
+        },
+        {
+          "feature_id": "F03",
+          "messages": 905,
+          "valid_messages": 899,
+          "missing_messages": 6,
+          "hit_messages": 447,
+          "total_count": 853,
+          "total_opportunity": 18654,
+          "pooled_rate": 0.04572745791787284
+        },
+        {
+          "feature_id": "F04",
+          "messages": 905,
+          "valid_messages": 899,
+          "missing_messages": 6,
+          "hit_messages": 299,
+          "total_count": 401,
+          "total_opportunity": 18654,
+          "pooled_rate": 0.021496729923876915
+        },
+        {
+          "feature_id": "F05",
+          "messages": 905,
+          "valid_messages": 899,
+          "missing_messages": 6,
+          "hit_messages": 130,
+          "total_count": 151,
+          "total_opportunity": 18654,
+          "pooled_rate": 0.008094778599764126
+        },
+        {
+          "feature_id": "F06",
+          "messages": 905,
+          "valid_messages": 899,
+          "missing_messages": 6,
+          "hit_messages": 33,
+          "total_count": 34,
+          "total_opportunity": 18654,
+          "pooled_rate": 0.0018226653800793395
+        },
+        {
+          "feature_id": "F07",
+          "messages": 905,
+          "valid_messages": 33,
+          "missing_messages": 872,
+          "hit_messages": 9,
+          "total_count": 9,
+          "total_opportunity": 37,
+          "pooled_rate": 0.24324324324324326
+        },
+        {
+          "feature_id": "F08",
+          "messages": 905,
+          "valid_messages": 905,
+          "missing_messages": 0,
+          "hit_messages": 52,
+          "total_count": 52,
+          "total_opportunity": 1752,
+          "pooled_rate": 0.02968036529680365
+        },
+        {
+          "feature_id": "F09",
+          "messages": 905,
+          "valid_messages": 905,
+          "missing_messages": 0,
+          "hit_messages": 65,
+          "total_count": 65,
+          "total_opportunity": 1752,
+          "pooled_rate": 0.037100456621004564
+        },
+        {
+          "feature_id": "F10",
+          "messages": 905,
+          "valid_messages": 905,
+          "missing_messages": 0,
+          "hit_messages": 104,
+          "total_count": 117,
+          "total_opportunity": 1752,
+          "pooled_rate": 0.06678082191780822
+        },
+        {
+          "feature_id": "F11",
+          "messages": 905,
+          "valid_messages": 899,
+          "missing_messages": 6,
+          "hit_messages": 11,
+          "total_count": 11,
+          "total_opportunity": 18654,
+          "pooled_rate": 0.0005896858582609628
+        },
+        {
+          "feature_id": "F12",
+          "messages": 905,
+          "valid_messages": 404,
+          "missing_messages": 501,
+          "hit_messages": 358,
+          "total_count": 572,
+          "total_opportunity": 679,
+          "pooled_rate": 0.8424153166421208
+        },
+        {
+          "feature_id": "F13",
+          "messages": 905,
+          "valid_messages": 905,
+          "missing_messages": 0,
+          "hit_messages": 245,
+          "total_count": 287,
+          "total_opportunity": 1752,
+          "pooled_rate": 0.16381278538812785
+        },
+        {
+          "feature_id": "F14",
+          "messages": 905,
+          "valid_messages": 905,
+          "missing_messages": 0,
+          "hit_messages": 85,
+          "total_count": 95,
+          "total_opportunity": 1752,
+          "pooled_rate": 0.05422374429223744
+        },
+        {
+          "feature_id": "F15",
+          "messages": 905,
+          "valid_messages": 905,
+          "missing_messages": 0,
+          "hit_messages": 65,
+          "total_count": 72,
+          "total_opportunity": 1752,
+          "pooled_rate": 0.0410958904109589
+        },
+        {
+          "feature_id": "F16",
+          "messages": 905,
+          "valid_messages": 892,
+          "missing_messages": 13,
+          "hit_messages": 102,
+          "total_count": 123,
+          "total_opportunity": 1687,
+          "pooled_rate": 0.07291049199762893
+        },
+        {
+          "feature_id": "F17",
+          "messages": 905,
+          "valid_messages": 487,
+          "missing_messages": 418,
+          "hit_messages": 35,
+          "total_count": 46,
+          "total_opportunity": 927,
+          "pooled_rate": 0.04962243797195254
+        },
+        {
+          "feature_id": "F18",
+          "messages": 905,
+          "valid_messages": 905,
+          "missing_messages": 0,
+          "hit_messages": 134,
+          "total_count": 154,
+          "total_opportunity": 1752,
+          "pooled_rate": 0.08789954337899543
+        }
+      ]
+    },
+    "9": {
+      "messages": 1611,
+      "median_words": 15.0,
+      "cells_ge_k": {
+        "5": 110,
+        "10": 53,
+        "20": 14
+      },
+      "feature_support": [
+        {
+          "feature_id": "F01",
+          "messages": 1611,
+          "valid_messages": 1604,
+          "missing_messages": 7,
+          "hit_messages": 954,
+          "total_count": 1802,
+          "total_opportunity": 33200,
+          "pooled_rate": 0.05427710843373494
+        },
+        {
+          "feature_id": "F02",
+          "messages": 1611,
+          "valid_messages": 1604,
+          "missing_messages": 7,
+          "hit_messages": 244,
+          "total_count": 332,
+          "total_opportunity": 33200,
+          "pooled_rate": 0.01
+        },
+        {
+          "feature_id": "F03",
+          "messages": 1611,
+          "valid_messages": 1604,
+          "missing_messages": 7,
+          "hit_messages": 639,
+          "total_count": 1077,
+          "total_opportunity": 33200,
+          "pooled_rate": 0.03243975903614458
+        },
+        {
+          "feature_id": "F04",
+          "messages": 1611,
+          "valid_messages": 1604,
+          "missing_messages": 7,
+          "hit_messages": 483,
+          "total_count": 618,
+          "total_opportunity": 33200,
+          "pooled_rate": 0.0186144578313253
+        },
+        {
+          "feature_id": "F05",
+          "messages": 1611,
+          "valid_messages": 1604,
+          "missing_messages": 7,
+          "hit_messages": 207,
+          "total_count": 247,
+          "total_opportunity": 33200,
+          "pooled_rate": 0.007439759036144578
+        },
+        {
+          "feature_id": "F06",
+          "messages": 1611,
+          "valid_messages": 1604,
+          "missing_messages": 7,
+          "hit_messages": 59,
+          "total_count": 59,
+          "total_opportunity": 33200,
+          "pooled_rate": 0.0017771084337349398
+        },
+        {
+          "feature_id": "F07",
+          "messages": 1611,
+          "valid_messages": 39,
+          "missing_messages": 1572,
+          "hit_messages": 13,
+          "total_count": 13,
+          "total_opportunity": 39,
+          "pooled_rate": 0.3333333333333333
+        },
+        {
+          "feature_id": "F08",
+          "messages": 1611,
+          "valid_messages": 1611,
+          "missing_messages": 0,
+          "hit_messages": 52,
+          "total_count": 52,
+          "total_opportunity": 2585,
+          "pooled_rate": 0.02011605415860735
+        },
+        {
+          "feature_id": "F09",
+          "messages": 1611,
+          "valid_messages": 1611,
+          "missing_messages": 0,
+          "hit_messages": 32,
+          "total_count": 33,
+          "total_opportunity": 2585,
+          "pooled_rate": 0.01276595744680851
+        },
+        {
+          "feature_id": "F10",
+          "messages": 1611,
+          "valid_messages": 1611,
+          "missing_messages": 0,
+          "hit_messages": 121,
+          "total_count": 124,
+          "total_opportunity": 2585,
+          "pooled_rate": 0.047969052224371374
+        },
+        {
+          "feature_id": "F11",
+          "messages": 1611,
+          "valid_messages": 1604,
+          "missing_messages": 7,
+          "hit_messages": 39,
+          "total_count": 39,
+          "total_opportunity": 33200,
+          "pooled_rate": 0.001174698795180723
+        },
+        {
+          "feature_id": "F12",
+          "messages": 1611,
+          "valid_messages": 716,
+          "missing_messages": 895,
+          "hit_messages": 581,
+          "total_count": 824,
+          "total_opportunity": 1091,
+          "pooled_rate": 0.7552703941338221
+        },
+        {
+          "feature_id": "F13",
+          "messages": 1611,
+          "valid_messages": 1611,
+          "missing_messages": 0,
+          "hit_messages": 285,
+          "total_count": 307,
+          "total_opportunity": 2585,
+          "pooled_rate": 0.11876208897485493
+        },
+        {
+          "feature_id": "F14",
+          "messages": 1611,
+          "valid_messages": 1611,
+          "missing_messages": 0,
+          "hit_messages": 117,
+          "total_count": 138,
+          "total_opportunity": 2585,
+          "pooled_rate": 0.053384912959381046
+        },
+        {
+          "feature_id": "F15",
+          "messages": 1611,
+          "valid_messages": 1611,
+          "missing_messages": 0,
+          "hit_messages": 52,
+          "total_count": 60,
+          "total_opportunity": 2585,
+          "pooled_rate": 0.02321083172147002
+        },
+        {
+          "feature_id": "F16",
+          "messages": 1611,
+          "valid_messages": 1577,
+          "missing_messages": 34,
+          "hit_messages": 120,
+          "total_count": 170,
+          "total_opportunity": 2514,
+          "pooled_rate": 0.06762132060461416
+        },
+        {
+          "feature_id": "F17",
+          "messages": 1611,
+          "valid_messages": 797,
+          "missing_messages": 814,
+          "hit_messages": 20,
+          "total_count": 28,
+          "total_opportunity": 1319,
+          "pooled_rate": 0.02122820318423048
+        },
+        {
+          "feature_id": "F18",
+          "messages": 1611,
+          "valid_messages": 1611,
+          "missing_messages": 0,
+          "hit_messages": 295,
+          "total_count": 324,
+          "total_opportunity": 2585,
+          "pooled_rate": 0.1253384912959381
+        }
+      ]
+    },
+    "10": {
+      "messages": 831,
+      "median_words": 21.0,
+      "cells_ge_k": {
+        "5": 59,
+        "10": 8,
+        "20": 0
+      },
+      "feature_support": [
+        {
+          "feature_id": "F01",
+          "messages": 831,
+          "valid_messages": 830,
+          "missing_messages": 1,
+          "hit_messages": 549,
+          "total_count": 1255,
+          "total_opportunity": 24219,
+          "pooled_rate": 0.051818819934761964
+        },
+        {
+          "feature_id": "F02",
+          "messages": 831,
+          "valid_messages": 830,
+          "missing_messages": 1,
+          "hit_messages": 197,
+          "total_count": 328,
+          "total_opportunity": 24219,
+          "pooled_rate": 0.013543086006854122
+        },
+        {
+          "feature_id": "F03",
+          "messages": 831,
+          "valid_messages": 830,
+          "missing_messages": 1,
+          "hit_messages": 491,
+          "total_count": 968,
+          "total_opportunity": 24219,
+          "pooled_rate": 0.039968619678764604
+        },
+        {
+          "feature_id": "F04",
+          "messages": 831,
+          "valid_messages": 830,
+          "missing_messages": 1,
+          "hit_messages": 271,
+          "total_count": 394,
+          "total_opportunity": 24219,
+          "pooled_rate": 0.01626821916676989
+        },
+        {
+          "feature_id": "F05",
+          "messages": 831,
+          "valid_messages": 830,
+          "missing_messages": 1,
+          "hit_messages": 149,
+          "total_count": 179,
+          "total_opportunity": 24219,
+          "pooled_rate": 0.007390891448862463
+        },
+        {
+          "feature_id": "F06",
+          "messages": 831,
+          "valid_messages": 830,
+          "missing_messages": 1,
+          "hit_messages": 24,
+          "total_count": 26,
+          "total_opportunity": 24219,
+          "pooled_rate": 0.0010735373054213634
+        },
+        {
+          "feature_id": "F07",
+          "messages": 831,
+          "valid_messages": 47,
+          "missing_messages": 784,
+          "hit_messages": 32,
+          "total_count": 32,
+          "total_opportunity": 47,
+          "pooled_rate": 0.6808510638297872
+        },
+        {
+          "feature_id": "F08",
+          "messages": 831,
+          "valid_messages": 831,
+          "missing_messages": 0,
+          "hit_messages": 57,
+          "total_count": 58,
+          "total_opportunity": 1812,
+          "pooled_rate": 0.03200883002207505
+        },
+        {
+          "feature_id": "F09",
+          "messages": 831,
+          "valid_messages": 831,
+          "missing_messages": 0,
+          "hit_messages": 55,
+          "total_count": 56,
+          "total_opportunity": 1812,
+          "pooled_rate": 0.03090507726269316
+        },
+        {
+          "feature_id": "F10",
+          "messages": 831,
+          "valid_messages": 831,
+          "missing_messages": 0,
+          "hit_messages": 77,
+          "total_count": 82,
+          "total_opportunity": 1812,
+          "pooled_rate": 0.04525386313465784
+        },
+        {
+          "feature_id": "F11",
+          "messages": 831,
+          "valid_messages": 830,
+          "missing_messages": 1,
+          "hit_messages": 1,
+          "total_count": 1,
+          "total_opportunity": 24219,
+          "pooled_rate": 4.128989636236013e-05
+        },
+        {
+          "feature_id": "F12",
+          "messages": 831,
+          "valid_messages": 430,
+          "missing_messages": 401,
+          "hit_messages": 358,
+          "total_count": 596,
+          "total_opportunity": 761,
+          "pooled_rate": 0.783180026281209
+        },
+        {
+          "feature_id": "F13",
+          "messages": 831,
+          "valid_messages": 831,
+          "missing_messages": 0,
+          "hit_messages": 300,
+          "total_count": 372,
+          "total_opportunity": 1812,
+          "pooled_rate": 0.2052980132450331
+        },
+        {
+          "feature_id": "F14",
+          "messages": 831,
+          "valid_messages": 831,
+          "missing_messages": 0,
+          "hit_messages": 90,
+          "total_count": 101,
+          "total_opportunity": 1812,
+          "pooled_rate": 0.05573951434878587
+        },
+        {
+          "feature_id": "F15",
+          "messages": 831,
+          "valid_messages": 831,
+          "missing_messages": 0,
+          "hit_messages": 40,
+          "total_count": 44,
+          "total_opportunity": 1812,
+          "pooled_rate": 0.024282560706401765
+        },
+        {
+          "feature_id": "F16",
+          "messages": 831,
+          "valid_messages": 819,
+          "missing_messages": 12,
+          "hit_messages": 60,
+          "total_count": 64,
+          "total_opportunity": 1726,
+          "pooled_rate": 0.03707995365005794
+        },
+        {
+          "feature_id": "F17",
+          "messages": 831,
+          "valid_messages": 496,
+          "missing_messages": 335,
+          "hit_messages": 13,
+          "total_count": 14,
+          "total_opportunity": 936,
+          "pooled_rate": 0.014957264957264958
+        },
+        {
+          "feature_id": "F18",
+          "messages": 831,
+          "valid_messages": 831,
+          "missing_messages": 0,
+          "hit_messages": 216,
+          "total_count": 258,
+          "total_opportunity": 1812,
+          "pooled_rate": 0.1423841059602649
+        }
+      ]
+    },
+    "11": {
+      "messages": 1416,
+      "median_words": 14.0,
+      "cells_ge_k": {
+        "5": 83,
+        "10": 31,
+        "20": 7
+      },
+      "feature_support": [
+        {
+          "feature_id": "F01",
+          "messages": 1416,
+          "valid_messages": 1409,
+          "missing_messages": 7,
+          "hit_messages": 815,
+          "total_count": 1538,
+          "total_opportunity": 26293,
+          "pooled_rate": 0.05849465637241851
+        },
+        {
+          "feature_id": "F02",
+          "messages": 1416,
+          "valid_messages": 1409,
+          "missing_messages": 7,
+          "hit_messages": 210,
+          "total_count": 281,
+          "total_opportunity": 26293,
+          "pooled_rate": 0.010687255162971133
+        },
+        {
+          "feature_id": "F03",
+          "messages": 1416,
+          "valid_messages": 1409,
+          "missing_messages": 7,
+          "hit_messages": 670,
+          "total_count": 1098,
+          "total_opportunity": 26293,
+          "pooled_rate": 0.04176016430228578
+        },
+        {
+          "feature_id": "F04",
+          "messages": 1416,
+          "valid_messages": 1409,
+          "missing_messages": 7,
+          "hit_messages": 430,
+          "total_count": 569,
+          "total_opportunity": 26293,
+          "pooled_rate": 0.02164074088160347
+        },
+        {
+          "feature_id": "F05",
+          "messages": 1416,
+          "valid_messages": 1409,
+          "missing_messages": 7,
+          "hit_messages": 176,
+          "total_count": 195,
+          "total_opportunity": 26293,
+          "pooled_rate": 0.007416422621990644
+        },
+        {
+          "feature_id": "F06",
+          "messages": 1416,
+          "valid_messages": 1409,
+          "missing_messages": 7,
+          "hit_messages": 42,
+          "total_count": 44,
+          "total_opportunity": 26293,
+          "pooled_rate": 0.0016734492070132735
+        },
+        {
+          "feature_id": "F07",
+          "messages": 1416,
+          "valid_messages": 36,
+          "missing_messages": 1380,
+          "hit_messages": 21,
+          "total_count": 21,
+          "total_opportunity": 37,
+          "pooled_rate": 0.5675675675675675
+        },
+        {
+          "feature_id": "F08",
+          "messages": 1416,
+          "valid_messages": 1416,
+          "missing_messages": 0,
+          "hit_messages": 30,
+          "total_count": 30,
+          "total_opportunity": 2149,
+          "pooled_rate": 0.013959981386691484
+        },
+        {
+          "feature_id": "F09",
+          "messages": 1416,
+          "valid_messages": 1416,
+          "missing_messages": 0,
+          "hit_messages": 22,
+          "total_count": 22,
+          "total_opportunity": 2149,
+          "pooled_rate": 0.010237319683573755
+        },
+        {
+          "feature_id": "F10",
+          "messages": 1416,
+          "valid_messages": 1416,
+          "missing_messages": 0,
+          "hit_messages": 144,
+          "total_count": 146,
+          "total_opportunity": 2149,
+          "pooled_rate": 0.06793857608189856
+        },
+        {
+          "feature_id": "F11",
+          "messages": 1416,
+          "valid_messages": 1409,
+          "missing_messages": 7,
+          "hit_messages": 32,
+          "total_count": 33,
+          "total_opportunity": 26293,
+          "pooled_rate": 0.0012550869052599552
+        },
+        {
+          "feature_id": "F12",
+          "messages": 1416,
+          "valid_messages": 608,
+          "missing_messages": 808,
+          "hit_messages": 499,
+          "total_count": 709,
+          "total_opportunity": 918,
+          "pooled_rate": 0.7723311546840959
+        },
+        {
+          "feature_id": "F13",
+          "messages": 1416,
+          "valid_messages": 1416,
+          "missing_messages": 0,
+          "hit_messages": 287,
+          "total_count": 314,
+          "total_opportunity": 2149,
+          "pooled_rate": 0.14611447184737086
+        },
+        {
+          "feature_id": "F14",
+          "messages": 1416,
+          "valid_messages": 1416,
+          "missing_messages": 0,
+          "hit_messages": 71,
+          "total_count": 73,
+          "total_opportunity": 2149,
+          "pooled_rate": 0.03396928804094928
+        },
+        {
+          "feature_id": "F15",
+          "messages": 1416,
+          "valid_messages": 1416,
+          "missing_messages": 0,
+          "hit_messages": 28,
+          "total_count": 30,
+          "total_opportunity": 2149,
+          "pooled_rate": 0.013959981386691484
+        },
+        {
+          "feature_id": "F16",
+          "messages": 1416,
+          "valid_messages": 1385,
+          "missing_messages": 31,
+          "hit_messages": 129,
+          "total_count": 150,
+          "total_opportunity": 2083,
+          "pooled_rate": 0.07201152184349496
+        },
+        {
+          "feature_id": "F17",
+          "messages": 1416,
+          "valid_messages": 673,
+          "missing_messages": 743,
+          "hit_messages": 22,
+          "total_count": 29,
+          "total_opportunity": 1107,
+          "pooled_rate": 0.026196928635953028
+        },
+        {
+          "feature_id": "F18",
+          "messages": 1416,
+          "valid_messages": 1416,
+          "missing_messages": 0,
+          "hit_messages": 220,
+          "total_count": 241,
+          "total_opportunity": 2149,
+          "pooled_rate": 0.11214518380642159
+        }
+      ]
+    },
+    "12": {
+      "messages": 1195,
+      "median_words": 12.0,
+      "cells_ge_k": {
+        "5": 71,
+        "10": 32,
+        "20": 13
+      },
+      "feature_support": [
+        {
+          "feature_id": "F01",
+          "messages": 1195,
+          "valid_messages": 1192,
+          "missing_messages": 3,
+          "hit_messages": 621,
+          "total_count": 1176,
+          "total_opportunity": 22017,
+          "pooled_rate": 0.053413271562883224
+        },
+        {
+          "feature_id": "F02",
+          "messages": 1195,
+          "valid_messages": 1192,
+          "missing_messages": 3,
+          "hit_messages": 199,
+          "total_count": 306,
+          "total_opportunity": 22017,
+          "pooled_rate": 0.013898351274015534
+        },
+        {
+          "feature_id": "F03",
+          "messages": 1195,
+          "valid_messages": 1192,
+          "missing_messages": 3,
+          "hit_messages": 437,
+          "total_count": 767,
+          "total_opportunity": 22017,
+          "pooled_rate": 0.03483671708225462
+        },
+        {
+          "feature_id": "F04",
+          "messages": 1195,
+          "valid_messages": 1192,
+          "missing_messages": 3,
+          "hit_messages": 286,
+          "total_count": 360,
+          "total_opportunity": 22017,
+          "pooled_rate": 0.016351001498841805
+        },
+        {
+          "feature_id": "F05",
+          "messages": 1195,
+          "valid_messages": 1192,
+          "missing_messages": 3,
+          "hit_messages": 156,
+          "total_count": 180,
+          "total_opportunity": 22017,
+          "pooled_rate": 0.008175500749420903
+        },
+        {
+          "feature_id": "F06",
+          "messages": 1195,
+          "valid_messages": 1192,
+          "missing_messages": 3,
+          "hit_messages": 31,
+          "total_count": 32,
+          "total_opportunity": 22017,
+          "pooled_rate": 0.0014534223554526049
+        },
+        {
+          "feature_id": "F07",
+          "messages": 1195,
+          "valid_messages": 33,
+          "missing_messages": 1162,
+          "hit_messages": 12,
+          "total_count": 12,
+          "total_opportunity": 34,
+          "pooled_rate": 0.35294117647058826
+        },
+        {
+          "feature_id": "F08",
+          "messages": 1195,
+          "valid_messages": 1195,
+          "missing_messages": 0,
+          "hit_messages": 32,
+          "total_count": 32,
+          "total_opportunity": 2052,
+          "pooled_rate": 0.015594541910331383
+        },
+        {
+          "feature_id": "F09",
+          "messages": 1195,
+          "valid_messages": 1195,
+          "missing_messages": 0,
+          "hit_messages": 79,
+          "total_count": 82,
+          "total_opportunity": 2052,
+          "pooled_rate": 0.03996101364522417
+        },
+        {
+          "feature_id": "F10",
+          "messages": 1195,
+          "valid_messages": 1195,
+          "missing_messages": 0,
+          "hit_messages": 95,
+          "total_count": 101,
+          "total_opportunity": 2052,
+          "pooled_rate": 0.04922027290448343
+        },
+        {
+          "feature_id": "F11",
+          "messages": 1195,
+          "valid_messages": 1192,
+          "missing_messages": 3,
+          "hit_messages": 26,
+          "total_count": 28,
+          "total_opportunity": 22017,
+          "pooled_rate": 0.0012717445610210291
+        },
+        {
+          "feature_id": "F12",
+          "messages": 1195,
+          "valid_messages": 468,
+          "missing_messages": 727,
+          "hit_messages": 412,
+          "total_count": 590,
+          "total_opportunity": 713,
+          "pooled_rate": 0.8274894810659187
+        },
+        {
+          "feature_id": "F13",
+          "messages": 1195,
+          "valid_messages": 1195,
+          "missing_messages": 0,
+          "hit_messages": 239,
+          "total_count": 282,
+          "total_opportunity": 2052,
+          "pooled_rate": 0.13742690058479531
+        },
+        {
+          "feature_id": "F14",
+          "messages": 1195,
+          "valid_messages": 1195,
+          "missing_messages": 0,
+          "hit_messages": 157,
+          "total_count": 179,
+          "total_opportunity": 2052,
+          "pooled_rate": 0.08723196881091617
+        },
+        {
+          "feature_id": "F15",
+          "messages": 1195,
+          "valid_messages": 1195,
+          "missing_messages": 0,
+          "hit_messages": 40,
+          "total_count": 42,
+          "total_opportunity": 2052,
+          "pooled_rate": 0.02046783625730994
+        },
+        {
+          "feature_id": "F16",
+          "messages": 1195,
+          "valid_messages": 1180,
+          "missing_messages": 15,
+          "hit_messages": 96,
+          "total_count": 100,
+          "total_opportunity": 1978,
+          "pooled_rate": 0.05055611729019211
+        },
+        {
+          "feature_id": "F17",
+          "messages": 1195,
+          "valid_messages": 536,
+          "missing_messages": 659,
+          "hit_messages": 3,
+          "total_count": 3,
+          "total_opportunity": 882,
+          "pooled_rate": 0.003401360544217687
+        },
+        {
+          "feature_id": "F18",
+          "messages": 1195,
+          "valid_messages": 1195,
+          "missing_messages": 0,
+          "hit_messages": 176,
+          "total_count": 192,
+          "total_opportunity": 2052,
+          "pooled_rate": 0.0935672514619883
+        }
+      ]
+    }
+  },
+  "embedding_status": {
+    "cisr": {
+      "shape": [
+        17289,
+        768
+      ],
+      "valid": 17289,
+      "truncated": 0,
+      "max_tokens_before_truncation": 375,
+      "reused": 5920,
+      "new": 11369
+    },
+    "styledistance": {
+      "shape": [
+        17289,
+        768
+      ],
+      "valid": 17289,
+      "truncated": 0,
+      "max_tokens_before_truncation": 375,
+      "reused": 5920,
+      "new": 11369
+    }
+  },
+  "target_history_support": {
+    "targets_with_any_prior_incoming": 17223,
+    "targets_with_incoming_from_other_partners": 17145,
+    "targets_with_incoming_from_target_partner_and_others": 16905,
+    "median_prior_incoming_messages": 128.0
+  },
+  "limitations": [
+    "Automatic observations are not latent psychological states",
+    "No causal influence or cognitive model fitted",
+    "No whole-corpus learned transform applied",
+    "Copied text and quote flags are audits, not valid exclusions by themselves"
+  ]
+}

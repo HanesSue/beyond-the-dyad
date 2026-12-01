@@ -1,0 +1,554 @@
+[
+  {
+    "target_record_id": "g1-m68",
+    "owner": "england",
+    "recipient": "france",
+    "cutoff": 68,
+    "incoming_by_source": [
+      {
+        "source": "austria",
+        "prior_record_ids": [
+          "g1-m5",
+          "g1-m18"
+        ],
+        "last_amindex": 18
+      },
+      {
+        "source": "france",
+        "prior_record_ids": [
+          "g1-m25",
+          "g1-m31",
+          "g1-m55",
+          "g1-m58",
+          "g1-m65"
+        ],
+        "last_amindex": 65
+      },
+      {
+        "source": "germany",
+        "prior_record_ids": [
+          "g1-m49",
+          "g1-m59"
+        ],
+        "last_amindex": 59
+      },
+      {
+        "source": "russia",
+        "prior_record_ids": [
+          "g1-m9",
+          "g1-m34",
+          "g1-m51"
+        ],
+        "last_amindex": 51
+      },
+      {
+        "source": "turkey",
+        "prior_record_ids": [
+          "g1-m43"
+        ],
+        "last_amindex": 43
+      }
+    ],
+    "own_prior_to_recipient": [
+      "g1-m22",
+      "g1-m27",
+      "g1-m38",
+      "g1-m54",
+      "g1-m63"
+    ]
+  },
+  {
+    "target_record_id": "g1-m102",
+    "owner": "italy",
+    "recipient": "russia",
+    "cutoff": 102,
+    "incoming_by_source": [
+      {
+        "source": "austria",
+        "prior_record_ids": [
+          "g1-m1",
+          "g1-m71",
+          "g1-m99"
+        ],
+        "last_amindex": 99
+      },
+      {
+        "source": "england",
+        "prior_record_ids": [
+          "g1-m32"
+        ],
+        "last_amindex": 32
+      },
+      {
+        "source": "france",
+        "prior_record_ids": [
+          "g1-m23",
+          "g1-m90"
+        ],
+        "last_amindex": 90
+      },
+      {
+        "source": "germany",
+        "prior_record_ids": [
+          "g1-m76",
+          "g1-m87"
+        ],
+        "last_amindex": 87
+      },
+      {
+        "source": "russia",
+        "prior_record_ids": [
+          "g1-m11",
+          "g1-m52",
+          "g1-m61",
+          "g1-m77"
+        ],
+        "last_amindex": 77
+      },
+      {
+        "source": "turkey",
+        "prior_record_ids": [
+          "g1-m45"
+        ],
+        "last_amindex": 45
+      }
+    ],
+    "own_prior_to_recipient": [
+      "g1-m50",
+      "g1-m57",
+      "g1-m66",
+      "g1-m85",
+      "g1-m96"
+    ]
+  },
+  {
+    "target_record_id": "g1-m109",
+    "owner": "england",
+    "recipient": "france",
+    "cutoff": 109,
+    "incoming_by_source": [
+      {
+        "source": "austria",
+        "prior_record_ids": [
+          "g1-m5",
+          "g1-m18"
+        ],
+        "last_amindex": 18
+      },
+      {
+        "source": "france",
+        "prior_record_ids": [
+          "g1-m25",
+          "g1-m31",
+          "g1-m55",
+          "g1-m58",
+          "g1-m65"
+        ],
+        "last_amindex": 65
+      },
+      {
+        "source": "germany",
+        "prior_record_ids": [
+          "g1-m49",
+          "g1-m59",
+          "g1-m78",
+          "g1-m83"
+        ],
+        "last_amindex": 83
+      },
+      {
+        "source": "italy",
+        "prior_record_ids": [
+          "g1-m95"
+        ],
+        "last_amindex": 95
+      },
+      {
+        "source": "russia",
+        "prior_record_ids": [
+          "g1-m9",
+          "g1-m34",
+          "g1-m51"
+        ],
+        "last_amindex": 51
+      },
+      {
+        "source": "turkey",
+        "prior_record_ids": [
+          "g1-m43",
+          "g1-m80"
+        ],
+        "last_amindex": 80
+      }
+    ],
+    "own_prior_to_recipient": [
+      "g1-m22",
+      "g1-m27",
+      "g1-m38",
+      "g1-m54",
+      "g1-m63",
+      "g1-m68"
+    ]
+  },
+  {
+    "target_record_id": "g1-m111",
+    "owner": "france",
+    "recipient": "england",
+    "cutoff": 111,
+    "incoming_by_source": [
+      {
+        "source": "austria",
+        "prior_record_ids": [
+          "g1-m4",
+          "g1-m14",
+          "g1-m72"
+        ],
+        "last_amindex": 72
+      },
+      {
+        "source": "england",
+        "prior_record_ids": [
+          "g1-m22",
+          "g1-m27",
+          "g1-m38",
+          "g1-m54",
+          "g1-m63",
+          "g1-m68",
+          "g1-m109"
+        ],
+        "last_amindex": 109
+      },
+      {
+        "source": "germany",
+        "prior_record_ids": [
+          "g1-m30",
+          "g1-m41",
+          "g1-m75"
+        ],
+        "last_amindex": 75
+      },
+      {
+        "source": "italy",
+        "prior_record_ids": [
+          "g1-m84",
+          "g1-m93",
+          "g1-m104",
+          "g1-m105"
+        ],
+        "last_amindex": 105
+      },
+      {
+        "source": "russia",
+        "prior_record_ids": [
+          "g1-m12",
+          "g1-m36"
+        ],
+        "last_amindex": 36
+      },
+      {
+        "source": "turkey",
+        "prior_record_ids": [
+          "g1-m42"
+        ],
+        "last_amindex": 42
+      }
+    ],
+    "own_prior_to_recipient": [
+      "g1-m25",
+      "g1-m31",
+      "g1-m55",
+      "g1-m58",
+      "g1-m65"
+    ]
+  },
+  {
+    "target_record_id": "g1-m114",
+    "owner": "england",
+    "recipient": "france",
+    "cutoff": 114,
+    "incoming_by_source": [
+      {
+        "source": "austria",
+        "prior_record_ids": [
+          "g1-m5",
+          "g1-m18"
+        ],
+        "last_amindex": 18
+      },
+      {
+        "source": "france",
+        "prior_record_ids": [
+          "g1-m25",
+          "g1-m31",
+          "g1-m55",
+          "g1-m58",
+          "g1-m65",
+          "g1-m111"
+        ],
+        "last_amindex": 111
+      },
+      {
+        "source": "germany",
+        "prior_record_ids": [
+          "g1-m49",
+          "g1-m59",
+          "g1-m78",
+          "g1-m83"
+        ],
+        "last_amindex": 83
+      },
+      {
+        "source": "italy",
+        "prior_record_ids": [
+          "g1-m95",
+          "g1-m110"
+        ],
+        "last_amindex": 110
+      },
+      {
+        "source": "russia",
+        "prior_record_ids": [
+          "g1-m9",
+          "g1-m34",
+          "g1-m51"
+        ],
+        "last_amindex": 51
+      },
+      {
+        "source": "turkey",
+        "prior_record_ids": [
+          "g1-m43",
+          "g1-m80"
+        ],
+        "last_amindex": 80
+      }
+    ],
+    "own_prior_to_recipient": [
+      "g1-m22",
+      "g1-m27",
+      "g1-m38",
+      "g1-m54",
+      "g1-m63",
+      "g1-m68",
+      "g1-m109"
+    ]
+  },
+  {
+    "target_record_id": "g1-m120",
+    "owner": "italy",
+    "recipient": "russia",
+    "cutoff": 120,
+    "incoming_by_source": [
+      {
+        "source": "austria",
+        "prior_record_ids": [
+          "g1-m1",
+          "g1-m71",
+          "g1-m99"
+        ],
+        "last_amindex": 99
+      },
+      {
+        "source": "england",
+        "prior_record_ids": [
+          "g1-m32",
+          "g1-m106",
+          "g1-m107",
+          "g1-m108",
+          "g1-m113"
+        ],
+        "last_amindex": 113
+      },
+      {
+        "source": "france",
+        "prior_record_ids": [
+          "g1-m23",
+          "g1-m90",
+          "g1-m112"
+        ],
+        "last_amindex": 112
+      },
+      {
+        "source": "germany",
+        "prior_record_ids": [
+          "g1-m76",
+          "g1-m87",
+          "g1-m117",
+          "g1-m119"
+        ],
+        "last_amindex": 119
+      },
+      {
+        "source": "russia",
+        "prior_record_ids": [
+          "g1-m11",
+          "g1-m52",
+          "g1-m61",
+          "g1-m77",
+          "g1-m116"
+        ],
+        "last_amindex": 116
+      },
+      {
+        "source": "turkey",
+        "prior_record_ids": [
+          "g1-m45"
+        ],
+        "last_amindex": 45
+      }
+    ],
+    "own_prior_to_recipient": [
+      "g1-m50",
+      "g1-m57",
+      "g1-m66",
+      "g1-m85",
+      "g1-m96",
+      "g1-m102"
+    ]
+  },
+  {
+    "target_record_id": "g1-m121",
+    "owner": "italy",
+    "recipient": "germany",
+    "cutoff": 121,
+    "incoming_by_source": [
+      {
+        "source": "austria",
+        "prior_record_ids": [
+          "g1-m1",
+          "g1-m71",
+          "g1-m99"
+        ],
+        "last_amindex": 99
+      },
+      {
+        "source": "england",
+        "prior_record_ids": [
+          "g1-m32",
+          "g1-m106",
+          "g1-m107",
+          "g1-m108",
+          "g1-m113"
+        ],
+        "last_amindex": 113
+      },
+      {
+        "source": "france",
+        "prior_record_ids": [
+          "g1-m23",
+          "g1-m90",
+          "g1-m112"
+        ],
+        "last_amindex": 112
+      },
+      {
+        "source": "germany",
+        "prior_record_ids": [
+          "g1-m76",
+          "g1-m87",
+          "g1-m117",
+          "g1-m119"
+        ],
+        "last_amindex": 119
+      },
+      {
+        "source": "russia",
+        "prior_record_ids": [
+          "g1-m11",
+          "g1-m52",
+          "g1-m61",
+          "g1-m77",
+          "g1-m116"
+        ],
+        "last_amindex": 116
+      },
+      {
+        "source": "turkey",
+        "prior_record_ids": [
+          "g1-m45"
+        ],
+        "last_amindex": 45
+      }
+    ],
+    "own_prior_to_recipient": [
+      "g1-m74",
+      "g1-m86",
+      "g1-m89",
+      "g1-m92",
+      "g1-m97"
+    ]
+  },
+  {
+    "target_record_id": "g1-m123",
+    "owner": "italy",
+    "recipient": "germany",
+    "cutoff": 123,
+    "incoming_by_source": [
+      {
+        "source": "austria",
+        "prior_record_ids": [
+          "g1-m1",
+          "g1-m71",
+          "g1-m99"
+        ],
+        "last_amindex": 99
+      },
+      {
+        "source": "england",
+        "prior_record_ids": [
+          "g1-m32",
+          "g1-m106",
+          "g1-m107",
+          "g1-m108",
+          "g1-m113"
+        ],
+        "last_amindex": 113
+      },
+      {
+        "source": "france",
+        "prior_record_ids": [
+          "g1-m23",
+          "g1-m90",
+          "g1-m112"
+        ],
+        "last_amindex": 112
+      },
+      {
+        "source": "germany",
+        "prior_record_ids": [
+          "g1-m76",
+          "g1-m87",
+          "g1-m117",
+          "g1-m119"
+        ],
+        "last_amindex": 119
+      },
+      {
+        "source": "russia",
+        "prior_record_ids": [
+          "g1-m11",
+          "g1-m52",
+          "g1-m61",
+          "g1-m77",
+          "g1-m116"
+        ],
+        "last_amindex": 116
+      },
+      {
+        "source": "turkey",
+        "prior_record_ids": [
+          "g1-m45"
+        ],
+        "last_amindex": 45
+      }
+    ],
+    "own_prior_to_recipient": [
+      "g1-m74",
+      "g1-m86",
+      "g1-m89",
+      "g1-m92",
+      "g1-m97",
+      "g1-m121"
+    ]
+  }
+]

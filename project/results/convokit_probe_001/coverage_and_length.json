@@ -1,0 +1,369 @@
+{
+  "n_messages": 5920,
+  "feature_measurement": "Message-level binary presence; NOT word-normalized rates or request opportunities",
+  "association_warning": "In-sample description, no influence effect; presence tends to rise with message length",
+  "methods": {
+    "politeness_api": {
+      "dimension": 21,
+      "all_zero_messages": 678,
+      "zero_hit_coordinates": [],
+      "features": [
+        {
+          "feature": "feature_politeness_==1st_person==",
+          "hit_messages": 2324,
+          "message_prevalence": 0.39256756756756755,
+          "raw_spearman_log_length": 0.5340292460404588,
+          "partial_pearson_log_length": 0.46386368121041327
+        },
+        {
+          "feature": "feature_politeness_==1st_person_pl.==",
+          "hit_messages": 928,
+          "message_prevalence": 0.15675675675675677,
+          "raw_spearman_log_length": 0.31534191465537137,
+          "partial_pearson_log_length": 0.2877665178832435
+        },
+        {
+          "feature": "feature_politeness_==1st_person_start==",
+          "hit_messages": 1912,
+          "message_prevalence": 0.32297297297297295,
+          "raw_spearman_log_length": 0.41484011414885313,
+          "partial_pearson_log_length": 0.3553628254351143
+        },
+        {
+          "feature": "feature_politeness_==2nd_person==",
+          "hit_messages": 2456,
+          "message_prevalence": 0.41486486486486485,
+          "raw_spearman_log_length": 0.4538174350400583,
+          "partial_pearson_log_length": 0.3808609181402975
+        },
+        {
+          "feature": "feature_politeness_==2nd_person_start==",
+          "hit_messages": 334,
+          "message_prevalence": 0.05641891891891892,
+          "raw_spearman_log_length": 0.10176170989763546,
+          "partial_pearson_log_length": 0.11017348785061876
+        },
+        {
+          "feature": "feature_politeness_==Apologizing==",
+          "hit_messages": 126,
+          "message_prevalence": 0.021283783783783785,
+          "raw_spearman_log_length": 0.03254698775165637,
+          "partial_pearson_log_length": 0.04051046653755427
+        },
+        {
+          "feature": "feature_politeness_==Deference==",
+          "hit_messages": 119,
+          "message_prevalence": 0.02010135135135135,
+          "raw_spearman_log_length": -0.0086818594938767,
+          "partial_pearson_log_length": -0.031227747442121024
+        },
+        {
+          "feature": "feature_politeness_==Direct_question==",
+          "hit_messages": 442,
+          "message_prevalence": 0.07466216216216216,
+          "raw_spearman_log_length": -0.02735331361396755,
+          "partial_pearson_log_length": 0.003703108687936337
+        },
+        {
+          "feature": "feature_politeness_==Direct_start==",
+          "hit_messages": 977,
+          "message_prevalence": 0.16503378378378378,
+          "raw_spearman_log_length": 0.3006409836424812,
+          "partial_pearson_log_length": 0.2510924795418964
+        },
+        {
+          "feature": "feature_politeness_==Factuality==",
+          "hit_messages": 446,
+          "message_prevalence": 0.07533783783783783,
+          "raw_spearman_log_length": 0.25358931443706695,
+          "partial_pearson_log_length": 0.21488364482354955
+        },
+        {
+          "feature": "feature_politeness_==Gratitude==",
+          "hit_messages": 129,
+          "message_prevalence": 0.02179054054054054,
+          "raw_spearman_log_length": 0.004059084701888351,
+          "partial_pearson_log_length": -0.012853575346282313
+        },
+        {
+          "feature": "feature_politeness_==HASHEDGE==",
+          "hit_messages": 1692,
+          "message_prevalence": 0.28581081081081083,
+          "raw_spearman_log_length": 0.4436374354159078,
+          "partial_pearson_log_length": 0.33843195250816616
+        },
+        {
+          "feature": "feature_politeness_==HASNEGATIVE==",
+          "hit_messages": 1924,
+          "message_prevalence": 0.325,
+          "raw_spearman_log_length": 0.42885113651759593,
+          "partial_pearson_log_length": 0.35155980291947053
+        },
+        {
+          "feature": "feature_politeness_==HASPOSITIVE==",
+          "hit_messages": 2859,
+          "message_prevalence": 0.4829391891891892,
+          "raw_spearman_log_length": 0.4541448577224137,
+          "partial_pearson_log_length": 0.350506119170691
+        },
+        {
+          "feature": "feature_politeness_==Hedges==",
+          "hit_messages": 973,
+          "message_prevalence": 0.1643581081081081,
+          "raw_spearman_log_length": 0.3608291137102956,
+          "partial_pearson_log_length": 0.2705742841093118
+        },
+        {
+          "feature": "feature_politeness_==INDICATIVE==",
+          "hit_messages": 67,
+          "message_prevalence": 0.011317567567567568,
+          "raw_spearman_log_length": 0.032559753727798256,
+          "partial_pearson_log_length": 0.03515156919861607
+        },
+        {
+          "feature": "feature_politeness_==Indirect_(btw)==",
+          "hit_messages": 2,
+          "message_prevalence": 0.00033783783783783786,
+          "raw_spearman_log_length": 0.022784530520300033,
+          "partial_pearson_log_length": 0.0012411424034236367
+        },
+        {
+          "feature": "feature_politeness_==Indirect_(greeting)==",
+          "hit_messages": 154,
+          "message_prevalence": 0.026013513513513515,
+          "raw_spearman_log_length": 0.04370896045907099,
+          "partial_pearson_log_length": 0.013014817870237453
+        },
+        {
+          "feature": "feature_politeness_==Please==",
+          "hit_messages": 25,
+          "message_prevalence": 0.004222972972972973,
+          "raw_spearman_log_length": 0.04545671707425056,
+          "partial_pearson_log_length": 0.029347975891758672
+        },
+        {
+          "feature": "feature_politeness_==Please_start==",
+          "hit_messages": 11,
+          "message_prevalence": 0.0018581081081081082,
+          "raw_spearman_log_length": 0.008718098579893222,
+          "partial_pearson_log_length": 0.003036819311882099
+        },
+        {
+          "feature": "feature_politeness_==SUBJUNCTIVE==",
+          "hit_messages": 68,
+          "message_prevalence": 0.011486486486486487,
+          "raw_spearman_log_length": 0.056905183268671035,
+          "partial_pearson_log_length": 0.02571593670691297
+        }
+      ],
+      "full_observed_R2": 0.19679655341625768,
+      "incremental_length_R2": 0.09722898309859346,
+      "incremental_phase_R2": 0.009586913367659461,
+      "incremental_content_proxy_R2": 0.011717342230167765
+    },
+    "politeness_local": {
+      "dimension": 18,
+      "all_zero_messages": 3075,
+      "zero_hit_coordinates": [],
+      "features": [
+        {
+          "feature": "Actually",
+          "hit_messages": 449,
+          "message_prevalence": 0.0758445945945946,
+          "raw_spearman_log_length": 0.25431106320798785,
+          "partial_pearson_log_length": 0.2161980876331486
+        },
+        {
+          "feature": "Adverb.Just",
+          "hit_messages": 551,
+          "message_prevalence": 0.09307432432432433,
+          "raw_spearman_log_length": 0.23254187661724088,
+          "partial_pearson_log_length": 0.1984343191599392
+        },
+        {
+          "feature": "Affirmation",
+          "hit_messages": 609,
+          "message_prevalence": 0.10287162162162163,
+          "raw_spearman_log_length": 0.028433835534453295,
+          "partial_pearson_log_length": 0.0057186226653242805
+        },
+        {
+          "feature": "Apology",
+          "hit_messages": 129,
+          "message_prevalence": 0.02179054054054054,
+          "raw_spearman_log_length": 0.03242119819293852,
+          "partial_pearson_log_length": 0.039929962518915035
+        },
+        {
+          "feature": "By.The.Way",
+          "hit_messages": 33,
+          "message_prevalence": 0.005574324324324325,
+          "raw_spearman_log_length": 0.05337603260902191,
+          "partial_pearson_log_length": 0.022266572423167614
+        },
+        {
+          "feature": "Conj.Start",
+          "hit_messages": 977,
+          "message_prevalence": 0.16503378378378378,
+          "raw_spearman_log_length": 0.3006409836424812,
+          "partial_pearson_log_length": 0.2510924795418964
+        },
+        {
+          "feature": "Filler",
+          "hit_messages": 29,
+          "message_prevalence": 0.004898648648648649,
+          "raw_spearman_log_length": 0.03472544430953894,
+          "partial_pearson_log_length": 0.017274172526559117
+        },
+        {
+          "feature": "For.Me",
+          "hit_messages": 146,
+          "message_prevalence": 0.024662162162162164,
+          "raw_spearman_log_length": 0.14128392419952812,
+          "partial_pearson_log_length": 0.11596195538259386
+        },
+        {
+          "feature": "For.You",
+          "hit_messages": 112,
+          "message_prevalence": 0.01891891891891892,
+          "raw_spearman_log_length": 0.1336529704584639,
+          "partial_pearson_log_length": 0.11110500639778945
+        },
+        {
+          "feature": "Gratitude",
+          "hit_messages": 130,
+          "message_prevalence": 0.02195945945945946,
+          "raw_spearman_log_length": 0.00601457101942803,
+          "partial_pearson_log_length": -0.011616345991190968
+        },
+        {
+          "feature": "Greeting",
+          "hit_messages": 164,
+          "message_prevalence": 0.027702702702702704,
+          "raw_spearman_log_length": 0.05136148218622421,
+          "partial_pearson_log_length": 0.023945411713894266
+        },
+        {
+          "feature": "Hedges",
+          "hit_messages": 569,
+          "message_prevalence": 0.09611486486486487,
+          "raw_spearman_log_length": 0.2579675535459265,
+          "partial_pearson_log_length": 0.18802403266588189
+        },
+        {
+          "feature": "Indicative",
+          "hit_messages": 67,
+          "message_prevalence": 0.011317567567567568,
+          "raw_spearman_log_length": 0.032559753727798256,
+          "partial_pearson_log_length": 0.03515156919861607
+        },
+        {
+          "feature": "Please",
+          "hit_messages": 26,
+          "message_prevalence": 0.004391891891891892,
+          "raw_spearman_log_length": 0.04340076425774364,
+          "partial_pearson_log_length": 0.02846872579769712
+        },
+        {
+          "feature": "Please.Start",
+          "hit_messages": 11,
+          "message_prevalence": 0.0018581081081081082,
+          "raw_spearman_log_length": 0.008718098579893222,
+          "partial_pearson_log_length": 0.003036819311882099
+        },
+        {
+          "feature": "Reassurance",
+          "hit_messages": 46,
+          "message_prevalence": 0.007770270270270271,
+          "raw_spearman_log_length": 0.01360769771904774,
+          "partial_pearson_log_length": 0.02232908707903946
+        },
+        {
+          "feature": "Subjunctive",
+          "hit_messages": 68,
+          "message_prevalence": 0.011486486486486487,
+          "raw_spearman_log_length": 0.056905183268671035,
+          "partial_pearson_log_length": 0.02571593670691297
+        },
+        {
+          "feature": "Swearing",
+          "hit_messages": 36,
+          "message_prevalence": 0.006081081081081081,
+          "raw_spearman_log_length": -0.00516452233568774,
+          "partial_pearson_log_length": 0.0025854956351832295
+        }
+      ],
+      "full_observed_R2": 0.0759521732943412,
+      "incremental_length_R2": 0.028040504841196037,
+      "incremental_phase_R2": 0.010979622779266701,
+      "incremental_content_proxy_R2": 0.002146018364311525
+    },
+    "coordination_markers": {
+      "dimension": 8,
+      "all_zero_messages": 389,
+      "zero_hit_coordinates": [],
+      "features": [
+        {
+          "feature": "article",
+          "hit_messages": 2637,
+          "message_prevalence": 0.4454391891891892,
+          "raw_spearman_log_length": 0.5873268992009141,
+          "partial_pearson_log_length": 0.507427884817591
+        },
+        {
+          "feature": "auxverb",
+          "hit_messages": 4154,
+          "message_prevalence": 0.7016891891891892,
+          "raw_spearman_log_length": 0.576816458673564,
+          "partial_pearson_log_length": 0.5004255061765978
+        },
+        {
+          "feature": "conj",
+          "hit_messages": 3283,
+          "message_prevalence": 0.5545608108108108,
+          "raw_spearman_log_length": 0.6557436827461128,
+          "partial_pearson_log_length": 0.5586662370299119
+        },
+        {
+          "feature": "adverb",
+          "hit_messages": 3206,
+          "message_prevalence": 0.5415540540540541,
+          "raw_spearman_log_length": 0.5040739883438904,
+          "partial_pearson_log_length": 0.4273777512241445
+        },
+        {
+          "feature": "ppron",
+          "hit_messages": 4708,
+          "message_prevalence": 0.7952702702702703,
+          "raw_spearman_log_length": 0.5569405811035002,
+          "partial_pearson_log_length": 0.5532469413110196
+        },
+        {
+          "feature": "ipron",
+          "hit_messages": 3281,
+          "message_prevalence": 0.554222972972973,
+          "raw_spearman_log_length": 0.503669075026433,
+          "partial_pearson_log_length": 0.4476531433359141
+        },
+        {
+          "feature": "preps",
+          "hit_messages": 4381,
+          "message_prevalence": 0.7400337837837838,
+          "raw_spearman_log_length": 0.6202104855282384,
+          "partial_pearson_log_length": 0.5441658050121637
+        },
+        {
+          "feature": "quant",
+          "hit_messages": 1749,
+          "message_prevalence": 0.2954391891891892,
+          "raw_spearman_log_length": 0.47868858479896864,
+          "partial_pearson_log_length": 0.408033548383453
+        }
+      ],
+      "full_observed_R2": 0.340889566894195,
+      "incremental_length_R2": 0.2113629413142553,
+      "incremental_phase_R2": 0.007560544402711533,
+      "incremental_content_proxy_R2": 0.006571307991029063
+    }
+  }
+}

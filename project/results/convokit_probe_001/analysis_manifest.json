@@ -1,0 +1,21 @@
+{
+  "run_on": "2026-12-01",
+  "source_sha256": {
+    "project/results/convokit_probe_001/extraction_manifest.json": "4fd74270a897d95810d1e6c0ac4ec4c860f6fbe539ae0c93cf4aa5c316dc5951",
+    "project/experiments/convokit_probe/analyze_probe.py": "a1f6e845677ad227a14c60adfbe0750144db48ad19cea25532de6c8a3ddd7db4",
+    "project/experiments/convokit_probe/protocol.json": "b144efe1eb9719b2a9748123eaa5ae5f0371a8ce8d17de825c79c051dd929403",
+    "project/results/style_challenge_001_scores/summary.json": "c0b39713ecd932c709eb80325909c4f6b4f8d9b2b398100648c22cd4685babe1",
+    "project/results/style_reliability_001/blocks.jsonl": "e4f01dce398739ca51241b5b25a6f9214fff7d17dc8dca5461f07faabcbcb758",
+    "project/experiments/style_reliability/metrics.py": "dc4797c86b37d9d9610448ca01cd8f7460e037e6bb0428a738d92cbabe460764",
+    "project/experiments/style_reliability/analyze_pilot.py": "41b8a0e361e3abc947bb5b0eb8d2c65af84b484a67947fda3506ffdfed7ce326",
+    "project/experiments/style_probe/score_challenge.py": "7e3a23557be7739c1c29c93765c439bea486dd38d7d04ae134d7c782f783a401"
+  },
+  "output_sha256": {
+    "challenge_distances.json": "358dfc790c460d472280866e6ffdef1667092c1d1b09781c7dcf5f57ac3df51f",
+    "challenge_summary.json": "9385e6d89f566b48642330d15da64e5bb53555887be41ad7419e2e90354f5374",
+    "reliability_blocks.jsonl": "cf1df7a70ab694b34caae03be9005156d15fc06a6806b5e4ed92020eefa497c4",
+    "reliability_summary.json": "c5f700f4af641e80b4ea3713ddc0c99de3bf26182a61084900e57aae4bb2bb09",
+    "coverage_and_length.json": "2a5dbef593a320b670cc2d5e2454bfc5ea0ae6a05fcd6a2b2ff50964812ab6d9"
+  },
+  "fitted_or_tuned_parameters": false
+}

@@ -1,0 +1,40 @@
+{
+  "pilot_id": "style-reliability-001",
+  "recorded_on": "2026-12-01",
+  "methods": [
+    "baseline_v1",
+    "cisr",
+    "styledistance"
+  ],
+  "purpose": "Measurement support, split consistency, temporal heterogeneity and observed nuisance association; not cognitive adaptation or causal influence.",
+  "selection_rule": "Among games with >=10 directed sender-recipient-year-season cells containing >=20 messages, select minimum and maximum median message length; ties choose lower game_id. Uses metadata only, before style analysis.",
+  "selected_games": [
+    1,
+    2
+  ],
+  "block_sizes": [
+    1,
+    5,
+    10,
+    20
+  ],
+  "max_balanced_partitions": 30,
+  "seed": 20261201,
+  "cell": "Fixed game,sender,recipient,year,season; preserve full streams separately.",
+  "measurement_block": "First k messages of each eligible cell. Never merge senders, recipients or phases. Available only after its last included amindex.",
+  "cohorts": "Report all eligible cells per k and common cell cohorts with >=5, >=10, >=20 messages; do not attribute different-support comparisons solely to sample size.",
+  "splits": "Balanced random halves; enumerate all 10 partitions for k=5, sample up to 30 unique orientation-canonical partitions for k=10/20. Repeats are not independent observations.",
+  "baseline": "Pool feature counts and opportunities. No opportunity remains missing. Record zero-hit blocks separately; low differences at all-zero features do not establish useful reliability.",
+  "embedding": "Equal-message mean of stored unit vectors, normalized for cosine. Save resultant norm; it is not certainty. Compare raw and pilot-mean-centered block centroids as a geometry sensitivity check, not a validated new style representation.",
+  "reference": "For each block choose a different sender's eligible cell in the same game/year/season with closest absolute difference in log mean message words, ties by cell_id. No style/embedding-based matching. Compare split half A to equal-sized half B in this reference.",
+  "time_check": "First half versus last half of the same block separately from random halves; larger ordered distance is not automatically measurement error or learning.",
+  "nuisance_probe": "Descriptive in-sample linear variance decomposition for game-specific sender, recipient, phase, log length, and transparent task-word proxies. Incremental explained variance is neither a causal effect nor an instruction to regress it away.",
+  "content_proxies": [
+    "country_name",
+    "support_word",
+    "attack_defend_word",
+    "explicit_unit_order"
+  ],
+  "limits": "Two selected high-coverage games, previously explored corpus. Report per game and equal-game macros; no population accuracy, p-values or causal claims. Adjacent messages and nested blocks are dependent.",
+  "large_artifacts": "Store regenerable message vectors and full extraction details in existing ignored .cache/style-probe/reliability-001; keep sample, counts, configurations, summaries, row-level diagnostics and hashes in project."
+}

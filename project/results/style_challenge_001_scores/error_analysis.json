@@ -1,0 +1,81 @@
+{
+  "analyzed_on": "2026-12-01",
+  "analysis_type": "Post-scoring descriptive diagnostics; no changes to accepted materials, metric, subset or scores.",
+  "source_sha256": {
+    "project/experiments/style_probe/analyze_challenge_errors.py": "3f45944a0689bfb1d16b7ec4091b63879e012905fffc5ee8f1fac828c5bc8dc7",
+    "project/results/style_challenge_001_scores/run_manifest.json": "2cc574a6ee9f8ded1c9dbdb46364cc59d8e8f3be7eb7a8ef8e7812f4147a333c",
+    "project/results/style_challenge_001_scores/all_distances.json": "058eb11107e8bfda4f57c85a7e805028ccbd231c99c42ef55ea873155e333166",
+    "project/results/style_challenge_001/baseline_v1.jsonl": "7dd126bb8eba1ee22b2bb8c90e68b7d033f29ac21c8468059f3091ed6e4e0218",
+    "project/data/style-probes/challenge-001/triplets.json": "a09fc5d6f1d0bcb46b31c61a2b441b03170946339e0271609e8cb188ec3e810d"
+  },
+  "primary_cases_with_measured_non_target_A_C_changes": [
+    {
+      "probe_id": "challenge-F09-01",
+      "target": "F09",
+      "texts": {
+        "A": "I agree with your plan :)",
+        "B": "I agree with your plan",
+        "C": "I approve of this route :)"
+      },
+      "non_target_A_C_changes": {
+        "F03": {
+          "A": 0.2,
+          "C": 0.0,
+          "type": "rate_change"
+        }
+      }
+    }
+  ],
+  "baseline_missing_target_rank_success": {
+    "probe_id": "challenge-F07-01",
+    "excluded_target": "F07",
+    "contributions": {
+      "F03": {
+        "group": "人称",
+        "weighted_style_contribution": 0.01111111111111111,
+        "weighted_content_contribution": 0.0
+      },
+      "F08": {
+        "group": "互动",
+        "weighted_style_contribution": 0.05,
+        "weighted_content_contribution": 0.0
+      },
+      "F13": {
+        "group": "书写",
+        "weighted_style_contribution": 0.05,
+        "weighted_content_contribution": 0.0
+      }
+    }
+  },
+  "styledistance_negative_cases": [
+    {
+      "probe_id": "challenge-F14-01",
+      "feature_id": "F14",
+      "evaluation_role": "candidate_style_content_comparison",
+      "method": "styledistance",
+      "style_distance": 0.10687065124511719,
+      "content_distance": 0.23572266101837158,
+      "margin": -0.1288520097732544,
+      "primary_eligible": true,
+      "outcome": "negative",
+      "target_complete": null,
+      "common_coordinates": null,
+      "common_groups": null
+    },
+    {
+      "probe_id": "challenge-F14-02",
+      "feature_id": "F14",
+      "evaluation_role": "candidate_style_content_comparison",
+      "method": "styledistance",
+      "style_distance": 0.036756157875061035,
+      "content_distance": 0.1829235553741455,
+      "margin": -0.14616739749908447,
+      "primary_eligible": true,
+      "outcome": "negative",
+      "target_complete": null,
+      "common_coordinates": null,
+      "common_groups": null
+    }
+  ],
+  "caution": "Preserving the target marker does not imply every other style attribute is held constant. A ranking failure need not mean complete insensitivity to the target."
+}

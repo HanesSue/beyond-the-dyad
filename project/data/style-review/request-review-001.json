@@ -1,0 +1,535 @@
+{
+  "batch_id": "request-review-001",
+  "prepared_on": "2026-12-01",
+  "purpose": "Development review of F07 request definitions and detection; not independent accuracy or influence evidence.",
+  "feature_scope": "Existing F07 only; no new style dimensions.",
+  "selection": "Ten purposively selected messages from the previously explored 60-message sample; no random/population sampling claim.",
+  "machine_predictions_included": false,
+  "user_annotations_received": false,
+  "guideline_status": "Provisional; information questions, suggestions, joint proposals and confirmations may require boundary discussion.",
+  "items": [
+    {
+      "review_id": "R01",
+      "target": {
+        "message_id": "g12-m555",
+        "game_id": 12,
+        "amindex": 555,
+        "sender": "england",
+        "recipient": "france",
+        "year": "1904",
+        "season": "Fall",
+        "text": "Can you support me moving Nth into Hol? And support Kie if possible? Once I get Hol I think I should be pretty good to hold off Russia from the north.",
+        "source_path": "datasets/diplomacy/test.jsonl",
+        "source_line_1based": 20,
+        "source_array_index_0based": 82
+      },
+      "target_translation_zh": "你能支援我从 Nth 进入 Hol 吗？如果可以，也支援一下 Kie？拿下 Hol 后，我觉得应该就能比较稳妥地从北面挡住俄国了。",
+      "context_summary_zh": "法国此前问英国能否将 Eng 的单位移到 NTH 或别处，并说明自己的调动；英国随后回应自己正在调动，希望与俄国争夺。",
+      "context_scope": "At most two earlier messages in the same dyad; no future or unseen third-party messages.",
+      "prior_dyad_context": [
+        {
+          "message_id": "g12-m544",
+          "game_id": 12,
+          "amindex": 544,
+          "sender": "france",
+          "recipient": "england",
+          "year": "1904",
+          "season": "Spring",
+          "text": "Could you move Eng out to NTH? Or elsewhere? I'm moving Bre to Mao and Mao to Wes",
+          "source_path": "datasets/diplomacy/test.jsonl",
+          "source_line_1based": 20,
+          "source_array_index_0based": 80
+        },
+        {
+          "message_id": "g12-m545",
+          "game_id": 12,
+          "amindex": 545,
+          "sender": "england",
+          "recipient": "france",
+          "year": "1904",
+          "season": "Spring",
+          "text": "Yeah, I'm moving the up to hopefully contest russia.",
+          "source_path": "datasets/diplomacy/test.jsonl",
+          "source_line_1based": 20,
+          "source_array_index_0based": 81
+        }
+      ],
+      "annotation": {
+        "message_judgment": null,
+        "request_spans": null,
+        "rationale": null,
+        "confidence": null,
+        "boundary_notes": null,
+        "reviewer": null
+      }
+    },
+    {
+      "review_id": "R02",
+      "target": {
+        "message_id": "g1-m481",
+        "game_id": 1,
+        "amindex": 481,
+        "sender": "russia",
+        "recipient": "austria",
+        "year": "1902",
+        "season": "Spring",
+        "text": "Oh, I didn't reply yet, did I?  Yes, I can give that support.",
+        "source_path": "datasets/diplomacy/train.jsonl",
+        "source_line_1based": 12,
+        "source_array_index_0based": 10
+      },
+      "target_translation_zh": "哦，我还没回复，是吧？是的，我可以提供那个支援。",
+      "context_summary_zh": "奥地利此前说自己正准备进攻保加利亚，并说：‘如果你能支援从希腊进攻保加利亚，我会很感激。’",
+      "context_scope": "At most two earlier messages in the same dyad; no future or unseen third-party messages.",
+      "prior_dyad_context": [
+        {
+          "message_id": "g1-m367",
+          "game_id": 1,
+          "amindex": 367,
+          "sender": "austria",
+          "recipient": "russia",
+          "year": "1902",
+          "season": "Spring",
+          "text": "I certainly won't be helping him take Rum, so I think you can survive this.",
+          "source_path": "datasets/diplomacy/train.jsonl",
+          "source_line_1based": 12,
+          "source_array_index_0based": 8
+        },
+        {
+          "message_id": "g1-m460",
+          "game_id": 1,
+          "amindex": 460,
+          "sender": "austria",
+          "recipient": "russia",
+          "year": "1902",
+          "season": "Spring",
+          "text": "Well it looks like that worked great! I'm in a position to force Bulgaria, you're getting Sev back, and you'll be set to keep Rum. I'd appreciate it if you could support Greece to Bulgaria.",
+          "source_path": "datasets/diplomacy/train.jsonl",
+          "source_line_1based": 12,
+          "source_array_index_0based": 9
+        }
+      ],
+      "annotation": {
+        "message_judgment": null,
+        "request_spans": null,
+        "rationale": null,
+        "confidence": null,
+        "boundary_notes": null,
+        "reviewer": null
+      }
+    },
+    {
+      "review_id": "R03",
+      "target": {
+        "message_id": "g5-m177",
+        "game_id": 5,
+        "amindex": 177,
+        "sender": "turkey",
+        "recipient": "italy",
+        "year": "1901",
+        "season": "Winter",
+        "text": "Talk to me. If we don't work together austria/russia will win",
+        "source_path": "datasets/diplomacy/train.jsonl",
+        "source_line_1based": 68,
+        "source_array_index_0based": 11
+      },
+      "target_translation_zh": "跟我说说话。如果我们不合作，奥地利／俄国就会赢。",
+      "context_summary_zh": "土耳其此前说需要重新考虑黑海的安排，之后问意大利：‘你收到奥地利的消息了吗？’",
+      "context_scope": "At most two earlier messages in the same dyad; no future or unseen third-party messages.",
+      "prior_dyad_context": [
+        {
+          "message_id": "g5-m155",
+          "game_id": 5,
+          "amindex": 155,
+          "sender": "turkey",
+          "recipient": "italy",
+          "year": "1901",
+          "season": "Fall",
+          "text": "Sure, I'll need to reconsider what to do with the black sea",
+          "source_path": "datasets/diplomacy/train.jsonl",
+          "source_line_1based": 68,
+          "source_array_index_0based": 9
+        },
+        {
+          "message_id": "g5-m156",
+          "game_id": 5,
+          "amindex": 156,
+          "sender": "turkey",
+          "recipient": "italy",
+          "year": "1901",
+          "season": "Fall",
+          "text": "Have you heard from Austria?",
+          "source_path": "datasets/diplomacy/train.jsonl",
+          "source_line_1based": 68,
+          "source_array_index_0based": 10
+        }
+      ],
+      "annotation": {
+        "message_judgment": null,
+        "request_spans": null,
+        "rationale": null,
+        "confidence": null,
+        "boundary_notes": null,
+        "reviewer": null
+      }
+    },
+    {
+      "review_id": "R04",
+      "target": {
+        "message_id": "g2-m2975",
+        "game_id": 2,
+        "amindex": 2975,
+        "sender": "germany",
+        "recipient": "england",
+        "year": "1907",
+        "season": "Spring",
+        "text": "Would that work for you?",
+        "source_path": "datasets/diplomacy/train.jsonl",
+        "source_line_1based": 30,
+        "source_array_index_0based": 456
+      },
+      "target_translation_zh": "那样对你来说可行吗？",
+      "context_summary_zh": "德国连续提出：可以将 Bur 交给英国，自己的单位撤回慕尼黑，专注对付奥地利；英国随后可以在秋季自行支援进入该地区。",
+      "context_scope": "At most two earlier messages in the same dyad; no future or unseen third-party messages.",
+      "prior_dyad_context": [
+        {
+          "message_id": "g2-m2973",
+          "game_id": 2,
+          "amindex": 2973,
+          "sender": "germany",
+          "recipient": "england",
+          "year": "1907",
+          "season": "Spring",
+          "text": "I could be comfortable turning Bur over to you.",
+          "source_path": "datasets/diplomacy/train.jsonl",
+          "source_line_1based": 30,
+          "source_array_index_0based": 454
+        },
+        {
+          "message_id": "g2-m2974",
+          "game_id": 2,
+          "amindex": 2974,
+          "sender": "germany",
+          "recipient": "england",
+          "year": "1907",
+          "season": "Spring",
+          "text": "Move my unit back to Munich to focus on Austria, then you could support yourself in during the fall.",
+          "source_path": "datasets/diplomacy/train.jsonl",
+          "source_line_1based": 30,
+          "source_array_index_0based": 455
+        }
+      ],
+      "annotation": {
+        "message_judgment": null,
+        "request_spans": null,
+        "rationale": null,
+        "confidence": null,
+        "boundary_notes": null,
+        "reviewer": null
+      }
+    },
+    {
+      "review_id": "R05",
+      "target": {
+        "message_id": "g7-m557",
+        "game_id": 7,
+        "amindex": 557,
+        "sender": "france",
+        "recipient": "england",
+        "year": "1902",
+        "season": "Fall",
+        "text": "If not, you could cover Lon with it for peace of mind",
+        "source_path": "datasets/diplomacy/train.jsonl",
+        "source_line_1based": 125,
+        "source_array_index_0based": 45
+      },
+      "target_translation_zh": "如果不那样的话，你可以用它守住 Lon，图个安心。",
+      "context_summary_zh": "法国此前说，如果英国需要防守，自己不会责怪；紧接着问：‘你打算把 Yor 的单位调到 Den 吗？’",
+      "context_scope": "At most two earlier messages in the same dyad; no future or unseen third-party messages.",
+      "prior_dyad_context": [
+        {
+          "message_id": "g7-m555",
+          "game_id": 7,
+          "amindex": 555,
+          "sender": "france",
+          "recipient": "england",
+          "year": "1902",
+          "season": "Fall",
+          "text": "I hope you can, but if you need to defend it I don't blame you",
+          "source_path": "datasets/diplomacy/train.jsonl",
+          "source_line_1based": 125,
+          "source_array_index_0based": 43
+        },
+        {
+          "message_id": "g7-m556",
+          "game_id": 7,
+          "amindex": 556,
+          "sender": "france",
+          "recipient": "england",
+          "year": "1902",
+          "season": "Fall",
+          "text": "Do you plan on bringing Yor to Den?",
+          "source_path": "datasets/diplomacy/train.jsonl",
+          "source_line_1based": 125,
+          "source_array_index_0based": 44
+        }
+      ],
+      "annotation": {
+        "message_judgment": null,
+        "request_spans": null,
+        "rationale": null,
+        "confidence": null,
+        "boundary_notes": null,
+        "reviewer": null
+      }
+    },
+    {
+      "review_id": "R06",
+      "target": {
+        "message_id": "g10-m119",
+        "game_id": 10,
+        "amindex": 119,
+        "sender": "france",
+        "recipient": "germany",
+        "year": "1901",
+        "season": "Spring",
+        "text": "Would you be interested in an adventure south?",
+        "source_path": "datasets/diplomacy/train.jsonl",
+        "source_line_1based": 179,
+        "source_array_index_0based": 5
+      },
+      "target_translation_zh": "你有兴趣来一场向南的冒险吗？",
+      "context_summary_zh": "法国此前提出维持 Bur 为非军事区、不要进入；德国回复：‘好的，同意。’",
+      "context_scope": "At most two earlier messages in the same dyad; no future or unseen third-party messages.",
+      "prior_dyad_context": [
+        {
+          "message_id": "g10-m116",
+          "game_id": 10,
+          "amindex": 116,
+          "sender": "france",
+          "recipient": "germany",
+          "year": "1901",
+          "season": "Spring",
+          "text": "Sure I can, lets keep bur DMZ and do not move there",
+          "source_path": "datasets/diplomacy/train.jsonl",
+          "source_line_1based": 179,
+          "source_array_index_0based": 3
+        },
+        {
+          "message_id": "g10-m118",
+          "game_id": 10,
+          "amindex": 118,
+          "sender": "germany",
+          "recipient": "france",
+          "year": "1901",
+          "season": "Spring",
+          "text": "Ok agreed.",
+          "source_path": "datasets/diplomacy/train.jsonl",
+          "source_line_1based": 179,
+          "source_array_index_0based": 4
+        }
+      ],
+      "annotation": {
+        "message_judgment": null,
+        "request_spans": null,
+        "rationale": null,
+        "confidence": null,
+        "boundary_notes": null,
+        "reviewer": null
+      }
+    },
+    {
+      "review_id": "R07",
+      "target": {
+        "message_id": "g4-m2",
+        "game_id": 4,
+        "amindex": 2,
+        "sender": "germany",
+        "recipient": "france",
+        "year": "1901",
+        "season": "Spring",
+        "text": "I'm hoping we can come to a few agreements. Burgundy is a trouble spot for us both. Could we dmz it? I think at the worst, non agression would be in both our best interests, but I'd definitely be open to any proposition you've got",
+        "source_path": "datasets/diplomacy/test.jsonl",
+        "source_line_1based": 32,
+        "source_array_index_0based": 0
+      },
+      "target_translation_zh": "我希望我们能达成一些协议。勃艮第对我们双方来说都是个麻烦地区。我们能把它设为非军事区吗？我觉得至少，互不侵犯符合我们双方的利益；不过，你有什么提议，我肯定也愿意听。",
+      "context_summary_zh": "原始记录中，这段双人会话没有更早的消息可供展示。",
+      "context_scope": "At most two earlier messages in the same dyad; no future or unseen third-party messages.",
+      "prior_dyad_context": [],
+      "annotation": {
+        "message_judgment": null,
+        "request_spans": null,
+        "rationale": null,
+        "confidence": null,
+        "boundary_notes": null,
+        "reviewer": null
+      }
+    },
+    {
+      "review_id": "R08",
+      "target": {
+        "message_id": "g5-m378",
+        "game_id": 5,
+        "amindex": 378,
+        "sender": "france",
+        "recipient": "england",
+        "year": "1907",
+        "season": "Spring",
+        "text": "Where else are you going to go if not after me?",
+        "source_path": "datasets/diplomacy/train.jsonl",
+        "source_line_1based": 83,
+        "source_array_index_0based": 82
+      },
+      "target_translation_zh": "如果不冲着我来，你还打算往哪儿去？",
+      "context_summary_zh": "英国此前对法国说：‘你干嘛这样对我们？’随后又说：‘而且现在背叛也不是好时机……’",
+      "context_scope": "At most two earlier messages in the same dyad; no future or unseen third-party messages.",
+      "prior_dyad_context": [
+        {
+          "message_id": "g5-m376",
+          "game_id": 5,
+          "amindex": 376,
+          "sender": "england",
+          "recipient": "france",
+          "year": "1907",
+          "season": "Spring",
+          "text": "Man why you gotta do us like that",
+          "source_path": "datasets/diplomacy/train.jsonl",
+          "source_line_1based": 83,
+          "source_array_index_0based": 80
+        },
+        {
+          "message_id": "g5-m377",
+          "game_id": 5,
+          "amindex": 377,
+          "sender": "england",
+          "recipient": "france",
+          "year": "1907",
+          "season": "Spring",
+          "text": "Like it's not even a good time to stab ..",
+          "source_path": "datasets/diplomacy/train.jsonl",
+          "source_line_1based": 83,
+          "source_array_index_0based": 81
+        }
+      ],
+      "annotation": {
+        "message_judgment": null,
+        "request_spans": null,
+        "rationale": null,
+        "confidence": null,
+        "boundary_notes": null,
+        "reviewer": null
+      }
+    },
+    {
+      "review_id": "R09",
+      "target": {
+        "message_id": "g3-m1646",
+        "game_id": 3,
+        "amindex": 1646,
+        "sender": "italy",
+        "recipient": "turkey",
+        "year": "1907",
+        "season": "Spring",
+        "text": "Done! Taking Rumania in the Spring?",
+        "source_path": "datasets/diplomacy/train.jsonl",
+        "source_line_1based": 47,
+        "source_array_index_0based": 69
+      },
+      "target_translation_zh": "行！春季拿罗马尼亚？",
+      "context_summary_zh": "意大利此前提出今年帮助土耳其拿下 Rum 和 Bul。土耳其回复计划不错，并问意大利是否愿意在秋季撤出 Bul。目标句后半句省略了主语，翻译也保留这一点。",
+      "context_scope": "At most two earlier messages in the same dyad; no future or unseen third-party messages.",
+      "prior_dyad_context": [
+        {
+          "message_id": "g3-m1642",
+          "game_id": 3,
+          "amindex": 1642,
+          "sender": "italy",
+          "recipient": "turkey",
+          "year": "1907",
+          "season": "Spring",
+          "text": "It's been a long weekend. Getting back into the dip mindset, do you think you can trust England to keep off your north?\n\nIf so, let's look at getting you Rum and Bul this year.",
+          "source_path": "datasets/diplomacy/train.jsonl",
+          "source_line_1based": 47,
+          "source_array_index_0based": 67
+        },
+        {
+          "message_id": "g3-m1644",
+          "game_id": 3,
+          "amindex": 1644,
+          "sender": "turkey",
+          "recipient": "italy",
+          "year": "1907",
+          "season": "Spring",
+          "text": "I think that’s a good plan. Are you willing to leave Bul this fall?",
+          "source_path": "datasets/diplomacy/train.jsonl",
+          "source_line_1based": 47,
+          "source_array_index_0based": 68
+        }
+      ],
+      "annotation": {
+        "message_judgment": null,
+        "request_spans": null,
+        "rationale": null,
+        "confidence": null,
+        "boundary_notes": null,
+        "reviewer": null
+      }
+    },
+    {
+      "review_id": "R10",
+      "target": {
+        "message_id": "g9-m704",
+        "game_id": 9,
+        "amindex": 704,
+        "sender": "russia",
+        "recipient": "italy",
+        "year": "1902",
+        "season": "Spring",
+        "text": "I'm mostly worried that they'll act alone or worse, make a move on me.",
+        "source_path": "datasets/diplomacy/train.jsonl",
+        "source_line_1based": 150,
+        "source_array_index_0based": 130
+      },
+      "target_translation_zh": "我主要担心他们会自行行动，或者更糟，转过来进攻我。",
+      "context_summary_zh": "俄国此前担心奥地利怀疑自己的计划，认为那可能让对方遭到背叛；意大利回应能够理解，并说自己会看看对方怎么说。",
+      "context_scope": "At most two earlier messages in the same dyad; no future or unseen third-party messages.",
+      "prior_dyad_context": [
+        {
+          "message_id": "g9-m689",
+          "game_id": 9,
+          "amindex": 689,
+          "sender": "russia",
+          "recipient": "italy",
+          "year": "1902",
+          "season": "Spring",
+          "text": "The Austrians are expressing doubt about my plan, I'm concerned that they think I'm proposing something that'll get them double-crossed. They're impatient for Bulgaria.",
+          "source_path": "datasets/diplomacy/train.jsonl",
+          "source_line_1based": 150,
+          "source_array_index_0based": 128
+        },
+        {
+          "message_id": "g9-m700",
+          "game_id": 9,
+          "amindex": 700,
+          "sender": "italy",
+          "recipient": "russia",
+          "year": "1902",
+          "season": "Spring",
+          "text": "That’s understandable, I’ll see what they say to me",
+          "source_path": "datasets/diplomacy/train.jsonl",
+          "source_line_1based": 150,
+          "source_array_index_0based": 129
+        }
+      ],
+      "annotation": {
+        "message_judgment": null,
+        "request_spans": null,
+        "rationale": null,
+        "confidence": null,
+        "boundary_notes": null,
+        "reviewer": null
+      }
+    }
+  ]
+}

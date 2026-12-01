@@ -1,0 +1,17 @@
+{
+  "verified": true,
+  "date": "2026-12-01",
+  "manifest_sha256": "f77bd8b19e62af5018dcc393a22b7364dbd66aa26898c0538d3635cb76126fb8",
+  "checks": [
+    "Restore all three assets into an empty temporary cache",
+    "Verify restored file hashes",
+    "Open SQLite and both matrices through the actual ObservationStore",
+    "Check 17289 messages and 311202 feature rows",
+    "Check a real target has 20 strictly prior incoming messages",
+    "SQLite integrity_check",
+    "Idempotent second restore"
+  ],
+  "source_sha256": {
+    "project/experiments/style_observations/transfer.py": "7acab8642c1182cd4bab2a0d6cc8b8b2093faa0f2477ea3f34fc8a8398c70a83"
+  }
+}

@@ -1,0 +1,422 @@
+{
+  "g10:austria": {
+    "sent_messages": 236,
+    "received_messages": 156,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g10:england": {
+    "sent_messages": 148,
+    "received_messages": 143,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g10:france": {
+    "sent_messages": 52,
+    "received_messages": 63,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g10:germany": {
+    "sent_messages": 190,
+    "received_messages": 174,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g10:italy": {
+    "sent_messages": 83,
+    "received_messages": 103,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g10:russia": {
+    "sent_messages": 108,
+    "received_messages": 173,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g10:turkey": {
+    "sent_messages": 14,
+    "received_messages": 19,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g11:austria": {
+    "sent_messages": 341,
+    "received_messages": 409,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g11:england": {
+    "sent_messages": 47,
+    "received_messages": 71,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g11:france": {
+    "sent_messages": 124,
+    "received_messages": 127,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g11:germany": {
+    "sent_messages": 305,
+    "received_messages": 336,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g11:italy": {
+    "sent_messages": 292,
+    "received_messages": 155,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g11:russia": {
+    "sent_messages": 42,
+    "received_messages": 69,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g11:turkey": {
+    "sent_messages": 265,
+    "received_messages": 249,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g12:austria": {
+    "sent_messages": 26,
+    "received_messages": 37,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g12:england": {
+    "sent_messages": 92,
+    "received_messages": 109,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g12:france": {
+    "sent_messages": 264,
+    "received_messages": 315,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g12:germany": {
+    "sent_messages": 25,
+    "received_messages": 32,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g12:italy": {
+    "sent_messages": 48,
+    "received_messages": 59,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g12:russia": {
+    "sent_messages": 429,
+    "received_messages": 298,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g12:turkey": {
+    "sent_messages": 311,
+    "received_messages": 345,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g1:austria": {
+    "sent_messages": 148,
+    "received_messages": 194,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g1:england": {
+    "sent_messages": 743,
+    "received_messages": 698,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g1:france": {
+    "sent_messages": 313,
+    "received_messages": 263,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g1:germany": {
+    "sent_messages": 548,
+    "received_messages": 729,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g1:italy": {
+    "sent_messages": 683,
+    "received_messages": 533,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g1:russia": {
+    "sent_messages": 156,
+    "received_messages": 170,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g1:turkey": {
+    "sent_messages": 27,
+    "received_messages": 31,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g2:austria": {
+    "sent_messages": 792,
+    "received_messages": 685,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g2:england": {
+    "sent_messages": 350,
+    "received_messages": 517,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g2:france": {
+    "sent_messages": 39,
+    "received_messages": 65,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g2:germany": {
+    "sent_messages": 945,
+    "received_messages": 863,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g2:italy": {
+    "sent_messages": 764,
+    "received_messages": 711,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g2:russia": {
+    "sent_messages": 58,
+    "received_messages": 97,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g2:turkey": {
+    "sent_messages": 354,
+    "received_messages": 364,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g3:austria": {
+    "sent_messages": 218,
+    "received_messages": 232,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g3:england": {
+    "sent_messages": 616,
+    "received_messages": 385,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g3:france": {
+    "sent_messages": 96,
+    "received_messages": 138,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g3:germany": {
+    "sent_messages": 381,
+    "received_messages": 448,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g3:italy": {
+    "sent_messages": 345,
+    "received_messages": 388,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g3:russia": {
+    "sent_messages": 90,
+    "received_messages": 129,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g3:turkey": {
+    "sent_messages": 168,
+    "received_messages": 194,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g4:austria": {
+    "sent_messages": 81,
+    "received_messages": 167,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g4:england": {
+    "sent_messages": 215,
+    "received_messages": 256,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g4:france": {
+    "sent_messages": 540,
+    "received_messages": 375,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g4:germany": {
+    "sent_messages": 108,
+    "received_messages": 117,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g4:italy": {
+    "sent_messages": 49,
+    "received_messages": 94,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g4:russia": {
+    "sent_messages": 423,
+    "received_messages": 324,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g4:turkey": {
+    "sent_messages": 130,
+    "received_messages": 213,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g5:austria": {
+    "sent_messages": 36,
+    "received_messages": 36,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g5:england": {
+    "sent_messages": 130,
+    "received_messages": 102,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g5:france": {
+    "sent_messages": 63,
+    "received_messages": 84,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g5:germany": {
+    "sent_messages": 20,
+    "received_messages": 27,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g5:italy": {
+    "sent_messages": 27,
+    "received_messages": 44,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g5:russia": {
+    "sent_messages": 47,
+    "received_messages": 69,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g5:turkey": {
+    "sent_messages": 104,
+    "received_messages": 65,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g6:austria": {
+    "sent_messages": 17,
+    "received_messages": 27,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g6:england": {
+    "sent_messages": 64,
+    "received_messages": 106,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g6:france": {
+    "sent_messages": 168,
+    "received_messages": 109,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g6:germany": {
+    "sent_messages": 172,
+    "received_messages": 142,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g6:italy": {
+    "sent_messages": 0,
+    "received_messages": 13,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g6:russia": {
+    "sent_messages": 33,
+    "received_messages": 53,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g6:turkey": {
+    "sent_messages": 67,
+    "received_messages": 71,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g7:austria": {
+    "sent_messages": 180,
+    "received_messages": 223,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g7:england": {
+    "sent_messages": 99,
+    "received_messages": 119,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g7:france": {
+    "sent_messages": 113,
+    "received_messages": 110,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g7:germany": {
+    "sent_messages": 150,
+    "received_messages": 177,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g7:italy": {
+    "sent_messages": 121,
+    "received_messages": 133,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g7:russia": {
+    "sent_messages": 275,
+    "received_messages": 163,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g7:turkey": {
+    "sent_messages": 65,
+    "received_messages": 78,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g8:austria": {
+    "sent_messages": 122,
+    "received_messages": 125,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g8:england": {
+    "sent_messages": 27,
+    "received_messages": 48,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g8:france": {
+    "sent_messages": 141,
+    "received_messages": 163,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g8:germany": {
+    "sent_messages": 67,
+    "received_messages": 101,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g8:italy": {
+    "sent_messages": 109,
+    "received_messages": 109,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g8:russia": {
+    "sent_messages": 122,
+    "received_messages": 148,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g8:turkey": {
+    "sent_messages": 317,
+    "received_messages": 211,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g9:austria": {
+    "sent_messages": 78,
+    "received_messages": 80,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g9:england": {
+    "sent_messages": 127,
+    "received_messages": 151,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g9:france": {
+    "sent_messages": 294,
+    "received_messages": 225,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g9:germany": {
+    "sent_messages": 214,
+    "received_messages": 190,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g9:italy": {
+    "sent_messages": 361,
+    "received_messages": 342,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g9:russia": {
+    "sent_messages": 428,
+    "received_messages": 517,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  },
+  "g9:turkey": {
+    "sent_messages": 109,
+    "received_messages": 106,
+    "identity_note": "Country-role within one game; real-human identity across games unknown"
+  }
+}

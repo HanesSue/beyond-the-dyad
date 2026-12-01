@@ -1,0 +1,533 @@
+{
+  "batch_id": "challenge-001",
+  "scored_on": "2026-12-01",
+  "review": "Explicit project-user batch acceptance, not a new behavioral experiment.",
+  "primary_triplets": 20,
+  "semantic_diagnostic_triplets": 16,
+  "primary": {
+    "baseline_v0": {
+      "total": 20,
+      "positive": 20,
+      "tie": 0,
+      "negative": 0,
+      "unscorable": 0,
+      "scorable": 20,
+      "median_within_method_margin": 0.05,
+      "mean_tie_half_diagnostic": 1.0,
+      "note": "Descriptive development diagnostic, not independent population accuracy."
+    },
+    "baseline_v1": {
+      "total": 20,
+      "positive": 20,
+      "tie": 0,
+      "negative": 0,
+      "unscorable": 0,
+      "scorable": 20,
+      "median_within_method_margin": 0.05,
+      "mean_tie_half_diagnostic": 1.0,
+      "note": "Descriptive development diagnostic, not independent population accuracy."
+    },
+    "cisr": {
+      "total": 20,
+      "positive": 20,
+      "tie": 0,
+      "negative": 0,
+      "unscorable": 0,
+      "scorable": 20,
+      "median_within_method_margin": 0.5220136642456055,
+      "mean_tie_half_diagnostic": 1.0,
+      "note": "Descriptive development diagnostic, not independent population accuracy."
+    },
+    "styledistance": {
+      "total": 20,
+      "positive": 18,
+      "tie": 0,
+      "negative": 2,
+      "unscorable": 0,
+      "scorable": 20,
+      "median_within_method_margin": 0.14973077178001404,
+      "mean_tie_half_diagnostic": 0.9,
+      "note": "Descriptive development diagnostic, not independent population accuracy."
+    }
+  },
+  "by_feature": {
+    "baseline_v0": {
+      "F07": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.12611111111111112,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      },
+      "F08": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.04833333333333333,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      },
+      "F09": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.043333333333333335,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      },
+      "F10": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.052222222222222225,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      },
+      "F11": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.009444444444444446,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      },
+      "F12": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.03666666666666667,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      },
+      "F14": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.05,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      },
+      "F15": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.045,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      },
+      "F16": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.05,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      },
+      "F17": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.03666666666666667,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      }
+    },
+    "baseline_v1": {
+      "F07": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.12611111111111112,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      },
+      "F08": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.04833333333333333,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      },
+      "F09": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.043333333333333335,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      },
+      "F10": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.052222222222222225,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      },
+      "F11": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.009444444444444446,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      },
+      "F12": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.03666666666666667,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      },
+      "F14": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.05,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      },
+      "F15": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.045,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      },
+      "F16": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.05,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      },
+      "F17": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.03666666666666667,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      }
+    },
+    "cisr": {
+      "F07": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.4215661883354187,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      },
+      "F08": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.3437616229057312,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      },
+      "F09": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.6026424169540405,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      },
+      "F10": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.13627323508262634,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      },
+      "F11": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.12892159819602966,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      },
+      "F12": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.20482012629508972,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      },
+      "F14": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.5682650208473206,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      },
+      "F15": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.6057956218719482,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      },
+      "F16": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 1.0214866399765015,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      },
+      "F17": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.903892308473587,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      }
+    },
+    "styledistance": {
+      "F07": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.13839590549468994,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      },
+      "F08": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.06763345003128052,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      },
+      "F09": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.19182386994361877,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      },
+      "F10": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.10967785120010376,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      },
+      "F11": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.06236031651496887,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      },
+      "F12": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.1847776174545288,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      },
+      "F14": {
+        "total": 2,
+        "positive": 0,
+        "tie": 0,
+        "negative": 2,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": -0.13750970363616943,
+        "mean_tie_half_diagnostic": 0.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      },
+      "F15": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.18366959691047668,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      },
+      "F16": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.4137129783630371,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      },
+      "F17": {
+        "total": 2,
+        "positive": 2,
+        "tie": 0,
+        "negative": 0,
+        "unscorable": 0,
+        "scorable": 2,
+        "median_within_method_margin": 0.3480750620365143,
+        "mean_tie_half_diagnostic": 1.0,
+        "note": "Descriptive development diagnostic, not independent population accuracy."
+      }
+    }
+  },
+  "baseline_target_diagnostics": {
+    "baseline_v0": {
+      "total": 36,
+      "complete": 35,
+      "missing": [
+        "challenge-F07-01"
+      ],
+      "expected_direction": 35,
+      "unchanged": 0,
+      "opposite": 0,
+      "content_target_stable": 36,
+      "primary_rank_wins_with_target_missing": [
+        "challenge-F07-01"
+      ]
+    },
+    "baseline_v1": {
+      "total": 36,
+      "complete": 35,
+      "missing": [
+        "challenge-F07-01"
+      ],
+      "expected_direction": 35,
+      "unchanged": 0,
+      "opposite": 0,
+      "content_target_stable": 36,
+      "primary_rank_wins_with_target_missing": [
+        "challenge-F07-01"
+      ]
+    }
+  }
+}

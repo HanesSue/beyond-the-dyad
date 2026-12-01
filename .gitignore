@@ -51,6 +51,7 @@ build/
 dist/
 .venv/
 .venv-style-probe/
+.venv-convokit-probe/
 .cache/style-probe/
 venv/
 env/

@@ -1,0 +1,31 @@
+{
+  "protocol_id": "challenge-001-scoring-v1",
+  "recorded_on": "2026-12-01",
+  "recorded_before_first_challenge_scoring": true,
+  "material_review": "review-acceptance.json",
+  "primary_subset": "20 candidate_style_content_comparison triplets, 2 per existing feature F07,F08,F09,F10,F11,F12,F14,F15,F16,F17.",
+  "diagnostic_subset": "16 target_coordinate_diagnostic triplets remain separate; no global style-versus-content win count is reported for these semantic-sensitive cases.",
+  "methods": ["baseline_v0", "baseline_v1", "cisr", "styledistance"],
+  "representations": "Use frozen precomputed outputs only. No feature changes, retraining, model selection, dimension scaling or weight fitting on the challenge.",
+  "baseline_metric": {
+    "metric": "Group-balanced mean absolute difference of unstandardized rates.",
+    "mask": "For each triplet, use coordinates valid in A,B,C simultaneously; exactly the same mask and nonempty groups for A/B and A/C.",
+    "group_weighting": "Equal weight per nonempty original feature group; equal weight within group.",
+    "target_missing": "Report target completeness separately. Do not silently count a full-vector ranking win as validated target recognition.",
+    "all_missing": "Unscorable; retain in total and report separately, not a zero-distance success."
+  },
+  "encoder_metric": "Cosine distance 1-dot on stored L2-normalized vectors, clipped to [0,2]. No named-coordinate interpretation.",
+  "margin": "D(A,B)-D(A,C), compared only within a method.",
+  "ranking_tolerance": 1e-7,
+  "outcomes": "Positive above tolerance, tie within tolerance, negative below minus tolerance; unscorable if needed distances are undefined.",
+  "summary": "Raw positive/tie/negative/unscorable counts, valid fractions, group counts and within-method margins. Optional tie-half diagnostic is descriptive only, not population accuracy.",
+  "baseline_target_diagnostic": {
+    "scope": "All 36 triplets for baseline_v0 and baseline_v1 only, separately from primary ranking.",
+    "expected_A_to_B_direction": "Increase for F04; decrease for every other target, according to the frozen proposed manipulations.",
+    "content_stability": "Compare the target coordinate in A/C separately; missing cannot be counted as stable.",
+    "numeric_tolerance": 1e-12,
+    "raw_support": "Save target counts, opportunities, rates and missingness for all three texts, plus non-target rate changes.",
+    "encoders": "No target-coordinate pass rates for unlabeled embedding dimensions."
+  },
+  "interpretation": "Project-reviewed, assistant-constructed development evidence. No causal influence claim, significance test, random-sample confidence interval, or universal model superiority."
+}

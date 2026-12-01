@@ -1,0 +1,1617 @@
+[
+  {
+    "probe_id": "challenge-F01-01",
+    "feature_id": "F01",
+    "method": "politeness_api",
+    "primary_eligible": false,
+    "style_distance": 0.09523809523809523,
+    "content_distance": 0.0,
+    "margin": 0.09523809523809523,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {
+      "feature_politeness_==1st_person_pl.==": [
+        0,
+        1
+      ],
+      "feature_politeness_==1st_person_start==": [
+        1,
+        0
+      ]
+    },
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F01-01",
+    "feature_id": "F01",
+    "method": "politeness_local",
+    "primary_eligible": false,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F01-01",
+    "feature_id": "F01",
+    "method": "coordination_markers",
+    "primary_eligible": false,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F01-02",
+    "feature_id": "F01",
+    "method": "politeness_api",
+    "primary_eligible": false,
+    "style_distance": 0.09523809523809523,
+    "content_distance": 0.0,
+    "margin": 0.09523809523809523,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {
+      "feature_politeness_==1st_person_pl.==": [
+        0,
+        1
+      ],
+      "feature_politeness_==1st_person_start==": [
+        1,
+        0
+      ]
+    },
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F01-02",
+    "feature_id": "F01",
+    "method": "politeness_local",
+    "primary_eligible": false,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F01-02",
+    "feature_id": "F01",
+    "method": "coordination_markers",
+    "primary_eligible": false,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F02-01",
+    "feature_id": "F02",
+    "method": "politeness_api",
+    "primary_eligible": false,
+    "style_distance": 0.09523809523809523,
+    "content_distance": 0.0,
+    "margin": 0.09523809523809523,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {
+      "feature_politeness_==1st_person_pl.==": [
+        1,
+        0
+      ],
+      "feature_politeness_==1st_person_start==": [
+        0,
+        1
+      ]
+    },
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F02-01",
+    "feature_id": "F02",
+    "method": "politeness_local",
+    "primary_eligible": false,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F02-01",
+    "feature_id": "F02",
+    "method": "coordination_markers",
+    "primary_eligible": false,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F02-02",
+    "feature_id": "F02",
+    "method": "politeness_api",
+    "primary_eligible": false,
+    "style_distance": 0.09523809523809523,
+    "content_distance": 0.0,
+    "margin": 0.09523809523809523,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {
+      "feature_politeness_==1st_person_pl.==": [
+        1,
+        0
+      ],
+      "feature_politeness_==1st_person_start==": [
+        0,
+        1
+      ]
+    },
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F02-02",
+    "feature_id": "F02",
+    "method": "politeness_local",
+    "primary_eligible": false,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F02-02",
+    "feature_id": "F02",
+    "method": "coordination_markers",
+    "primary_eligible": false,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F03-01",
+    "feature_id": "F03",
+    "method": "politeness_api",
+    "primary_eligible": false,
+    "style_distance": 0.047619047619047616,
+    "content_distance": 0.0,
+    "margin": 0.047619047619047616,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {
+      "feature_politeness_==2nd_person_start==": [
+        1,
+        0
+      ]
+    },
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F03-01",
+    "feature_id": "F03",
+    "method": "politeness_local",
+    "primary_eligible": false,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F03-01",
+    "feature_id": "F03",
+    "method": "coordination_markers",
+    "primary_eligible": false,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F03-02",
+    "feature_id": "F03",
+    "method": "politeness_api",
+    "primary_eligible": false,
+    "style_distance": 0.047619047619047616,
+    "content_distance": 0.047619047619047616,
+    "margin": 0.0,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {
+      "feature_politeness_==2nd_person_start==": [
+        1,
+        0
+      ]
+    },
+    "A_C_coordinate_changes": {
+      "feature_politeness_==HASPOSITIVE==": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "probe_id": "challenge-F03-02",
+    "feature_id": "F03",
+    "method": "politeness_local",
+    "primary_eligible": false,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F03-02",
+    "feature_id": "F03",
+    "method": "coordination_markers",
+    "primary_eligible": false,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F04-01",
+    "feature_id": "F04",
+    "method": "politeness_api",
+    "primary_eligible": false,
+    "style_distance": 0.0,
+    "content_distance": 0.047619047619047616,
+    "margin": -0.047619047619047616,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {
+      "feature_politeness_==HASPOSITIVE==": [
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "probe_id": "challenge-F04-01",
+    "feature_id": "F04",
+    "method": "politeness_local",
+    "primary_eligible": false,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F04-01",
+    "feature_id": "F04",
+    "method": "coordination_markers",
+    "primary_eligible": false,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F04-02",
+    "feature_id": "F04",
+    "method": "politeness_api",
+    "primary_eligible": false,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F04-02",
+    "feature_id": "F04",
+    "method": "politeness_local",
+    "primary_eligible": false,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F04-02",
+    "feature_id": "F04",
+    "method": "coordination_markers",
+    "primary_eligible": false,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F05-01",
+    "feature_id": "F05",
+    "method": "politeness_api",
+    "primary_eligible": false,
+    "style_distance": 0.0,
+    "content_distance": 0.047619047619047616,
+    "margin": -0.047619047619047616,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {
+      "feature_politeness_==HASPOSITIVE==": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "probe_id": "challenge-F05-01",
+    "feature_id": "F05",
+    "method": "politeness_local",
+    "primary_eligible": false,
+    "style_distance": 0.05555555555555555,
+    "content_distance": 0.0,
+    "margin": 0.05555555555555555,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {
+      "Hedges": [
+        1,
+        0
+      ]
+    },
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F05-01",
+    "feature_id": "F05",
+    "method": "coordination_markers",
+    "primary_eligible": false,
+    "style_distance": 0.125,
+    "content_distance": 0.0,
+    "margin": 0.125,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {
+      "adverb": [
+        1,
+        0
+      ]
+    },
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F05-02",
+    "feature_id": "F05",
+    "method": "politeness_api",
+    "primary_eligible": false,
+    "style_distance": 0.14285714285714285,
+    "content_distance": 0.0,
+    "margin": 0.14285714285714285,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {
+      "feature_politeness_==1st_person_start==": [
+        1,
+        0
+      ],
+      "feature_politeness_==HASHEDGE==": [
+        1,
+        0
+      ],
+      "feature_politeness_==Hedges==": [
+        1,
+        0
+      ]
+    },
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F05-02",
+    "feature_id": "F05",
+    "method": "politeness_local",
+    "primary_eligible": false,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F05-02",
+    "feature_id": "F05",
+    "method": "coordination_markers",
+    "primary_eligible": false,
+    "style_distance": 0.125,
+    "content_distance": 0.0,
+    "margin": 0.125,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {
+      "ppron": [
+        1,
+        0
+      ]
+    },
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F06-01",
+    "feature_id": "F06",
+    "method": "politeness_api",
+    "primary_eligible": false,
+    "style_distance": 0.047619047619047616,
+    "content_distance": 0.047619047619047616,
+    "margin": 0.0,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {
+      "feature_politeness_==HASHEDGE==": [
+        0,
+        1
+      ]
+    },
+    "A_C_coordinate_changes": {
+      "feature_politeness_==HASPOSITIVE==": [
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "probe_id": "challenge-F06-01",
+    "feature_id": "F06",
+    "method": "politeness_local",
+    "primary_eligible": false,
+    "style_distance": 0.05555555555555555,
+    "content_distance": 0.0,
+    "margin": 0.05555555555555555,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {
+      "Hedges": [
+        0,
+        1
+      ]
+    },
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F06-01",
+    "feature_id": "F06",
+    "method": "coordination_markers",
+    "primary_eligible": false,
+    "style_distance": 0.125,
+    "content_distance": 0.0,
+    "margin": 0.125,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {
+      "adverb": [
+        1,
+        0
+      ]
+    },
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F06-02",
+    "feature_id": "F06",
+    "method": "politeness_api",
+    "primary_eligible": false,
+    "style_distance": 0.047619047619047616,
+    "content_distance": 0.0,
+    "margin": 0.047619047619047616,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {
+      "feature_politeness_==HASHEDGE==": [
+        0,
+        1
+      ]
+    },
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F06-02",
+    "feature_id": "F06",
+    "method": "politeness_local",
+    "primary_eligible": false,
+    "style_distance": 0.05555555555555555,
+    "content_distance": 0.0,
+    "margin": 0.05555555555555555,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {
+      "Hedges": [
+        0,
+        1
+      ]
+    },
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F06-02",
+    "feature_id": "F06",
+    "method": "coordination_markers",
+    "primary_eligible": false,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F07-01",
+    "feature_id": "F07",
+    "method": "politeness_api",
+    "primary_eligible": true,
+    "style_distance": 0.14285714285714285,
+    "content_distance": 0.0,
+    "margin": 0.14285714285714285,
+    "outcome": "positive",
+    "A_B_coordinate_changes": {
+      "feature_politeness_==2nd_person==": [
+        1,
+        0
+      ],
+      "feature_politeness_==Please_start==": [
+        0,
+        1
+      ],
+      "feature_politeness_==SUBJUNCTIVE==": [
+        1,
+        0
+      ]
+    },
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F07-01",
+    "feature_id": "F07",
+    "method": "politeness_local",
+    "primary_eligible": true,
+    "style_distance": 0.1111111111111111,
+    "content_distance": 0.0,
+    "margin": 0.1111111111111111,
+    "outcome": "positive",
+    "A_B_coordinate_changes": {
+      "Please.Start": [
+        0,
+        1
+      ],
+      "Subjunctive": [
+        1,
+        0
+      ]
+    },
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F07-01",
+    "feature_id": "F07",
+    "method": "coordination_markers",
+    "primary_eligible": true,
+    "style_distance": 0.25,
+    "content_distance": 0.0,
+    "margin": 0.25,
+    "outcome": "positive",
+    "A_B_coordinate_changes": {
+      "auxverb": [
+        1,
+        0
+      ],
+      "ppron": [
+        1,
+        0
+      ]
+    },
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F07-02",
+    "feature_id": "F07",
+    "method": "politeness_api",
+    "primary_eligible": true,
+    "style_distance": 0.14285714285714285,
+    "content_distance": 0.047619047619047616,
+    "margin": 0.09523809523809523,
+    "outcome": "positive",
+    "A_B_coordinate_changes": {
+      "feature_politeness_==2nd_person==": [
+        1,
+        0
+      ],
+      "feature_politeness_==Please==": [
+        0,
+        1
+      ],
+      "feature_politeness_==SUBJUNCTIVE==": [
+        1,
+        0
+      ]
+    },
+    "A_C_coordinate_changes": {
+      "feature_politeness_==HASNEGATIVE==": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "probe_id": "challenge-F07-02",
+    "feature_id": "F07",
+    "method": "politeness_local",
+    "primary_eligible": true,
+    "style_distance": 0.1111111111111111,
+    "content_distance": 0.0,
+    "margin": 0.1111111111111111,
+    "outcome": "positive",
+    "A_B_coordinate_changes": {
+      "Please": [
+        0,
+        1
+      ],
+      "Subjunctive": [
+        1,
+        0
+      ]
+    },
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F07-02",
+    "feature_id": "F07",
+    "method": "coordination_markers",
+    "primary_eligible": true,
+    "style_distance": 0.25,
+    "content_distance": 0.0,
+    "margin": 0.25,
+    "outcome": "positive",
+    "A_B_coordinate_changes": {
+      "auxverb": [
+        1,
+        0
+      ],
+      "ppron": [
+        1,
+        0
+      ]
+    },
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F08-01",
+    "feature_id": "F08",
+    "method": "politeness_api",
+    "primary_eligible": true,
+    "style_distance": 0.047619047619047616,
+    "content_distance": 0.0,
+    "margin": 0.047619047619047616,
+    "outcome": "positive",
+    "A_B_coordinate_changes": {
+      "feature_politeness_==Please_start==": [
+        1,
+        0
+      ]
+    },
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F08-01",
+    "feature_id": "F08",
+    "method": "politeness_local",
+    "primary_eligible": true,
+    "style_distance": 0.05555555555555555,
+    "content_distance": 0.0,
+    "margin": 0.05555555555555555,
+    "outcome": "positive",
+    "A_B_coordinate_changes": {
+      "Please.Start": [
+        1,
+        0
+      ]
+    },
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F08-01",
+    "feature_id": "F08",
+    "method": "coordination_markers",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "tie",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F08-02",
+    "feature_id": "F08",
+    "method": "politeness_api",
+    "primary_eligible": true,
+    "style_distance": 0.14285714285714285,
+    "content_distance": 0.0,
+    "margin": 0.14285714285714285,
+    "outcome": "positive",
+    "A_B_coordinate_changes": {
+      "feature_politeness_==1st_person==": [
+        1,
+        0
+      ],
+      "feature_politeness_==1st_person_start==": [
+        0,
+        1
+      ],
+      "feature_politeness_==Gratitude==": [
+        1,
+        0
+      ]
+    },
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F08-02",
+    "feature_id": "F08",
+    "method": "politeness_local",
+    "primary_eligible": true,
+    "style_distance": 0.05555555555555555,
+    "content_distance": 0.0,
+    "margin": 0.05555555555555555,
+    "outcome": "positive",
+    "A_B_coordinate_changes": {
+      "Gratitude": [
+        1,
+        0
+      ]
+    },
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F08-02",
+    "feature_id": "F08",
+    "method": "coordination_markers",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "tie",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F09-01",
+    "feature_id": "F09",
+    "method": "politeness_api",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.09523809523809523,
+    "margin": -0.09523809523809523,
+    "outcome": "negative",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {
+      "feature_politeness_==2nd_person==": [
+        1,
+        0
+      ],
+      "feature_politeness_==HASPOSITIVE==": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "probe_id": "challenge-F09-01",
+    "feature_id": "F09",
+    "method": "politeness_local",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "tie",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F09-01",
+    "feature_id": "F09",
+    "method": "coordination_markers",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.125,
+    "margin": -0.125,
+    "outcome": "negative",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {
+      "ipron": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "probe_id": "challenge-F09-02",
+    "feature_id": "F09",
+    "method": "politeness_api",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "tie",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F09-02",
+    "feature_id": "F09",
+    "method": "politeness_local",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "tie",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F09-02",
+    "feature_id": "F09",
+    "method": "coordination_markers",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "tie",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F10-01",
+    "feature_id": "F10",
+    "method": "politeness_api",
+    "primary_eligible": true,
+    "style_distance": 0.047619047619047616,
+    "content_distance": 0.0,
+    "margin": 0.047619047619047616,
+    "outcome": "positive",
+    "A_B_coordinate_changes": {
+      "feature_politeness_==HASPOSITIVE==": [
+        1,
+        0
+      ]
+    },
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F10-01",
+    "feature_id": "F10",
+    "method": "politeness_local",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "tie",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F10-01",
+    "feature_id": "F10",
+    "method": "coordination_markers",
+    "primary_eligible": true,
+    "style_distance": 0.125,
+    "content_distance": 0.0,
+    "margin": 0.125,
+    "outcome": "positive",
+    "A_B_coordinate_changes": {
+      "adverb": [
+        1,
+        0
+      ]
+    },
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F10-02",
+    "feature_id": "F10",
+    "method": "politeness_api",
+    "primary_eligible": true,
+    "style_distance": 0.09523809523809523,
+    "content_distance": 0.0,
+    "margin": 0.09523809523809523,
+    "outcome": "positive",
+    "A_B_coordinate_changes": {
+      "feature_politeness_==1st_person==": [
+        1,
+        0
+      ],
+      "feature_politeness_==1st_person_start==": [
+        0,
+        1
+      ]
+    },
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F10-02",
+    "feature_id": "F10",
+    "method": "politeness_local",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "tie",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F10-02",
+    "feature_id": "F10",
+    "method": "coordination_markers",
+    "primary_eligible": true,
+    "style_distance": 0.125,
+    "content_distance": 0.0,
+    "margin": 0.125,
+    "outcome": "positive",
+    "A_B_coordinate_changes": {
+      "adverb": [
+        1,
+        0
+      ]
+    },
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F11-01",
+    "feature_id": "F11",
+    "method": "politeness_api",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.047619047619047616,
+    "margin": -0.047619047619047616,
+    "outcome": "negative",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {
+      "feature_politeness_==HASNEGATIVE==": [
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "probe_id": "challenge-F11-01",
+    "feature_id": "F11",
+    "method": "politeness_local",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "tie",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F11-01",
+    "feature_id": "F11",
+    "method": "coordination_markers",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "tie",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F11-02",
+    "feature_id": "F11",
+    "method": "politeness_api",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.047619047619047616,
+    "margin": -0.047619047619047616,
+    "outcome": "negative",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {
+      "feature_politeness_==HASHEDGE==": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "probe_id": "challenge-F11-02",
+    "feature_id": "F11",
+    "method": "politeness_local",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.05555555555555555,
+    "margin": -0.05555555555555555,
+    "outcome": "negative",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {
+      "Hedges": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "probe_id": "challenge-F11-02",
+    "feature_id": "F11",
+    "method": "coordination_markers",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.125,
+    "margin": -0.125,
+    "outcome": "negative",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {
+      "adverb": [
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "probe_id": "challenge-F12-01",
+    "feature_id": "F12",
+    "method": "politeness_api",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "tie",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F12-01",
+    "feature_id": "F12",
+    "method": "politeness_local",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "tie",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F12-01",
+    "feature_id": "F12",
+    "method": "coordination_markers",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "tie",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F12-02",
+    "feature_id": "F12",
+    "method": "politeness_api",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "tie",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F12-02",
+    "feature_id": "F12",
+    "method": "politeness_local",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "tie",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F12-02",
+    "feature_id": "F12",
+    "method": "coordination_markers",
+    "primary_eligible": true,
+    "style_distance": 0.125,
+    "content_distance": 0.0,
+    "margin": 0.125,
+    "outcome": "positive",
+    "A_B_coordinate_changes": {
+      "auxverb": [
+        0,
+        1
+      ]
+    },
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F13-01",
+    "feature_id": "F13",
+    "method": "politeness_api",
+    "primary_eligible": false,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F13-01",
+    "feature_id": "F13",
+    "method": "politeness_local",
+    "primary_eligible": false,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F13-01",
+    "feature_id": "F13",
+    "method": "coordination_markers",
+    "primary_eligible": false,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F13-02",
+    "feature_id": "F13",
+    "method": "politeness_api",
+    "primary_eligible": false,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F13-02",
+    "feature_id": "F13",
+    "method": "politeness_local",
+    "primary_eligible": false,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F13-02",
+    "feature_id": "F13",
+    "method": "coordination_markers",
+    "primary_eligible": false,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F14-01",
+    "feature_id": "F14",
+    "method": "politeness_api",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.047619047619047616,
+    "margin": -0.047619047619047616,
+    "outcome": "negative",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {
+      "feature_politeness_==HASPOSITIVE==": [
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "probe_id": "challenge-F14-01",
+    "feature_id": "F14",
+    "method": "politeness_local",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "tie",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F14-01",
+    "feature_id": "F14",
+    "method": "coordination_markers",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "tie",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F14-02",
+    "feature_id": "F14",
+    "method": "politeness_api",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "tie",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F14-02",
+    "feature_id": "F14",
+    "method": "politeness_local",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "tie",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F14-02",
+    "feature_id": "F14",
+    "method": "coordination_markers",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.125,
+    "margin": -0.125,
+    "outcome": "negative",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {
+      "adverb": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "probe_id": "challenge-F15-01",
+    "feature_id": "F15",
+    "method": "politeness_api",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.14285714285714285,
+    "margin": -0.14285714285714285,
+    "outcome": "negative",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {
+      "feature_politeness_==HASHEDGE==": [
+        1,
+        0
+      ],
+      "feature_politeness_==HASPOSITIVE==": [
+        1,
+        0
+      ],
+      "feature_politeness_==Hedges==": [
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "probe_id": "challenge-F15-01",
+    "feature_id": "F15",
+    "method": "politeness_local",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "tie",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F15-01",
+    "feature_id": "F15",
+    "method": "coordination_markers",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "tie",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F15-02",
+    "feature_id": "F15",
+    "method": "politeness_api",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "tie",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F15-02",
+    "feature_id": "F15",
+    "method": "politeness_local",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "tie",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F15-02",
+    "feature_id": "F15",
+    "method": "coordination_markers",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "tie",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F16-01",
+    "feature_id": "F16",
+    "method": "politeness_api",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "tie",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F16-01",
+    "feature_id": "F16",
+    "method": "politeness_local",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "tie",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F16-01",
+    "feature_id": "F16",
+    "method": "coordination_markers",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "tie",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F16-02",
+    "feature_id": "F16",
+    "method": "politeness_api",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.047619047619047616,
+    "margin": -0.047619047619047616,
+    "outcome": "negative",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {
+      "feature_politeness_==HASPOSITIVE==": [
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "probe_id": "challenge-F16-02",
+    "feature_id": "F16",
+    "method": "politeness_local",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "tie",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F16-02",
+    "feature_id": "F16",
+    "method": "coordination_markers",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "tie",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F17-01",
+    "feature_id": "F17",
+    "method": "politeness_api",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "tie",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F17-01",
+    "feature_id": "F17",
+    "method": "politeness_local",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "tie",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F17-01",
+    "feature_id": "F17",
+    "method": "coordination_markers",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "tie",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F17-02",
+    "feature_id": "F17",
+    "method": "politeness_api",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "tie",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F17-02",
+    "feature_id": "F17",
+    "method": "politeness_local",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "tie",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F17-02",
+    "feature_id": "F17",
+    "method": "coordination_markers",
+    "primary_eligible": true,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "tie",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F18-01",
+    "feature_id": "F18",
+    "method": "politeness_api",
+    "primary_eligible": false,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F18-01",
+    "feature_id": "F18",
+    "method": "politeness_local",
+    "primary_eligible": false,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F18-01",
+    "feature_id": "F18",
+    "method": "coordination_markers",
+    "primary_eligible": false,
+    "style_distance": 0.125,
+    "content_distance": 0.0,
+    "margin": 0.125,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {
+      "conj": [
+        1,
+        0
+      ]
+    },
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F18-02",
+    "feature_id": "F18",
+    "method": "politeness_api",
+    "primary_eligible": false,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F18-02",
+    "feature_id": "F18",
+    "method": "politeness_local",
+    "primary_eligible": false,
+    "style_distance": 0.0,
+    "content_distance": 0.0,
+    "margin": 0.0,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {},
+    "A_C_coordinate_changes": {}
+  },
+  {
+    "probe_id": "challenge-F18-02",
+    "feature_id": "F18",
+    "method": "coordination_markers",
+    "primary_eligible": false,
+    "style_distance": 0.25,
+    "content_distance": 0.0,
+    "margin": 0.25,
+    "outcome": "semantic_diagnostic_only",
+    "A_B_coordinate_changes": {
+      "conj": [
+        1,
+        0
+      ],
+      "preps": [
+        1,
+        0
+      ]
+    },
+    "A_C_coordinate_changes": {}
+  }
+]

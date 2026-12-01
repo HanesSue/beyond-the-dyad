@@ -1,0 +1,48 @@
+{
+  "batch_id": "request-review-001",
+  "original_annotations": "request-review-001-user-annotations.json",
+  "purpose": "Append follow-up interpretations without overwriting the first-pass message labels or imputing request-unit counts.",
+  "events": [
+    {
+      "clarification_id": "C001",
+      "received_on": "2026-12-01",
+      "review_id": "R03",
+      "message_id": "g5-m177",
+      "raw_reply": "我觉得分两点，首先是暗示需要合作的请求，其次是talk to me可以作为直接请求",
+      "phase": "Discussion after the first-pass labels and rule predictions had been disclosed; not a new blind annotation.",
+      "original_message_label": "indirect",
+      "user_explained_components": [
+        {
+          "source_text": "Talk to me.",
+          "interpretation": "direct_request",
+          "requested_action": "Communicate with the sender."
+        },
+        {
+          "source_text": "If we don't work together austria/russia will win",
+          "interpretation": "indirect_cooperation_request",
+          "requested_action": "Cooperate with the sender."
+        }
+      ],
+      "recording_note": "Source fragments were matched by the assistant to the user's explanation. User confidence and exact request-unit counts were not supplied.",
+      "counting_adjudication": null,
+      "assistant_follow_up": "The second clause may imply a further cooperation request, provide a reason for the first request, or do both. Do not automatically count two independent opportunities or assign F07=1/2.",
+      "feature_rule_modified": false
+    },
+    {
+      "clarification_id": "C002",
+      "received_on": "2026-12-01",
+      "review_id": "R01",
+      "message_id": "g12-m555",
+      "raw_reply": "我觉得都是直接请求。当前一次对话的任务量太小了，会徒增当前会话长度，可以在一次对话中尝试多处理一些任务",
+      "phase": "Follow-up after source text, first-pass labels and program output had been discussed.",
+      "user_explained_components": [
+        {"source_text": "Can you support me moving Nth into Hol?", "interpretation": "direct_request"},
+        {"source_text": "And support Kie if possible?", "interpretation": "direct_request"}
+      ],
+      "counting_adjudication": null,
+      "recording_note": "Preserve this user judgment separately from the grammatical form (modal interrogative / elliptical continuation). Do not silently substitute either definition for the other.",
+      "workflow_preference": "Batch multiple related tasks and unresolved decisions per turn; avoid one-question-per-message progress.",
+      "feature_rule_modified": false
+    }
+  ]
+}

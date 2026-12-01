@@ -1,0 +1,2518 @@
+{
+  "selection": "First target with >=20 prior incoming, >=10 own outgoing, >=3 input sources; metadata only",
+  "inputs": {
+    "record_id": "g1-m111",
+    "game_id": 1,
+    "owner": "france",
+    "target_partner": "england",
+    "year": 1901,
+    "season": "Spring",
+    "exclusive_cutoff_amindex": 111,
+    "incoming_by_partner": {
+      "austria": [
+        "g1-m4",
+        "g1-m14",
+        "g1-m72"
+      ],
+      "england": [
+        "g1-m22",
+        "g1-m27",
+        "g1-m38",
+        "g1-m54",
+        "g1-m63",
+        "g1-m68",
+        "g1-m109"
+      ],
+      "germany": [
+        "g1-m30",
+        "g1-m41",
+        "g1-m75"
+      ],
+      "italy": [
+        "g1-m84",
+        "g1-m93",
+        "g1-m104",
+        "g1-m105"
+      ],
+      "russia": [
+        "g1-m12",
+        "g1-m36"
+      ],
+      "turkey": [
+        "g1-m42"
+      ]
+    },
+    "outgoing_by_partner": {
+      "austria": [
+        "g1-m13",
+        "g1-m29"
+      ],
+      "england": [
+        "g1-m25",
+        "g1-m31",
+        "g1-m55",
+        "g1-m58",
+        "g1-m65"
+      ],
+      "germany": [
+        "g1-m21",
+        "g1-m33",
+        "g1-m62",
+        "g1-m91"
+      ],
+      "italy": [
+        "g1-m23",
+        "g1-m90"
+      ],
+      "russia": [
+        "g1-m15",
+        "g1-m40"
+      ],
+      "turkey": [
+        "g1-m26"
+      ]
+    }
+  },
+  "target_observation": {
+    "message": {
+      "record_id": "g1-m111",
+      "game_id": 1,
+      "amindex": 111,
+      "sender": "france",
+      "recipient": "england",
+      "sender_id": "g1:france",
+      "recipient_id": "g1:england",
+      "dyad_id": "g1:england:france",
+      "relative_message_index": 12,
+      "year": 1901,
+      "season": "Spring",
+      "text": "Thanks for the heads up! That is an interesting choice, I think it may indicate a Russia/Germany agreement of some kind as it means Russia will be getting Sweden.",
+      "text_sha256": "43d10d723983e669c7266e8619260ab2399fee4959c11cbc0a108d538b1e41ad",
+      "n_words": 29,
+      "game_score": "3",
+      "game_score_delta": "0",
+      "source_split": "train",
+      "source_line_1based": 20,
+      "source_item_0based": 12,
+      "row_index": 111,
+      "same_text_messages_in_game_audit_only": 1,
+      "quality_flags": {
+        "empty_text": false,
+        "short_le_7_whitespace_words": false,
+        "contains_quote_character": false,
+        "contains_country_name": true,
+        "contains_explicit_unit_order": false
+      }
+    },
+    "analysis_frames": {
+      "analysis_words": [
+        "thanks",
+        "for",
+        "the",
+        "heads",
+        "up",
+        "that",
+        "is",
+        "an",
+        "interesting",
+        "choice",
+        "i",
+        "think",
+        "it",
+        "may",
+        "indicate",
+        "a",
+        "russia",
+        "germany",
+        "agreement",
+        "of",
+        "some",
+        "kind",
+        "as",
+        "it",
+        "means",
+        "russia",
+        "will",
+        "be",
+        "getting",
+        "sweden"
+      ],
+      "n_analysis_words": 30,
+      "sentences": [
+        "Thanks for the heads up!",
+        "That is an interesting choice, I think it may indicate a Russia/Germany agreement of some kind as it means Russia will be getting Sweden."
+      ],
+      "n_sentences": 2,
+      "lexical_text": "thanks for the heads up that is an interesting choice i think it may indicate a russia germany agreement of some kind as it means russia will be getting sweden",
+      "apostrophe_normalized_text": "Thanks for the heads up! That is an interesting choice, I think it may indicate a Russia/Germany agreement of some kind as it means Russia will be getting Sweden."
+    },
+    "features": {
+      "F01": {
+        "count": 1,
+        "opportunity": 30,
+        "valid": true,
+        "value": 0.03333333333333333,
+        "hits": [
+          {
+            "text": "i",
+            "start": 54,
+            "end": 55
+          }
+        ],
+        "requires_manual_review": false,
+        "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets.",
+        "missing_reason": null,
+        "evidence_frame": "contraction_expanded_lexical_text"
+      },
+      "F02": {
+        "count": 0,
+        "opportunity": 30,
+        "valid": true,
+        "value": 0.0,
+        "hits": [],
+        "requires_manual_review": false,
+        "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets.",
+        "missing_reason": null,
+        "evidence_frame": "contraction_expanded_lexical_text"
+      },
+      "F03": {
+        "count": 0,
+        "opportunity": 30,
+        "valid": true,
+        "value": 0.0,
+        "hits": [],
+        "requires_manual_review": false,
+        "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets.",
+        "missing_reason": null,
+        "evidence_frame": "contraction_expanded_lexical_text"
+      },
+      "F04": {
+        "count": 0,
+        "opportunity": 30,
+        "valid": true,
+        "value": 0.0,
+        "hits": [],
+        "requires_manual_review": false,
+        "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets.",
+        "missing_reason": null,
+        "evidence_frame": "contraction_expanded_lexical_text"
+      },
+      "F05": {
+        "count": 2,
+        "opportunity": 30,
+        "valid": true,
+        "value": 0.06666666666666667,
+        "hits": [
+          {
+            "text": "i think",
+            "start": 54,
+            "end": 61
+          },
+          {
+            "text": "may",
+            "start": 65,
+            "end": 68
+          }
+        ],
+        "requires_manual_review": true,
+        "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets.",
+        "missing_reason": null,
+        "evidence_frame": "contraction_expanded_lexical_text"
+      },
+      "F06": {
+        "count": 0,
+        "opportunity": 30,
+        "valid": true,
+        "value": 0.0,
+        "hits": [],
+        "requires_manual_review": true,
+        "note": "Lexical hits are positions in contraction-expanded analysis text, not original character offsets.",
+        "missing_reason": null,
+        "evidence_frame": "contraction_expanded_lexical_text"
+      },
+      "F07": {
+        "count": 0,
+        "opportunity": 0,
+        "valid": false,
+        "value": null,
+        "hits": [],
+        "candidate_units": [],
+        "excluded_candidates": [],
+        "requires_manual_review": true,
+        "note": "Candidate formal ratio only. Excludes do+subject auxiliary questions; adds talk to me/us imperatives. Modal forms are not an adjudication of user-perceived directness; semantic requests remain unvalidated.",
+        "missing_reason": "no_rule_detected_request_candidate",
+        "evidence_frame": "rule_sentence_units"
+      },
+      "F08": {
+        "count": 1,
+        "opportunity": 2,
+        "valid": true,
+        "value": 0.5,
+        "hits": [
+          {
+            "sentence": 0,
+            "text": "Thanks for the heads up!",
+            "markers": [
+              {
+                "text": "Thanks",
+                "start": 0,
+                "end": 6
+              }
+            ]
+          }
+        ],
+        "requires_manual_review": true,
+        "note": "Binary per sentence/response unit. Context and sentence segmentation require checking.",
+        "missing_reason": null,
+        "evidence_frame": "rule_sentence_units"
+      },
+      "F09": {
+        "count": 0,
+        "opportunity": 2,
+        "valid": true,
+        "value": 0.0,
+        "hits": [],
+        "requires_manual_review": true,
+        "note": "Binary per sentence/response unit. Context and sentence segmentation require checking.",
+        "missing_reason": null,
+        "evidence_frame": "rule_sentence_units"
+      },
+      "F10": {
+        "count": 0,
+        "opportunity": 2,
+        "valid": true,
+        "value": 0.0,
+        "hits": [],
+        "requires_manual_review": true,
+        "note": "Binary per sentence/response unit. Context and sentence segmentation require checking.",
+        "missing_reason": null,
+        "evidence_frame": "rule_sentence_units"
+      },
+      "F11": {
+        "count": 0,
+        "opportunity": 30,
+        "valid": true,
+        "value": 0.0,
+        "hits": [],
+        "requires_manual_review": false,
+        "note": "Hit spans refer to analysis text. Quoted speech is not automatically excluded.",
+        "missing_reason": null,
+        "evidence_frame": "contraction_expanded_lexical_text"
+      },
+      "F12": {
+        "count": 0,
+        "opportunity": 0,
+        "valid": false,
+        "value": null,
+        "hits": [],
+        "excluded_opportunities": [],
+        "requires_manual_review": true,
+        "note": "v0 conservative opportunities minus affirmative expansions at terminal punctuation or text end. Bare line breaks may wrap a complement and are not independently excluded. Negative contractions at clause end remain allowed. Lexical-have, dialect, s/d ambiguity and other grammar are still unresolved.",
+        "missing_reason": "no_rule_detected_contraction_opportunity",
+        "evidence_frame": "apostrophe_normalized_text"
+      },
+      "F13": {
+        "count": 0,
+        "opportunity": 2,
+        "valid": true,
+        "value": 0.0,
+        "hits": [],
+        "requires_manual_review": false,
+        "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit.",
+        "missing_reason": null,
+        "evidence_frame": "rule_sentence_units"
+      },
+      "F14": {
+        "count": 1,
+        "opportunity": 2,
+        "valid": true,
+        "value": 0.5,
+        "hits": [
+          {
+            "sentence": 0,
+            "text": "Thanks for the heads up!"
+          }
+        ],
+        "requires_manual_review": false,
+        "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit.",
+        "missing_reason": null,
+        "evidence_frame": "rule_sentence_units"
+      },
+      "F15": {
+        "count": 0,
+        "opportunity": 2,
+        "valid": true,
+        "value": 0.0,
+        "hits": [],
+        "requires_manual_review": false,
+        "note": "Rule-based sentence splitting is provisional; repeated punctuation counts once per unit.",
+        "missing_reason": null,
+        "evidence_frame": "rule_sentence_units"
+      },
+      "F16": {
+        "count": 0,
+        "opportunity": 2,
+        "valid": true,
+        "value": 0.0,
+        "hits": [
+          {
+            "sentence": 0,
+            "text": "Thanks",
+            "lower": false
+          },
+          {
+            "sentence": 1,
+            "text": "That",
+            "lower": false
+          }
+        ],
+        "requires_manual_review": true,
+        "note": "Known country starts are excluded; other proper nouns and order syntax still require review.",
+        "missing_reason": null,
+        "evidence_frame": "rule_sentence_units"
+      },
+      "F17": {
+        "count": 0,
+        "opportunity": 1,
+        "valid": true,
+        "value": 0.0,
+        "hits": [
+          {
+            "text": "I",
+            "start": 56,
+            "end": 57
+          }
+        ],
+        "requires_manual_review": false,
+        "note": "No first-person I opportunity is missing, not zero.",
+        "missing_reason": null,
+        "evidence_frame": "apostrophe_normalized_text"
+      },
+      "F18": {
+        "count": 0,
+        "opportunity": 2,
+        "valid": true,
+        "value": 0.0,
+        "hits": [],
+        "requires_manual_review": true,
+        "note": "Conditional candidate rule only; no claim of complete syntactic or semantic parsing.",
+        "missing_reason": null,
+        "evidence_frame": "rule_sentence_units"
+      }
+    },
+    "embedding_status": {
+      "cisr": {
+        "record_id": "g1-m111",
+        "tokens_before_truncation": 36,
+        "max_sequence_length": 512,
+        "truncated": false,
+        "model": "cisr",
+        "reused_pilot": true,
+        "valid": true,
+        "row_index": 111
+      },
+      "styledistance": {
+        "record_id": "g1-m111",
+        "tokens_before_truncation": 36,
+        "max_sequence_length": 512,
+        "truncated": false,
+        "model": "styledistance",
+        "reused_pilot": true,
+        "valid": true,
+        "row_index": 111
+      }
+    }
+  },
+  "historical_baseline": {
+    "incoming": {
+      "austria": {
+        "n_messages": 3,
+        "record_ids": [
+          "g1-m4",
+          "g1-m14",
+          "g1-m72"
+        ],
+        "features": {
+          "F01": {
+            "count": 6,
+            "opportunity": 78,
+            "value": 0.07692307692307693,
+            "valid": true,
+            "valid_messages": 3,
+            "hit_messages": 3,
+            "missing_reason": null
+          },
+          "F02": {
+            "count": 1,
+            "opportunity": 78,
+            "value": 0.01282051282051282,
+            "valid": true,
+            "valid_messages": 3,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F03": {
+            "count": 2,
+            "opportunity": 78,
+            "value": 0.02564102564102564,
+            "valid": true,
+            "valid_messages": 3,
+            "hit_messages": 2,
+            "missing_reason": null
+          },
+          "F04": {
+            "count": 2,
+            "opportunity": 78,
+            "value": 0.02564102564102564,
+            "valid": true,
+            "valid_messages": 3,
+            "hit_messages": 2,
+            "missing_reason": null
+          },
+          "F05": {
+            "count": 0,
+            "opportunity": 78,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 3,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F06": {
+            "count": 2,
+            "opportunity": 78,
+            "value": 0.02564102564102564,
+            "valid": true,
+            "valid_messages": 3,
+            "hit_messages": 2,
+            "missing_reason": null
+          },
+          "F07": {
+            "count": 0,
+            "opportunity": 0,
+            "value": null,
+            "valid": false,
+            "valid_messages": 0,
+            "hit_messages": 0,
+            "missing_reason": "no_rule_detected_request_candidate"
+          },
+          "F08": {
+            "count": 0,
+            "opportunity": 4,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 3,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F09": {
+            "count": 0,
+            "opportunity": 4,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 3,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F10": {
+            "count": 1,
+            "opportunity": 4,
+            "value": 0.25,
+            "valid": true,
+            "valid_messages": 3,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F11": {
+            "count": 0,
+            "opportunity": 78,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 3,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F12": {
+            "count": 3,
+            "opportunity": 5,
+            "value": 0.6,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 2,
+            "missing_reason": null
+          },
+          "F13": {
+            "count": 0,
+            "opportunity": 4,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 3,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F14": {
+            "count": 1,
+            "opportunity": 4,
+            "value": 0.25,
+            "valid": true,
+            "valid_messages": 3,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F15": {
+            "count": 0,
+            "opportunity": 4,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 3,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F16": {
+            "count": 0,
+            "opportunity": 4,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 3,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F17": {
+            "count": 0,
+            "opportunity": 5,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F18": {
+            "count": 2,
+            "opportunity": 4,
+            "value": 0.5,
+            "valid": true,
+            "valid_messages": 3,
+            "hit_messages": 2,
+            "missing_reason": null
+          }
+        },
+        "uncertainty": "Evidence amounts retained; no calibrated variance or independent-binomial assumption",
+        "shown_ids_note": "Last five IDs only; statistics use the full strictly prior group"
+      },
+      "england": {
+        "n_messages": 7,
+        "record_ids": [
+          "g1-m38",
+          "g1-m54",
+          "g1-m63",
+          "g1-m68",
+          "g1-m109"
+        ],
+        "features": {
+          "F01": {
+            "count": 13,
+            "opportunity": 226,
+            "value": 0.05752212389380531,
+            "valid": true,
+            "valid_messages": 7,
+            "hit_messages": 5,
+            "missing_reason": null
+          },
+          "F02": {
+            "count": 2,
+            "opportunity": 226,
+            "value": 0.008849557522123894,
+            "valid": true,
+            "valid_messages": 7,
+            "hit_messages": 2,
+            "missing_reason": null
+          },
+          "F03": {
+            "count": 6,
+            "opportunity": 226,
+            "value": 0.02654867256637168,
+            "valid": true,
+            "valid_messages": 7,
+            "hit_messages": 2,
+            "missing_reason": null
+          },
+          "F04": {
+            "count": 5,
+            "opportunity": 226,
+            "value": 0.022123893805309734,
+            "valid": true,
+            "valid_messages": 7,
+            "hit_messages": 3,
+            "missing_reason": null
+          },
+          "F05": {
+            "count": 3,
+            "opportunity": 226,
+            "value": 0.01327433628318584,
+            "valid": true,
+            "valid_messages": 7,
+            "hit_messages": 2,
+            "missing_reason": null
+          },
+          "F06": {
+            "count": 0,
+            "opportunity": 226,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 7,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F07": {
+            "count": 0,
+            "opportunity": 2,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F08": {
+            "count": 0,
+            "opportunity": 21,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 7,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F09": {
+            "count": 0,
+            "opportunity": 21,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 7,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F10": {
+            "count": 1,
+            "opportunity": 21,
+            "value": 0.047619047619047616,
+            "valid": true,
+            "valid_messages": 7,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F11": {
+            "count": 1,
+            "opportunity": 226,
+            "value": 0.004424778761061947,
+            "valid": true,
+            "valid_messages": 7,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F12": {
+            "count": 6,
+            "opportunity": 6,
+            "value": 1.0,
+            "valid": true,
+            "valid_messages": 3,
+            "hit_messages": 3,
+            "missing_reason": null
+          },
+          "F13": {
+            "count": 4,
+            "opportunity": 21,
+            "value": 0.19047619047619047,
+            "valid": true,
+            "valid_messages": 7,
+            "hit_messages": 2,
+            "missing_reason": null
+          },
+          "F14": {
+            "count": 2,
+            "opportunity": 21,
+            "value": 0.09523809523809523,
+            "valid": true,
+            "valid_messages": 7,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F15": {
+            "count": 0,
+            "opportunity": 21,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 7,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F16": {
+            "count": 0,
+            "opportunity": 21,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 7,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F17": {
+            "count": 0,
+            "opportunity": 6,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 4,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F18": {
+            "count": 3,
+            "opportunity": 21,
+            "value": 0.14285714285714285,
+            "valid": true,
+            "valid_messages": 7,
+            "hit_messages": 2,
+            "missing_reason": null
+          }
+        },
+        "uncertainty": "Evidence amounts retained; no calibrated variance or independent-binomial assumption",
+        "shown_ids_note": "Last five IDs only; statistics use the full strictly prior group"
+      },
+      "germany": {
+        "n_messages": 3,
+        "record_ids": [
+          "g1-m30",
+          "g1-m41",
+          "g1-m75"
+        ],
+        "features": {
+          "F01": {
+            "count": 4,
+            "opportunity": 44,
+            "value": 0.09090909090909091,
+            "valid": true,
+            "valid_messages": 3,
+            "hit_messages": 2,
+            "missing_reason": null
+          },
+          "F02": {
+            "count": 0,
+            "opportunity": 44,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 3,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F03": {
+            "count": 2,
+            "opportunity": 44,
+            "value": 0.045454545454545456,
+            "valid": true,
+            "valid_messages": 3,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F04": {
+            "count": 3,
+            "opportunity": 44,
+            "value": 0.06818181818181818,
+            "valid": true,
+            "valid_messages": 3,
+            "hit_messages": 2,
+            "missing_reason": null
+          },
+          "F05": {
+            "count": 0,
+            "opportunity": 44,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 3,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F06": {
+            "count": 0,
+            "opportunity": 44,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 3,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F07": {
+            "count": 0,
+            "opportunity": 1,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F08": {
+            "count": 0,
+            "opportunity": 5,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 3,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F09": {
+            "count": 0,
+            "opportunity": 5,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 3,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F10": {
+            "count": 0,
+            "opportunity": 5,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 3,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F11": {
+            "count": 0,
+            "opportunity": 44,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 3,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F12": {
+            "count": 2,
+            "opportunity": 2,
+            "value": 1.0,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F13": {
+            "count": 1,
+            "opportunity": 5,
+            "value": 0.2,
+            "valid": true,
+            "valid_messages": 3,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F14": {
+            "count": 2,
+            "opportunity": 5,
+            "value": 0.4,
+            "valid": true,
+            "valid_messages": 3,
+            "hit_messages": 2,
+            "missing_reason": null
+          },
+          "F15": {
+            "count": 0,
+            "opportunity": 5,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 3,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F16": {
+            "count": 0,
+            "opportunity": 5,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 3,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F17": {
+            "count": 0,
+            "opportunity": 2,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F18": {
+            "count": 0,
+            "opportunity": 5,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 3,
+            "hit_messages": 0,
+            "missing_reason": null
+          }
+        },
+        "uncertainty": "Evidence amounts retained; no calibrated variance or independent-binomial assumption",
+        "shown_ids_note": "Last five IDs only; statistics use the full strictly prior group"
+      },
+      "italy": {
+        "n_messages": 4,
+        "record_ids": [
+          "g1-m84",
+          "g1-m93",
+          "g1-m104",
+          "g1-m105"
+        ],
+        "features": {
+          "F01": {
+            "count": 21,
+            "opportunity": 210,
+            "value": 0.1,
+            "valid": true,
+            "valid_messages": 4,
+            "hit_messages": 4,
+            "missing_reason": null
+          },
+          "F02": {
+            "count": 2,
+            "opportunity": 210,
+            "value": 0.009523809523809525,
+            "valid": true,
+            "valid_messages": 4,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F03": {
+            "count": 9,
+            "opportunity": 210,
+            "value": 0.04285714285714286,
+            "valid": true,
+            "valid_messages": 4,
+            "hit_messages": 3,
+            "missing_reason": null
+          },
+          "F04": {
+            "count": 3,
+            "opportunity": 210,
+            "value": 0.014285714285714285,
+            "valid": true,
+            "valid_messages": 4,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F05": {
+            "count": 1,
+            "opportunity": 210,
+            "value": 0.004761904761904762,
+            "valid": true,
+            "valid_messages": 4,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F06": {
+            "count": 0,
+            "opportunity": 210,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 4,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F07": {
+            "count": 0,
+            "opportunity": 0,
+            "value": null,
+            "valid": false,
+            "valid_messages": 0,
+            "hit_messages": 0,
+            "missing_reason": "no_rule_detected_request_candidate"
+          },
+          "F08": {
+            "count": 0,
+            "opportunity": 15,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 4,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F09": {
+            "count": 1,
+            "opportunity": 15,
+            "value": 0.06666666666666667,
+            "valid": true,
+            "valid_messages": 4,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F10": {
+            "count": 1,
+            "opportunity": 15,
+            "value": 0.06666666666666667,
+            "valid": true,
+            "valid_messages": 4,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F11": {
+            "count": 0,
+            "opportunity": 210,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 4,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F12": {
+            "count": 6,
+            "opportunity": 8,
+            "value": 0.75,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F13": {
+            "count": 1,
+            "opportunity": 15,
+            "value": 0.06666666666666667,
+            "valid": true,
+            "valid_messages": 4,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F14": {
+            "count": 1,
+            "opportunity": 15,
+            "value": 0.06666666666666667,
+            "valid": true,
+            "valid_messages": 4,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F15": {
+            "count": 0,
+            "opportunity": 15,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 4,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F16": {
+            "count": 0,
+            "opportunity": 15,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 4,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F17": {
+            "count": 0,
+            "opportunity": 17,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 4,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F18": {
+            "count": 2,
+            "opportunity": 15,
+            "value": 0.13333333333333333,
+            "valid": true,
+            "valid_messages": 4,
+            "hit_messages": 2,
+            "missing_reason": null
+          }
+        },
+        "uncertainty": "Evidence amounts retained; no calibrated variance or independent-binomial assumption",
+        "shown_ids_note": "Last five IDs only; statistics use the full strictly prior group"
+      },
+      "russia": {
+        "n_messages": 2,
+        "record_ids": [
+          "g1-m12",
+          "g1-m36"
+        ],
+        "features": {
+          "F01": {
+            "count": 1,
+            "opportunity": 61,
+            "value": 0.01639344262295082,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F02": {
+            "count": 1,
+            "opportunity": 61,
+            "value": 0.01639344262295082,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F03": {
+            "count": 2,
+            "opportunity": 61,
+            "value": 0.03278688524590164,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F04": {
+            "count": 1,
+            "opportunity": 61,
+            "value": 0.01639344262295082,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F05": {
+            "count": 2,
+            "opportunity": 61,
+            "value": 0.03278688524590164,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F06": {
+            "count": 0,
+            "opportunity": 61,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F07": {
+            "count": 0,
+            "opportunity": 0,
+            "value": null,
+            "valid": false,
+            "valid_messages": 0,
+            "hit_messages": 0,
+            "missing_reason": "no_rule_detected_request_candidate"
+          },
+          "F08": {
+            "count": 0,
+            "opportunity": 5,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F09": {
+            "count": 1,
+            "opportunity": 5,
+            "value": 0.2,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F10": {
+            "count": 1,
+            "opportunity": 5,
+            "value": 0.2,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F11": {
+            "count": 0,
+            "opportunity": 61,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F12": {
+            "count": 0,
+            "opportunity": 0,
+            "value": null,
+            "valid": false,
+            "valid_messages": 0,
+            "hit_messages": 0,
+            "missing_reason": "no_rule_detected_contraction_opportunity"
+          },
+          "F13": {
+            "count": 0,
+            "opportunity": 5,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F14": {
+            "count": 2,
+            "opportunity": 5,
+            "value": 0.4,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F15": {
+            "count": 0,
+            "opportunity": 5,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F16": {
+            "count": 0,
+            "opportunity": 5,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F17": {
+            "count": 0,
+            "opportunity": 1,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F18": {
+            "count": 1,
+            "opportunity": 5,
+            "value": 0.2,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 1,
+            "missing_reason": null
+          }
+        },
+        "uncertainty": "Evidence amounts retained; no calibrated variance or independent-binomial assumption",
+        "shown_ids_note": "Last five IDs only; statistics use the full strictly prior group"
+      },
+      "turkey": {
+        "n_messages": 1,
+        "record_ids": [
+          "g1-m42"
+        ],
+        "features": {
+          "F01": {
+            "count": 0,
+            "opportunity": 6,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F02": {
+            "count": 0,
+            "opportunity": 6,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F03": {
+            "count": 0,
+            "opportunity": 6,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F04": {
+            "count": 0,
+            "opportunity": 6,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F05": {
+            "count": 0,
+            "opportunity": 6,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F06": {
+            "count": 0,
+            "opportunity": 6,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F07": {
+            "count": 0,
+            "opportunity": 0,
+            "value": null,
+            "valid": false,
+            "valid_messages": 0,
+            "hit_messages": 0,
+            "missing_reason": "no_rule_detected_request_candidate"
+          },
+          "F08": {
+            "count": 0,
+            "opportunity": 1,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F09": {
+            "count": 0,
+            "opportunity": 1,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F10": {
+            "count": 1,
+            "opportunity": 1,
+            "value": 1.0,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F11": {
+            "count": 0,
+            "opportunity": 6,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F12": {
+            "count": 0,
+            "opportunity": 0,
+            "value": null,
+            "valid": false,
+            "valid_messages": 0,
+            "hit_messages": 0,
+            "missing_reason": "no_rule_detected_contraction_opportunity"
+          },
+          "F13": {
+            "count": 0,
+            "opportunity": 1,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F14": {
+            "count": 0,
+            "opportunity": 1,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F15": {
+            "count": 0,
+            "opportunity": 1,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F16": {
+            "count": 0,
+            "opportunity": 1,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F17": {
+            "count": 0,
+            "opportunity": 0,
+            "value": null,
+            "valid": false,
+            "valid_messages": 0,
+            "hit_messages": 0,
+            "missing_reason": "no_first_person_I_opportunity"
+          },
+          "F18": {
+            "count": 0,
+            "opportunity": 1,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 0,
+            "missing_reason": null
+          }
+        },
+        "uncertainty": "Evidence amounts retained; no calibrated variance or independent-binomial assumption",
+        "shown_ids_note": "Last five IDs only; statistics use the full strictly prior group"
+      }
+    },
+    "outgoing": {
+      "austria": {
+        "n_messages": 2,
+        "record_ids": [
+          "g1-m13",
+          "g1-m29"
+        ],
+        "features": {
+          "F01": {
+            "count": 2,
+            "opportunity": 53,
+            "value": 0.03773584905660377,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F02": {
+            "count": 1,
+            "opportunity": 53,
+            "value": 0.018867924528301886,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F03": {
+            "count": 1,
+            "opportunity": 53,
+            "value": 0.018867924528301886,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F04": {
+            "count": 2,
+            "opportunity": 53,
+            "value": 0.03773584905660377,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F05": {
+            "count": 0,
+            "opportunity": 53,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F06": {
+            "count": 0,
+            "opportunity": 53,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F07": {
+            "count": 0,
+            "opportunity": 0,
+            "value": null,
+            "valid": false,
+            "valid_messages": 0,
+            "hit_messages": 0,
+            "missing_reason": "no_rule_detected_request_candidate"
+          },
+          "F08": {
+            "count": 1,
+            "opportunity": 5,
+            "value": 0.2,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F09": {
+            "count": 0,
+            "opportunity": 5,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F10": {
+            "count": 0,
+            "opportunity": 5,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F11": {
+            "count": 0,
+            "opportunity": 53,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F12": {
+            "count": 1,
+            "opportunity": 1,
+            "value": 1.0,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F13": {
+            "count": 2,
+            "opportunity": 5,
+            "value": 0.4,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 2,
+            "missing_reason": null
+          },
+          "F14": {
+            "count": 0,
+            "opportunity": 5,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F15": {
+            "count": 0,
+            "opportunity": 5,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F16": {
+            "count": 0,
+            "opportunity": 5,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F17": {
+            "count": 0,
+            "opportunity": 0,
+            "value": null,
+            "valid": false,
+            "valid_messages": 0,
+            "hit_messages": 0,
+            "missing_reason": "no_first_person_I_opportunity"
+          },
+          "F18": {
+            "count": 2,
+            "opportunity": 5,
+            "value": 0.4,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 1,
+            "missing_reason": null
+          }
+        },
+        "uncertainty": "Evidence amounts retained; no calibrated variance or independent-binomial assumption",
+        "shown_ids_note": "Last five IDs only; statistics use the full strictly prior group"
+      },
+      "england": {
+        "n_messages": 5,
+        "record_ids": [
+          "g1-m25",
+          "g1-m31",
+          "g1-m55",
+          "g1-m58",
+          "g1-m65"
+        ],
+        "features": {
+          "F01": {
+            "count": 6,
+            "opportunity": 212,
+            "value": 0.02830188679245283,
+            "valid": true,
+            "valid_messages": 5,
+            "hit_messages": 3,
+            "missing_reason": null
+          },
+          "F02": {
+            "count": 3,
+            "opportunity": 212,
+            "value": 0.014150943396226415,
+            "valid": true,
+            "valid_messages": 5,
+            "hit_messages": 2,
+            "missing_reason": null
+          },
+          "F03": {
+            "count": 9,
+            "opportunity": 212,
+            "value": 0.04245283018867924,
+            "valid": true,
+            "valid_messages": 5,
+            "hit_messages": 4,
+            "missing_reason": null
+          },
+          "F04": {
+            "count": 4,
+            "opportunity": 212,
+            "value": 0.018867924528301886,
+            "valid": true,
+            "valid_messages": 5,
+            "hit_messages": 2,
+            "missing_reason": null
+          },
+          "F05": {
+            "count": 6,
+            "opportunity": 212,
+            "value": 0.02830188679245283,
+            "valid": true,
+            "valid_messages": 5,
+            "hit_messages": 2,
+            "missing_reason": null
+          },
+          "F06": {
+            "count": 1,
+            "opportunity": 212,
+            "value": 0.0047169811320754715,
+            "valid": true,
+            "valid_messages": 5,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F07": {
+            "count": 0,
+            "opportunity": 0,
+            "value": null,
+            "valid": false,
+            "valid_messages": 0,
+            "hit_messages": 0,
+            "missing_reason": "no_rule_detected_request_candidate"
+          },
+          "F08": {
+            "count": 0,
+            "opportunity": 17,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 5,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F09": {
+            "count": 0,
+            "opportunity": 17,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 5,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F10": {
+            "count": 0,
+            "opportunity": 17,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 5,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F11": {
+            "count": 1,
+            "opportunity": 212,
+            "value": 0.0047169811320754715,
+            "valid": true,
+            "valid_messages": 5,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F12": {
+            "count": 1,
+            "opportunity": 6,
+            "value": 0.16666666666666666,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F13": {
+            "count": 2,
+            "opportunity": 17,
+            "value": 0.11764705882352941,
+            "valid": true,
+            "valid_messages": 5,
+            "hit_messages": 2,
+            "missing_reason": null
+          },
+          "F14": {
+            "count": 1,
+            "opportunity": 17,
+            "value": 0.058823529411764705,
+            "valid": true,
+            "valid_messages": 5,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F15": {
+            "count": 0,
+            "opportunity": 17,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 5,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F16": {
+            "count": 0,
+            "opportunity": 17,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 5,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F17": {
+            "count": 0,
+            "opportunity": 6,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 3,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F18": {
+            "count": 3,
+            "opportunity": 17,
+            "value": 0.17647058823529413,
+            "valid": true,
+            "valid_messages": 5,
+            "hit_messages": 2,
+            "missing_reason": null
+          }
+        },
+        "uncertainty": "Evidence amounts retained; no calibrated variance or independent-binomial assumption",
+        "shown_ids_note": "Last five IDs only; statistics use the full strictly prior group"
+      },
+      "germany": {
+        "n_messages": 4,
+        "record_ids": [
+          "g1-m21",
+          "g1-m33",
+          "g1-m62",
+          "g1-m91"
+        ],
+        "features": {
+          "F01": {
+            "count": 4,
+            "opportunity": 118,
+            "value": 0.03389830508474576,
+            "valid": true,
+            "valid_messages": 4,
+            "hit_messages": 2,
+            "missing_reason": null
+          },
+          "F02": {
+            "count": 1,
+            "opportunity": 118,
+            "value": 0.00847457627118644,
+            "valid": true,
+            "valid_messages": 4,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F03": {
+            "count": 5,
+            "opportunity": 118,
+            "value": 0.0423728813559322,
+            "valid": true,
+            "valid_messages": 4,
+            "hit_messages": 3,
+            "missing_reason": null
+          },
+          "F04": {
+            "count": 0,
+            "opportunity": 118,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 4,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F05": {
+            "count": 1,
+            "opportunity": 118,
+            "value": 0.00847457627118644,
+            "valid": true,
+            "valid_messages": 4,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F06": {
+            "count": 0,
+            "opportunity": 118,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 4,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F07": {
+            "count": 0,
+            "opportunity": 0,
+            "value": null,
+            "valid": false,
+            "valid_messages": 0,
+            "hit_messages": 0,
+            "missing_reason": "no_rule_detected_request_candidate"
+          },
+          "F08": {
+            "count": 0,
+            "opportunity": 9,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 4,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F09": {
+            "count": 0,
+            "opportunity": 9,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 4,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F10": {
+            "count": 0,
+            "opportunity": 9,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 4,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F11": {
+            "count": 0,
+            "opportunity": 118,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 4,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F12": {
+            "count": 1,
+            "opportunity": 1,
+            "value": 1.0,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F13": {
+            "count": 1,
+            "opportunity": 9,
+            "value": 0.1111111111111111,
+            "valid": true,
+            "valid_messages": 4,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F14": {
+            "count": 0,
+            "opportunity": 9,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 4,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F15": {
+            "count": 0,
+            "opportunity": 9,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 4,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F16": {
+            "count": 0,
+            "opportunity": 9,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 4,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F17": {
+            "count": 0,
+            "opportunity": 2,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F18": {
+            "count": 2,
+            "opportunity": 9,
+            "value": 0.2222222222222222,
+            "valid": true,
+            "valid_messages": 4,
+            "hit_messages": 2,
+            "missing_reason": null
+          }
+        },
+        "uncertainty": "Evidence amounts retained; no calibrated variance or independent-binomial assumption",
+        "shown_ids_note": "Last five IDs only; statistics use the full strictly prior group"
+      },
+      "italy": {
+        "n_messages": 2,
+        "record_ids": [
+          "g1-m23",
+          "g1-m90"
+        ],
+        "features": {
+          "F01": {
+            "count": 6,
+            "opportunity": 154,
+            "value": 0.03896103896103896,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F02": {
+            "count": 3,
+            "opportunity": 154,
+            "value": 0.01948051948051948,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F03": {
+            "count": 3,
+            "opportunity": 154,
+            "value": 0.01948051948051948,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 2,
+            "missing_reason": null
+          },
+          "F04": {
+            "count": 3,
+            "opportunity": 154,
+            "value": 0.01948051948051948,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F05": {
+            "count": 4,
+            "opportunity": 154,
+            "value": 0.025974025974025976,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F06": {
+            "count": 0,
+            "opportunity": 154,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F07": {
+            "count": 0,
+            "opportunity": 0,
+            "value": null,
+            "valid": false,
+            "valid_messages": 0,
+            "hit_messages": 0,
+            "missing_reason": "no_rule_detected_request_candidate"
+          },
+          "F08": {
+            "count": 0,
+            "opportunity": 10,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F09": {
+            "count": 0,
+            "opportunity": 10,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F10": {
+            "count": 0,
+            "opportunity": 10,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F11": {
+            "count": 0,
+            "opportunity": 154,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F12": {
+            "count": 3,
+            "opportunity": 6,
+            "value": 0.5,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F13": {
+            "count": 1,
+            "opportunity": 10,
+            "value": 0.1,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F14": {
+            "count": 2,
+            "opportunity": 10,
+            "value": 0.2,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 2,
+            "missing_reason": null
+          },
+          "F15": {
+            "count": 0,
+            "opportunity": 10,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F16": {
+            "count": 0,
+            "opportunity": 10,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F17": {
+            "count": 0,
+            "opportunity": 6,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F18": {
+            "count": 2,
+            "opportunity": 10,
+            "value": 0.2,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 1,
+            "missing_reason": null
+          }
+        },
+        "uncertainty": "Evidence amounts retained; no calibrated variance or independent-binomial assumption",
+        "shown_ids_note": "Last five IDs only; statistics use the full strictly prior group"
+      },
+      "russia": {
+        "n_messages": 2,
+        "record_ids": [
+          "g1-m15",
+          "g1-m40"
+        ],
+        "features": {
+          "F01": {
+            "count": 1,
+            "opportunity": 20,
+            "value": 0.05,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F02": {
+            "count": 0,
+            "opportunity": 20,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F03": {
+            "count": 1,
+            "opportunity": 20,
+            "value": 0.05,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F04": {
+            "count": 0,
+            "opportunity": 20,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F05": {
+            "count": 0,
+            "opportunity": 20,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F06": {
+            "count": 0,
+            "opportunity": 20,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F07": {
+            "count": 0,
+            "opportunity": 0,
+            "value": null,
+            "valid": false,
+            "valid_messages": 0,
+            "hit_messages": 0,
+            "missing_reason": "no_rule_detected_request_candidate"
+          },
+          "F08": {
+            "count": 0,
+            "opportunity": 5,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F09": {
+            "count": 1,
+            "opportunity": 5,
+            "value": 0.2,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F10": {
+            "count": 0,
+            "opportunity": 5,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F11": {
+            "count": 1,
+            "opportunity": 20,
+            "value": 0.05,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F12": {
+            "count": 1,
+            "opportunity": 1,
+            "value": 1.0,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F13": {
+            "count": 1,
+            "opportunity": 5,
+            "value": 0.2,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F14": {
+            "count": 1,
+            "opportunity": 5,
+            "value": 0.2,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F15": {
+            "count": 0,
+            "opportunity": 5,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F16": {
+            "count": 0,
+            "opportunity": 5,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F17": {
+            "count": 0,
+            "opportunity": 1,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F18": {
+            "count": 0,
+            "opportunity": 5,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 2,
+            "hit_messages": 0,
+            "missing_reason": null
+          }
+        },
+        "uncertainty": "Evidence amounts retained; no calibrated variance or independent-binomial assumption",
+        "shown_ids_note": "Last five IDs only; statistics use the full strictly prior group"
+      },
+      "turkey": {
+        "n_messages": 1,
+        "record_ids": [
+          "g1-m26"
+        ],
+        "features": {
+          "F01": {
+            "count": 0,
+            "opportunity": 33,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F02": {
+            "count": 0,
+            "opportunity": 33,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F03": {
+            "count": 4,
+            "opportunity": 33,
+            "value": 0.12121212121212122,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F04": {
+            "count": 0,
+            "opportunity": 33,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F05": {
+            "count": 0,
+            "opportunity": 33,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F06": {
+            "count": 0,
+            "opportunity": 33,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F07": {
+            "count": 0,
+            "opportunity": 0,
+            "value": null,
+            "valid": false,
+            "valid_messages": 0,
+            "hit_messages": 0,
+            "missing_reason": "no_rule_detected_request_candidate"
+          },
+          "F08": {
+            "count": 0,
+            "opportunity": 2,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F09": {
+            "count": 0,
+            "opportunity": 2,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F10": {
+            "count": 0,
+            "opportunity": 2,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F11": {
+            "count": 0,
+            "opportunity": 33,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F12": {
+            "count": 0,
+            "opportunity": 0,
+            "value": null,
+            "valid": false,
+            "valid_messages": 0,
+            "hit_messages": 0,
+            "missing_reason": "no_rule_detected_contraction_opportunity"
+          },
+          "F13": {
+            "count": 1,
+            "opportunity": 2,
+            "value": 0.5,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 1,
+            "missing_reason": null
+          },
+          "F14": {
+            "count": 0,
+            "opportunity": 2,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F15": {
+            "count": 0,
+            "opportunity": 2,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F16": {
+            "count": 0,
+            "opportunity": 2,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 0,
+            "missing_reason": null
+          },
+          "F17": {
+            "count": 0,
+            "opportunity": 0,
+            "value": null,
+            "valid": false,
+            "valid_messages": 0,
+            "hit_messages": 0,
+            "missing_reason": "no_first_person_I_opportunity"
+          },
+          "F18": {
+            "count": 0,
+            "opportunity": 2,
+            "value": 0.0,
+            "valid": true,
+            "valid_messages": 1,
+            "hit_messages": 0,
+            "missing_reason": null
+          }
+        },
+        "uncertainty": "Evidence amounts retained; no calibrated variance or independent-binomial assumption",
+        "shown_ids_note": "Last five IDs only; statistics use the full strictly prior group"
+      }
+    }
+  }
+}

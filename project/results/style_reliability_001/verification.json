@@ -1,0 +1,28 @@
+{
+  "verified_on": "2026-12-01",
+  "checks": {
+    "selection_sources": true,
+    "encoding_sources": true,
+    "analysis_sources": true,
+    "selection_artifacts": true,
+    "analysis_artifacts": true,
+    "5920_unique_records_two_games": true,
+    "cells_partition_records_once": true,
+    "streams_partition_records_once": true,
+    "incoming_outgoing_are_consistent_views": true,
+    "baseline_counts_valid_and_hashed": true,
+    "all_blocks_keep_pair_phase_and_availability": true,
+    "blocks_pool_counts_and_keep_missing": true,
+    "references_match_phase_and_differ_in_sender": true,
+    "expected_k_support": true,
+    "cisr_finite_unit_vectors": true,
+    "cisr_large_cache_ignored_by_git": true,
+    "styledistance_finite_unit_vectors": true,
+    "styledistance_large_cache_ignored_by_git": true,
+    "no_encoder_truncation": true,
+    "all_target_history_cutoffs_strictly_prior": true,
+    "matched_20_cohort_stays_same_size": true
+  },
+  "checker_sha256": "8ecfa745db8dc43432b6b8b64c7ecd409393031b318ec42462b0d8e4e2c23c98",
+  "scope": "Data/measurement consistency only. Full-pilot centering is a descriptive geometry check, not a past-only predictive input or causal adjustment."
+}

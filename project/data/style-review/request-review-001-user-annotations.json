@@ -1,0 +1,21 @@
+{
+  "batch_id": "request-review-001",
+  "annotated_on": "2026-12-01",
+  "reviewer": "project_user",
+  "source": "User reply in the project conversation, after viewing the reviewer packet and before machine predictions were shown.",
+  "raw_reply": "直接 非 间接 非 非 间接 直接 非 间接 非",
+  "annotation_unit": "One judgment per whole target message; request spans and counts were not supplied.",
+  "status": "Original first-pass judgments preserved; not adjudicated gold labels.",
+  "items": [
+    {"review_id": "R01", "message_id": "g12-m555", "raw_label": "直接", "normalized_label": "direct", "request_spans": null, "rationale": null, "confidence": null},
+    {"review_id": "R02", "message_id": "g1-m481", "raw_label": "非", "normalized_label": "not_request", "request_spans": null, "rationale": null, "confidence": null},
+    {"review_id": "R03", "message_id": "g5-m177", "raw_label": "间接", "normalized_label": "indirect", "request_spans": null, "rationale": null, "confidence": null},
+    {"review_id": "R04", "message_id": "g2-m2975", "raw_label": "非", "normalized_label": "not_request", "request_spans": null, "rationale": null, "confidence": null},
+    {"review_id": "R05", "message_id": "g7-m557", "raw_label": "非", "normalized_label": "not_request", "request_spans": null, "rationale": null, "confidence": null},
+    {"review_id": "R06", "message_id": "g10-m119", "raw_label": "间接", "normalized_label": "indirect", "request_spans": null, "rationale": null, "confidence": null},
+    {"review_id": "R07", "message_id": "g4-m2", "raw_label": "直接", "normalized_label": "direct", "request_spans": null, "rationale": null, "confidence": null},
+    {"review_id": "R08", "message_id": "g5-m378", "raw_label": "非", "normalized_label": "not_request", "request_spans": null, "rationale": null, "confidence": null},
+    {"review_id": "R09", "message_id": "g3-m1646", "raw_label": "间接", "normalized_label": "indirect", "request_spans": null, "rationale": null, "confidence": null},
+    {"review_id": "R10", "message_id": "g9-m704", "raw_label": "非", "normalized_label": "not_request", "request_spans": null, "rationale": null, "confidence": null}
+  ]
+}

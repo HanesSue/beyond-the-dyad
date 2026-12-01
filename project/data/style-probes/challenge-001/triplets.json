@@ -1,0 +1,542 @@
+[
+  {
+    "probe_id": "challenge-F01-01",
+    "feature_id": "F01",
+    "target_zh": "第一人称单数形式",
+    "origin": "assistant_constructed_development_material",
+    "texts": {
+      "A": "I will check the northern border.",
+      "B": "We will check the northern border.",
+      "C": "I will review the supply routes."
+    },
+    "review_status": "pending_independent_review",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "semantic_caution": "Manipulation changes agents, propositions, commitment, speech act or logical relations. Retained as broad-style scope, but not evidence of content-independent style separation.",
+    "scope_caution": "C changes ordinary actions/objects, not just country names. Target forms should be checked separately from whole-vector distance; denominators and non-target coordinates can also change."
+  },
+  {
+    "probe_id": "challenge-F01-02",
+    "feature_id": "F01",
+    "target_zh": "第一人称单数形式",
+    "origin": "assistant_constructed_development_material",
+    "texts": {
+      "A": "My units are ready near the coast.",
+      "B": "Our units are ready near the coast.",
+      "C": "My fleets are safe beside the harbor."
+    },
+    "review_status": "pending_independent_review",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "semantic_caution": "Manipulation changes agents, propositions, commitment, speech act or logical relations. Retained as broad-style scope, but not evidence of content-independent style separation.",
+    "scope_caution": "C changes ordinary actions/objects, not just country names. Target forms should be checked separately from whole-vector distance; denominators and non-target coordinates can also change."
+  },
+  {
+    "probe_id": "challenge-F02-01",
+    "feature_id": "F02",
+    "target_zh": "第一人称复数形式",
+    "origin": "assistant_constructed_development_material",
+    "texts": {
+      "A": "We should inspect the western border.",
+      "B": "I should inspect the western border.",
+      "C": "We should review the eastern defense."
+    },
+    "review_status": "pending_independent_review",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "semantic_caution": "Manipulation changes agents, propositions, commitment, speech act or logical relations. Retained as broad-style scope, but not evidence of content-independent style separation.",
+    "scope_caution": "C changes ordinary actions/objects, not just country names. Target forms should be checked separately from whole-vector distance; denominators and non-target coordinates can also change."
+  },
+  {
+    "probe_id": "challenge-F02-02",
+    "feature_id": "F02",
+    "target_zh": "第一人称复数形式",
+    "origin": "assistant_constructed_development_material",
+    "texts": {
+      "A": "Our plan protects the northern route.",
+      "B": "My plan protects the northern route.",
+      "C": "Our fleet guards the western harbor."
+    },
+    "review_status": "pending_independent_review",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "semantic_caution": "Manipulation changes agents, propositions, commitment, speech act or logical relations. Retained as broad-style scope, but not evidence of content-independent style separation.",
+    "scope_caution": "C changes ordinary actions/objects, not just country names. Target forms should be checked separately from whole-vector distance; denominators and non-target coordinates can also change."
+  },
+  {
+    "probe_id": "challenge-F03-01",
+    "feature_id": "F03",
+    "target_zh": "第二人称形式",
+    "origin": "assistant_constructed_development_material",
+    "texts": {
+      "A": "You should review the northern plan.",
+      "B": "They should review the northern plan.",
+      "C": "You should inspect the coastal routes."
+    },
+    "review_status": "pending_independent_review",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "semantic_caution": "Manipulation changes agents, propositions, commitment, speech act or logical relations. Retained as broad-style scope, but not evidence of content-independent style separation.",
+    "scope_caution": "C changes ordinary actions/objects, not just country names. Target forms should be checked separately from whole-vector distance; denominators and non-target coordinates can also change."
+  },
+  {
+    "probe_id": "challenge-F03-02",
+    "feature_id": "F03",
+    "target_zh": "第二人称形式",
+    "origin": "assistant_constructed_development_material",
+    "texts": {
+      "A": "Your units can defend the harbor.",
+      "B": "Their units can defend the harbor.",
+      "C": "Your fleets can protect the convoy."
+    },
+    "review_status": "pending_independent_review",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "semantic_caution": "Manipulation changes agents, propositions, commitment, speech act or logical relations. Retained as broad-style scope, but not evidence of content-independent style separation.",
+    "scope_caution": "C changes ordinary actions/objects, not just country names. Target forms should be checked separately from whole-vector distance; denominators and non-target coordinates can also change."
+  },
+  {
+    "probe_id": "challenge-F04-01",
+    "feature_id": "F04",
+    "target_zh": "否定形式",
+    "origin": "assistant_constructed_development_material",
+    "texts": {
+      "A": "I will support this proposal.",
+      "B": "I will not support this proposal.",
+      "C": "I will defend that position."
+    },
+    "review_status": "pending_independent_review",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "semantic_caution": "Manipulation changes agents, propositions, commitment, speech act or logical relations. Retained as broad-style scope, but not evidence of content-independent style separation.",
+    "scope_caution": "C changes ordinary actions/objects, not just country names. Target forms should be checked separately from whole-vector distance; denominators and non-target coordinates can also change."
+  },
+  {
+    "probe_id": "challenge-F04-02",
+    "feature_id": "F04",
+    "target_zh": "否定形式",
+    "origin": "assistant_constructed_development_material",
+    "texts": {
+      "A": "We should enter the northern region.",
+      "B": "We should never enter the northern region.",
+      "C": "We should inspect the coastal bridge."
+    },
+    "review_status": "pending_independent_review",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "semantic_caution": "Manipulation changes agents, propositions, commitment, speech act or logical relations. Retained as broad-style scope, but not evidence of content-independent style separation.",
+    "scope_caution": "C changes ordinary actions/objects, not just country names. Target forms should be checked separately from whole-vector distance; denominators and non-target coordinates can also change."
+  },
+  {
+    "probe_id": "challenge-F05-01",
+    "feature_id": "F05",
+    "target_zh": "缓和／不确定表达候选",
+    "origin": "assistant_constructed_development_material",
+    "texts": {
+      "A": "Perhaps we should defend the harbor.",
+      "B": "Certainly we should defend the harbor.",
+      "C": "Perhaps we should protect the border."
+    },
+    "review_status": "pending_independent_review",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "semantic_caution": "Manipulation changes agents, propositions, commitment, speech act or logical relations. Retained as broad-style scope, but not evidence of content-independent style separation.",
+    "scope_caution": "C changes ordinary actions/objects, not just country names. Target forms should be checked separately from whole-vector distance; denominators and non-target coordinates can also change."
+  },
+  {
+    "probe_id": "challenge-F05-02",
+    "feature_id": "F05",
+    "target_zh": "缓和／不确定表达候选",
+    "origin": "assistant_constructed_development_material",
+    "texts": {
+      "A": "I think the convoy will arrive.",
+      "B": "The convoy will arrive.",
+      "C": "I think the bridge will hold."
+    },
+    "review_status": "pending_independent_review",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "semantic_caution": "Manipulation changes agents, propositions, commitment, speech act or logical relations. Retained as broad-style scope, but not evidence of content-independent style separation.",
+    "scope_caution": "C changes ordinary actions/objects, not just country names. Target forms should be checked separately from whole-vector distance; denominators and non-target coordinates can also change."
+  },
+  {
+    "probe_id": "challenge-F06-01",
+    "feature_id": "F06",
+    "target_zh": "确定／强调表达候选",
+    "origin": "assistant_constructed_development_material",
+    "texts": {
+      "A": "We will definitely protect the convoy.",
+      "B": "We will possibly protect the convoy.",
+      "C": "We will definitely defend the capital."
+    },
+    "review_status": "pending_independent_review",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "semantic_caution": "Manipulation changes agents, propositions, commitment, speech act or logical relations. Retained as broad-style scope, but not evidence of content-independent style separation.",
+    "scope_caution": "C changes ordinary actions/objects, not just country names. Target forms should be checked separately from whole-vector distance; denominators and non-target coordinates can also change."
+  },
+  {
+    "probe_id": "challenge-F06-02",
+    "feature_id": "F06",
+    "target_zh": "确定／强调表达候选",
+    "origin": "assistant_constructed_development_material",
+    "texts": {
+      "A": "Clearly, the northern route is safe.",
+      "B": "Perhaps the northern route is safe.",
+      "C": "Clearly, the coastal road is open."
+    },
+    "review_status": "pending_independent_review",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "semantic_caution": "Manipulation changes agents, propositions, commitment, speech act or logical relations. Retained as broad-style scope, but not evidence of content-independent style separation.",
+    "scope_caution": "C changes ordinary actions/objects, not just country names. Target forms should be checked separately from whole-vector distance; denominators and non-target coordinates can also change."
+  },
+  {
+    "probe_id": "challenge-F07-01",
+    "feature_id": "F07",
+    "target_zh": "情态疑问与祈使候选形式；不预判用户感受的直接性",
+    "origin": "assistant_constructed_development_material",
+    "texts": {
+      "A": "Could you review the northern plan?",
+      "B": "Please review the northern plan.",
+      "C": "Could you inspect the coastal defenses?"
+    },
+    "review_status": "pending_independent_review",
+    "evaluation_role": "candidate_style_content_comparison",
+    "semantic_caution": "Proposed target change with ordinary-content competition; pragmatic equivalence, non-target effects and naturalness still need independent review.",
+    "scope_caution": "C changes ordinary actions/objects, not just country names. Target forms should be checked separately from whole-vector distance; denominators and non-target coordinates can also change."
+  },
+  {
+    "probe_id": "challenge-F07-02",
+    "feature_id": "F07",
+    "target_zh": "情态疑问与祈使候选形式；不预判用户感受的直接性",
+    "origin": "assistant_constructed_development_material",
+    "texts": {
+      "A": "Would you send the revised orders?",
+      "B": "Send the revised orders, please.",
+      "C": "Would you check the damaged bridge?"
+    },
+    "review_status": "pending_independent_review",
+    "evaluation_role": "candidate_style_content_comparison",
+    "semantic_caution": "Proposed target change with ordinary-content competition; pragmatic equivalence, non-target effects and naturalness still need independent review.",
+    "scope_caution": "C changes ordinary actions/objects, not just country names. Target forms should be checked separately from whole-vector distance; denominators and non-target coordinates can also change."
+  },
+  {
+    "probe_id": "challenge-F08-01",
+    "feature_id": "F08",
+    "target_zh": "please／thanks 等标记",
+    "origin": "assistant_constructed_development_material",
+    "texts": {
+      "A": "Please send the revised plan.",
+      "B": "Send the revised plan.",
+      "C": "Please check the northern road."
+    },
+    "review_status": "pending_independent_review",
+    "evaluation_role": "candidate_style_content_comparison",
+    "semantic_caution": "Proposed target change with ordinary-content competition; pragmatic equivalence, non-target effects and naturalness still need independent review.",
+    "scope_caution": "C changes ordinary actions/objects, not just country names. Target forms should be checked separately from whole-vector distance; denominators and non-target coordinates can also change."
+  },
+  {
+    "probe_id": "challenge-F08-02",
+    "feature_id": "F08",
+    "target_zh": "please／thanks 等标记",
+    "origin": "assistant_constructed_development_material",
+    "texts": {
+      "A": "Thanks, I received your message.",
+      "B": "I received your message.",
+      "C": "Thanks, I reviewed your proposal."
+    },
+    "review_status": "pending_independent_review",
+    "evaluation_role": "candidate_style_content_comparison",
+    "semantic_caution": "Proposed target change with ordinary-content competition; pragmatic equivalence, non-target effects and naturalness still need independent review.",
+    "scope_caution": "C changes ordinary actions/objects, not just country names. Target forms should be checked separately from whole-vector distance; denominators and non-target coordinates can also change."
+  },
+  {
+    "probe_id": "challenge-F09-01",
+    "feature_id": "F09",
+    "target_zh": "表情形式",
+    "origin": "assistant_constructed_development_material",
+    "texts": {
+      "A": "I agree with your plan :)",
+      "B": "I agree with your plan",
+      "C": "I approve of this route :)"
+    },
+    "review_status": "pending_independent_review",
+    "evaluation_role": "candidate_style_content_comparison",
+    "semantic_caution": "Proposed target change with ordinary-content competition; pragmatic equivalence, non-target effects and naturalness still need independent review.",
+    "scope_caution": "C changes ordinary actions/objects, not just country names. Target forms should be checked separately from whole-vector distance; denominators and non-target coordinates can also change."
+  },
+  {
+    "probe_id": "challenge-F09-02",
+    "feature_id": "F09",
+    "target_zh": "表情形式",
+    "origin": "assistant_constructed_development_material",
+    "texts": {
+      "A": "That sounds workable 🙂",
+      "B": "That sounds workable",
+      "C": "This looks promising 🙂"
+    },
+    "review_status": "pending_independent_review",
+    "evaluation_role": "candidate_style_content_comparison",
+    "semantic_caution": "Proposed target change with ordinary-content competition; pragmatic equivalence, non-target effects and naturalness still need independent review.",
+    "scope_caution": "C changes ordinary actions/objects, not just country names. Target forms should be checked separately from whole-vector distance; denominators and non-target coordinates can also change."
+  },
+  {
+    "probe_id": "challenge-F10-01",
+    "feature_id": "F10",
+    "target_zh": "句首话语标记",
+    "origin": "assistant_constructed_development_material",
+    "texts": {
+      "A": "Well, we can review the plan.",
+      "B": "We can review the plan.",
+      "C": "Well, we can inspect the bridge."
+    },
+    "review_status": "pending_independent_review",
+    "evaluation_role": "candidate_style_content_comparison",
+    "semantic_caution": "Proposed target change with ordinary-content competition; pragmatic equivalence, non-target effects and naturalness still need independent review.",
+    "scope_caution": "C changes ordinary actions/objects, not just country names. Target forms should be checked separately from whole-vector distance; denominators and non-target coordinates can also change."
+  },
+  {
+    "probe_id": "challenge-F10-02",
+    "feature_id": "F10",
+    "target_zh": "句首话语标记",
+    "origin": "assistant_constructed_development_material",
+    "texts": {
+      "A": "Anyway, I will check the border.",
+      "B": "I will check the border.",
+      "C": "Anyway, I will review the orders."
+    },
+    "review_status": "pending_independent_review",
+    "evaluation_role": "candidate_style_content_comparison",
+    "semantic_caution": "Proposed target change with ordinary-content competition; pragmatic equivalence, non-target effects and naturalness still need independent review.",
+    "scope_caution": "C changes ordinary actions/objects, not just country names. Target forms should be checked separately from whole-vector distance; denominators and non-target coordinates can also change."
+  },
+  {
+    "probe_id": "challenge-F11-01",
+    "feature_id": "F11",
+    "target_zh": "笑声标记",
+    "origin": "assistant_constructed_development_material",
+    "texts": {
+      "A": "haha, that was an unexpected move.",
+      "B": "that was an unexpected move.",
+      "C": "haha, this was a surprising result."
+    },
+    "review_status": "pending_independent_review",
+    "evaluation_role": "candidate_style_content_comparison",
+    "semantic_caution": "Proposed target change with ordinary-content competition; pragmatic equivalence, non-target effects and naturalness still need independent review.",
+    "scope_caution": "C changes ordinary actions/objects, not just country names. Target forms should be checked separately from whole-vector distance; denominators and non-target coordinates can also change."
+  },
+  {
+    "probe_id": "challenge-F11-02",
+    "feature_id": "F11",
+    "target_zh": "笑声标记",
+    "origin": "assistant_constructed_development_material",
+    "texts": {
+      "A": "lol, we nearly lost the harbor.",
+      "B": "we nearly lost the harbor.",
+      "C": "lol, we almost missed the deadline."
+    },
+    "review_status": "pending_independent_review",
+    "evaluation_role": "candidate_style_content_comparison",
+    "semantic_caution": "Proposed target change with ordinary-content competition; pragmatic equivalence, non-target effects and naturalness still need independent review.",
+    "scope_caution": "C changes ordinary actions/objects, not just country names. Target forms should be checked separately from whole-vector distance; denominators and non-target coordinates can also change."
+  },
+  {
+    "probe_id": "challenge-F12-01",
+    "feature_id": "F12",
+    "target_zh": "缩约形式",
+    "origin": "assistant_constructed_development_material",
+    "texts": {
+      "A": "I don't think the plan is ready.",
+      "B": "I do not think the plan is ready.",
+      "C": "I don't think the route is safe."
+    },
+    "review_status": "pending_independent_review",
+    "evaluation_role": "candidate_style_content_comparison",
+    "semantic_caution": "Proposed target change with ordinary-content competition; pragmatic equivalence, non-target effects and naturalness still need independent review.",
+    "scope_caution": "C changes ordinary actions/objects, not just country names. Target forms should be checked separately from whole-vector distance; denominators and non-target coordinates can also change."
+  },
+  {
+    "probe_id": "challenge-F12-02",
+    "feature_id": "F12",
+    "target_zh": "缩约形式",
+    "origin": "assistant_constructed_development_material",
+    "texts": {
+      "A": "We're reviewing the northern defenses.",
+      "B": "We are reviewing the northern defenses.",
+      "C": "We're checking the coastal patrols."
+    },
+    "review_status": "pending_independent_review",
+    "evaluation_role": "candidate_style_content_comparison",
+    "semantic_caution": "Proposed target change with ordinary-content competition; pragmatic equivalence, non-target effects and naturalness still need independent review.",
+    "scope_caution": "C changes ordinary actions/objects, not just country names. Target forms should be checked separately from whole-vector distance; denominators and non-target coordinates can also change."
+  },
+  {
+    "probe_id": "challenge-F13-01",
+    "feature_id": "F13",
+    "target_zh": "问号形式",
+    "origin": "assistant_constructed_development_material",
+    "texts": {
+      "A": "You will check the route?",
+      "B": "You will check the route.",
+      "C": "You will send the orders?"
+    },
+    "review_status": "pending_independent_review",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "semantic_caution": "Manipulation changes agents, propositions, commitment, speech act or logical relations. Retained as broad-style scope, but not evidence of content-independent style separation.",
+    "scope_caution": "C changes ordinary actions/objects, not just country names. Target forms should be checked separately from whole-vector distance; denominators and non-target coordinates can also change."
+  },
+  {
+    "probe_id": "challenge-F13-02",
+    "feature_id": "F13",
+    "target_zh": "问号形式",
+    "origin": "assistant_constructed_development_material",
+    "texts": {
+      "A": "Those units can reach the harbor?",
+      "B": "Those units can reach the harbor.",
+      "C": "These fleets can cross the channel?"
+    },
+    "review_status": "pending_independent_review",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "semantic_caution": "Manipulation changes agents, propositions, commitment, speech act or logical relations. Retained as broad-style scope, but not evidence of content-independent style separation.",
+    "scope_caution": "C changes ordinary actions/objects, not just country names. Target forms should be checked separately from whole-vector distance; denominators and non-target coordinates can also change."
+  },
+  {
+    "probe_id": "challenge-F14-01",
+    "feature_id": "F14",
+    "target_zh": "感叹号形式",
+    "origin": "assistant_constructed_development_material",
+    "texts": {
+      "A": "The northern border is secure!",
+      "B": "The northern border is secure.",
+      "C": "The coastal route is open!"
+    },
+    "review_status": "pending_independent_review",
+    "evaluation_role": "candidate_style_content_comparison",
+    "semantic_caution": "Proposed target change with ordinary-content competition; pragmatic equivalence, non-target effects and naturalness still need independent review.",
+    "scope_caution": "C changes ordinary actions/objects, not just country names. Target forms should be checked separately from whole-vector distance; denominators and non-target coordinates can also change."
+  },
+  {
+    "probe_id": "challenge-F14-02",
+    "feature_id": "F14",
+    "target_zh": "感叹号形式",
+    "origin": "assistant_constructed_development_material",
+    "texts": {
+      "A": "We finally secured the bridge!",
+      "B": "We finally secured the bridge.",
+      "C": "We nearly captured the harbor!"
+    },
+    "review_status": "pending_independent_review",
+    "evaluation_role": "candidate_style_content_comparison",
+    "semantic_caution": "Proposed target change with ordinary-content competition; pragmatic equivalence, non-target effects and naturalness still need independent review.",
+    "scope_caution": "C changes ordinary actions/objects, not just country names. Target forms should be checked separately from whole-vector distance; denominators and non-target coordinates can also change."
+  },
+  {
+    "probe_id": "challenge-F15-01",
+    "feature_id": "F15",
+    "target_zh": "省略号形式",
+    "origin": "assistant_constructed_development_material",
+    "texts": {
+      "A": "I thought the bridge was safe...",
+      "B": "I thought the bridge was safe.",
+      "C": "I heard the convoy was late..."
+    },
+    "review_status": "pending_independent_review",
+    "evaluation_role": "candidate_style_content_comparison",
+    "semantic_caution": "Proposed target change with ordinary-content competition; pragmatic equivalence, non-target effects and naturalness still need independent review.",
+    "scope_caution": "C changes ordinary actions/objects, not just country names. Target forms should be checked separately from whole-vector distance; denominators and non-target coordinates can also change."
+  },
+  {
+    "probe_id": "challenge-F15-02",
+    "feature_id": "F15",
+    "target_zh": "省略号形式",
+    "origin": "assistant_constructed_development_material",
+    "texts": {
+      "A": "We could revisit that tomorrow…",
+      "B": "We could revisit that tomorrow.",
+      "C": "We could inspect this tonight…"
+    },
+    "review_status": "pending_independent_review",
+    "evaluation_role": "candidate_style_content_comparison",
+    "semantic_caution": "Proposed target change with ordinary-content competition; pragmatic equivalence, non-target effects and naturalness still need independent review.",
+    "scope_caution": "C changes ordinary actions/objects, not just country names. Target forms should be checked separately from whole-vector distance; denominators and non-target coordinates can also change."
+  },
+  {
+    "probe_id": "challenge-F16-01",
+    "feature_id": "F16",
+    "target_zh": "句首大小写",
+    "origin": "assistant_constructed_development_material",
+    "texts": {
+      "A": "please review the revised orders.",
+      "B": "Please review the revised orders.",
+      "C": "please inspect the coastal route."
+    },
+    "review_status": "pending_independent_review",
+    "evaluation_role": "candidate_style_content_comparison",
+    "semantic_caution": "Proposed target change with ordinary-content competition; pragmatic equivalence, non-target effects and naturalness still need independent review.",
+    "scope_caution": "C changes ordinary actions/objects, not just country names. Target forms should be checked separately from whole-vector distance; denominators and non-target coordinates can also change."
+  },
+  {
+    "probe_id": "challenge-F16-02",
+    "feature_id": "F16",
+    "target_zh": "句首大小写",
+    "origin": "assistant_constructed_development_material",
+    "texts": {
+      "A": "we should protect the supply route.",
+      "B": "We should protect the supply route.",
+      "C": "we should inspect the western border."
+    },
+    "review_status": "pending_independent_review",
+    "evaluation_role": "candidate_style_content_comparison",
+    "semantic_caution": "Proposed target change with ordinary-content competition; pragmatic equivalence, non-target effects and naturalness still need independent review.",
+    "scope_caution": "C changes ordinary actions/objects, not just country names. Target forms should be checked separately from whole-vector distance; denominators and non-target coordinates can also change."
+  },
+  {
+    "probe_id": "challenge-F17-01",
+    "feature_id": "F17",
+    "target_zh": "第一人称 i 大小写",
+    "origin": "assistant_constructed_development_material",
+    "texts": {
+      "A": "Well, i can check the route.",
+      "B": "Well, I can check the route.",
+      "C": "Well, i can send the orders."
+    },
+    "review_status": "pending_independent_review",
+    "evaluation_role": "candidate_style_content_comparison",
+    "semantic_caution": "Proposed target change with ordinary-content competition; pragmatic equivalence, non-target effects and naturalness still need independent review.",
+    "scope_caution": "C changes ordinary actions/objects, not just country names. Target forms should be checked separately from whole-vector distance; denominators and non-target coordinates can also change."
+  },
+  {
+    "probe_id": "challenge-F17-02",
+    "feature_id": "F17",
+    "target_zh": "第一人称 i 大小写",
+    "origin": "assistant_constructed_development_material",
+    "texts": {
+      "A": "Perhaps i will review the plan.",
+      "B": "Perhaps I will review the plan.",
+      "C": "Perhaps i will defend the border."
+    },
+    "review_status": "pending_independent_review",
+    "evaluation_role": "candidate_style_content_comparison",
+    "semantic_caution": "Proposed target change with ordinary-content competition; pragmatic equivalence, non-target effects and naturalness still need independent review.",
+    "scope_caution": "C changes ordinary actions/objects, not just country names. Target forms should be checked separately from whole-vector distance; denominators and non-target coordinates can also change."
+  },
+  {
+    "probe_id": "challenge-F18-01",
+    "feature_id": "F18",
+    "target_zh": "条件表达候选；此对照会改变逻辑关系",
+    "origin": "assistant_constructed_development_material",
+    "texts": {
+      "A": "If the road is clear, we can advance.",
+      "B": "The road is clear. We can advance.",
+      "C": "If the bridge is safe, we can proceed."
+    },
+    "review_status": "pending_independent_review",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "semantic_caution": "Manipulation changes agents, propositions, commitment, speech act or logical relations. Retained as broad-style scope, but not evidence of content-independent style separation.",
+    "scope_caution": "C changes ordinary actions/objects, not just country names. Target forms should be checked separately from whole-vector distance; denominators and non-target coordinates can also change."
+  },
+  {
+    "probe_id": "challenge-F18-02",
+    "feature_id": "F18",
+    "target_zh": "条件表达候选；此对照会改变逻辑关系",
+    "origin": "assistant_constructed_development_material",
+    "texts": {
+      "A": "Unless the convoy arrives, we should wait.",
+      "B": "The convoy is late. We should wait.",
+      "C": "Unless the bridge opens, we should stop."
+    },
+    "review_status": "pending_independent_review",
+    "evaluation_role": "target_coordinate_diagnostic",
+    "semantic_caution": "Manipulation changes agents, propositions, commitment, speech act or logical relations. Retained as broad-style scope, but not evidence of content-independent style separation.",
+    "scope_caution": "C changes ordinary actions/objects, not just country names. Target forms should be checked separately from whole-vector distance; denominators and non-target coordinates can also change."
+  }
+]

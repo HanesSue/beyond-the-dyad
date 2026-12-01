@@ -1,0 +1,60 @@
+{
+  "methods": {
+    "politeness_api": [
+      "feature_politeness_==1st_person==",
+      "feature_politeness_==1st_person_pl.==",
+      "feature_politeness_==1st_person_start==",
+      "feature_politeness_==2nd_person==",
+      "feature_politeness_==2nd_person_start==",
+      "feature_politeness_==Apologizing==",
+      "feature_politeness_==Deference==",
+      "feature_politeness_==Direct_question==",
+      "feature_politeness_==Direct_start==",
+      "feature_politeness_==Factuality==",
+      "feature_politeness_==Gratitude==",
+      "feature_politeness_==HASHEDGE==",
+      "feature_politeness_==HASNEGATIVE==",
+      "feature_politeness_==HASPOSITIVE==",
+      "feature_politeness_==Hedges==",
+      "feature_politeness_==INDICATIVE==",
+      "feature_politeness_==Indirect_(btw)==",
+      "feature_politeness_==Indirect_(greeting)==",
+      "feature_politeness_==Please==",
+      "feature_politeness_==Please_start==",
+      "feature_politeness_==SUBJUNCTIVE=="
+    ],
+    "politeness_local": [
+      "Actually",
+      "Adverb.Just",
+      "Affirmation",
+      "Apology",
+      "By.The.Way",
+      "Conj.Start",
+      "Filler",
+      "For.Me",
+      "For.You",
+      "Gratitude",
+      "Greeting",
+      "Hedges",
+      "Indicative",
+      "Please",
+      "Please.Start",
+      "Reassurance",
+      "Subjunctive",
+      "Swearing"
+    ],
+    "coordination_markers": [
+      "article",
+      "auxverb",
+      "conj",
+      "adverb",
+      "ppron",
+      "ipron",
+      "preps",
+      "quant"
+    ]
+  },
+  "measurement": "Binary presence per utterance, not counts or a calibrated politeness score",
+  "aggregation": "Hit messages / number of messages; all-zero vector is observed absence, not missing parser data",
+  "zero_texts": []
+}
