@@ -52,6 +52,8 @@ dist/
 .venv/
 .venv-style-probe/
 .venv-convokit-probe/
+.venv-cognitive/
+.cache/cognitive/
 .cache/style-probe/
 venv/
 env/

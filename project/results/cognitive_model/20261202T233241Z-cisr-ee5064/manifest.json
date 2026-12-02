@@ -1,0 +1,83 @@
+{
+  "study_date": "2026-12-02",
+  "executed_at_utc": "2026-12-02T23:32:42.219892+00:00",
+  "kind": "Exploratory real-human conditional prediction; not a confirmatory causal test",
+  "train_games": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "test_games": [
+    12
+  ],
+  "data": {
+    "release_sha256": "bb40201dacd12f349b0ecea5bbbf951532253a9d7e463773acdf0e65b71115b5",
+    "messages_sha256": "66f7d4f045a4d063a61f4c30f67f789a64a982ce33baace53d12803360e98be7",
+    "vector_sha256": "1dc44218c4ee085b1bde0d6ad7a5e0728cc6b272291daf732d3dd2ba154e70fc",
+    "revision": "d7d0f5ca829316a8f5695e49dfce80b86db5e76c",
+    "representation": "cisr",
+    "total_messages": 17289,
+    "valid_messages": 17289
+  },
+  "python": "3.12.16",
+  "versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.2"
+  },
+  "code_sha256": {
+    "project/experiments/cognitive_model/test_model.py": "85dd4fb9b81d692c2ca0c38b9c492b845d71e5600db66a677180d3afe40d9fd9",
+    "project/experiments/cognitive_model/run.py": "bc2b0690d479999f15b42ea3784b0797069ba0aeae68c54429c2361da209d35a",
+    "project/experiments/cognitive_model/runner.py": "a07eb607795e4a99ebbad4da6a9086b0070a5fc3a047652aa1785d0c15b62c13",
+    "project/experiments/cognitive_model/regression.py": "44ce36f4dd5c3fc1bcb6f7007dabaf5ff21dc1d27e394596bebd869c1ee5be70",
+    "project/experiments/cognitive_model/config.py": "b784c078e030236fca0b8a829e543e0ecbfbf0d55ecca7992b2ce93ce31cff60",
+    "project/experiments/cognitive_model/recovery.py": "c8d45c7409cc289e4b242209ed32dc4faf7d15c28fbe55dd0960d11730b1407a",
+    "project/experiments/cognitive_model/diagnostics.py": "64d1d86d6d4a7568f3b9fdbe5b7b07dc9dee68399958af97ec4b2438855b658f",
+    "project/experiments/cognitive_model/__init__.py": "ab3484f6268dd79a809bb402af917f62ec972d473e8df8a4621c5054227a1a3c",
+    "project/experiments/cognitive_model/execute_notebook.py": "d560f0f1514b619c8403708f03de233e600cf22b8f620409b79250ca3f3e6893",
+    "project/experiments/cognitive_model/replay.py": "778518b08f4750e022aa2aa64e379b2fb3cb8b47064c6fe7733e7e163beede1b",
+    "project/experiments/cognitive_model/validate_workspace.py": "c77b56c8bd870c58742f45db1d1b949a5c51785c4f8b2256e35a13e57ffb62c5",
+    "project/experiments/cognitive_model/build_notebook.py": "237ae8534dc3c9659e62c3d69c477d13c7290e13b3c95b7b3a6b107ca58bc0d9",
+    "project/experiments/cognitive_model/data.py": "099ec6f734d276c67cef1b08382a07b7a61a769599b0a3acb2477e46af6681d8",
+    "project/experiments/cognitive_model/beliefs.py": "72833dc38d998a31383fc26c1386fda0fd7306563825e557568213923b4647ea"
+  },
+  "output_sha256": {
+    "hierarchical-predictions.npz": "9b5e2d63ebdc67c53b0ea7c16f974506fd563d07fd12b126a86014f80f7b539e",
+    "fully_pooled-targets.jsonl": "a3cce9cb4e3342f252d67be99daf7cba2b1d1dd8b9eb2dce84b6f965a472f61f",
+    "trajectory.png": "8253f79fa61b140ef77bb180c17c6707d72923a702161580f9007c7c03bb55ab",
+    "per_game.json": "f0874157f168615b8f55ee691dcb4ffe519838384b268f67d5ca5adccc09e351",
+    "partner_only-search.json": "a667c24b3d0a1d3752f41054ba10f5c66e2b9d441565e66b1c2293d963d7cfa9",
+    "fully_pooled-search.json": "a2b104d58bfd1cfde52b66c51c251a2ca2b1b70cfaf1f122d233da7cd576d7ca",
+    "parameters.json": "a47c08d6b433ad0901ffd4e805c3fc445c7804ec78c73906daf5b0fcc03d4531",
+    "partner_only-predictions.npz": "dda49fd803229e4abbec086cf3fb61d367f30bb881a3a8d7d9a8475ab17fc652",
+    "config.json": "ebde5927c0480dd3480ddb8133382718077fce3009b170e4044e2de78ec1a288",
+    "comparison.png": "5e734ebba204fba1bec4f8cb99056517775033a33beacaa97329a1af5faf3e65",
+    "comparison.json": "3b7005558c6c4a51281f649ed78f6c653bcae7515ee7b6733834fd262efefbad",
+    "hierarchical-targets.jsonl": "a3cce9cb4e3342f252d67be99daf7cba2b1d1dd8b9eb2dce84b6f965a472f61f",
+    "baseline-search.json": "9860aa144f5f9ab3b097cbfd69637ee552cc6b1532940eccdd12b3d14812311a",
+    "hierarchical-search.json": "eb01472a5972f84b6a8784482398cf687a7e9f2fed261f1a535c54ad58d7e897",
+    "partner_only-targets.jsonl": "a3cce9cb4e3342f252d67be99daf7cba2b1d1dd8b9eb2dce84b6f965a472f61f",
+    "transforms.npz": "8229968aa10d4bb19ea1f6198fcce1b8f5aa4cf70ae408174204ea0947cd06a5",
+    "baseline-predictions.npz": "3d66793d69a45b9ebfb769689cea9c41d53bb350caeebae8b21e70becdd3750e",
+    "fully_pooled-predictions.npz": "14c13d748f3cdd1af5c4469af8979c7cd489dfb4829ba3675dffa911962022d0",
+    "baseline-targets.jsonl": "a3cce9cb4e3342f252d67be99daf7cba2b1d1dd8b9eb2dce84b6f965a472f61f"
+  },
+  "likelihood": "Posterior-mean belief readout; isotropic Gaussian observation noise, coefficient posterior integrated per prediction; no forced posterior-sampling of partner belief",
+  "limitations": [
+    "Context is public year/season only, not a full situation/content model",
+    "Hyperparameters selected by training empirical Bayes, not jointly sampled",
+    "Projection/context plug-in uncertainty not propagated",
+    "Shared coefficients and independent coordinate/message residual likelihood are initial assumptions",
+    "Proxy immediate response is not verified reply/read timing",
+    "All corpus games have prior exploratory exposure"
+  ]
+}
