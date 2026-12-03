@@ -8,22 +8,11 @@ dependencies = [
     "pandas>=3.0.5",
     "scikit-learn>=1.9.1",
     "scipy>=1.18.1",
-    "seaborn>=0.13.2",
-    "statsmodels>=0.15.0",
-]
-
-[project.optional-dependencies]
-embed = [
     "sentence-transformers>=6.3.0",
-]
-convokit = [
-    "convokit>=5.0",
-    "en-core-web-sm",
 ]
 
 [dependency-groups]
 dev = [
-    "ipykernel>=7.3.0",
     "pytest>=9.2.0",
 ]
 
@@ -31,13 +20,6 @@ dev = [
 requires = ["uv_build>=0.11.30,<0.12"]
 build-backend = "uv_build"
 
-[tool.uv.build-backend]
-module-root = "project/src"
-
-[tool.uv.sources]
-en-core-web-sm = { url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" }
-
 [tool.pytest.ini_options]
-testpaths = ["project/tests"]
-pythonpath = ["project/experiments"]   # 让测试能导入实验共用的 _shared、_consistency 和 cognitive_model
-markers = ["embed: 需要 embed 可选依赖并下载编码器模型"]
+testpaths = ["tests"]
+markers = ["embed: 下载编码器模型（第一次运行各约 500 MB）"]
