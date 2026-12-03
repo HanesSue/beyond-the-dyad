@@ -7,7 +7,7 @@
 次运行都拟合了的模型。
 
     uv run python scripts/compare_runs.py main placebo_unseen
-    uv run python scripts/compare_runs.py \
+    uv run python scripts/compare_runs.py \\
         placebo_unseen exposure_and_unseen
 
 结果在 ``outputs/model_comparison/``：``runs.csv`` 汇总每次运行的

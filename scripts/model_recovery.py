@@ -2,13 +2,13 @@
 
 消息的先后、收发对象和每人校准期的风格来自真实语料，校准之后的
 风格由真值模型生成，后续历史也用生成值。每次运行把真值模型、
-rho、种子和留出局（即接触结构）交叉组合，每个组合生成一份数据，
-四个模型按真实分析的流程拟合，再比较留出局上的预测。合成结果只
-说明模型能否被识别，不是人类数据的证据。
+rho、重复和留出局（即接触结构）交叉组合，每个组合用自己的种子
+生成一份数据，四个模型按真实分析的流程拟合，再比较留出局上的
+预测。合成结果只说明模型能否被识别，不是人类数据的证据。
 
     uv run python scripts/model_recovery.py --jobs 20
     uv run python scripts/model_recovery.py \\
-        --true-models hierarchical --rho 0.25 --seeds 1 --test-games 3
+        --true-models hierarchical --rho 0.25 --replicates 1
 
 结果在 ``outputs/model_recovery/``：``runs.csv`` 每个组合一行（选中
 的超参数、各模型相对基线的留出增益、胜出的模型），
@@ -58,7 +58,8 @@ def run_one(config: ExperimentConfig, spec: dict) -> dict:
         true_coefficients=spec["coefficients"],
         seed=spec["seed"],
     )
-    key = {k: spec[k] for k in ("true_model", "rho", "seed", "test_game")}
+    names = ("true_model", "rho", "replicate", "test_game", "seed")
+    key = {k: spec[k] for k in names}
     row = key | {"winner": result["held_out_winner"]}
     test = result["comparison"].query("split == 'test'").set_index("model")
     for model, selected in result["selected"].items():
@@ -91,11 +92,17 @@ def main() -> None:
         "--v0", type=float, default=0.1, help="真值 v0（以 r 为单位）"
     )
     parser.add_argument(
-        "--tau2", type=float, default=1.0, help="层级真值的 tau²"
+        "--tau2", type=float, default=1.0, help="层级真值的 tau2"
     )
     parser.add_argument("--noise-sd", type=float, default=0.9)
     parser.add_argument(
-        "--seeds", type=int, default=3, help="每个组合的种子数"
+        "--replicates", type=int, default=3, help="每个设定重复几次"
+    )
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=20261203,
+        help="第一个组合的种子，之后每个组合加 1，噪声互不相同",
     )
     parser.add_argument(
         "--test-games", type=int, nargs="+", default=[3, 7, 12]
@@ -105,8 +112,8 @@ def main() -> None:
 
     config = ExperimentConfig()
     specs = []
-    for model, test_game, seed in product(
-        args.true_models, args.test_games, range(args.seeds)
+    for model, test_game, replicate in product(
+        args.true_models, args.test_games, range(args.replicates)
     ):
         for rho in [None] if model == "baseline" else args.rho:
             coefficients = {"phi": args.phi, "kappa": args.kappa}
@@ -116,7 +123,8 @@ def main() -> None:
                 {
                     "true_model": model,
                     "rho": rho,
-                    "seed": 20261203 + seed,
+                    "replicate": replicate,
+                    "seed": args.seed + len(specs),
                     "test_game": test_game,
                     "v0": args.v0,
                     "tau2": args.tau2 if model == "hierarchical" else 0.0,
@@ -145,7 +153,7 @@ def main() -> None:
     truth = runs["true_model"] + runs["rho"].map(
         lambda r: "" if pd.isna(r) else f" (rho={r:g})"
     )
-    confusion = pd.crosstab(truth, runs["winner"])
+    confusion = pd.crosstab(truth.rename("truth"), runs["winner"])
     write_csv(out / "runs.csv", runs)
     write_csv(out / "coefficients.csv", coefficients)
     confusion.to_csv(out / "confusion.csv", lineterminator="\n")
