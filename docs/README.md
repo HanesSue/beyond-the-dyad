@@ -24,6 +24,7 @@
 | [03 认知模型](03-cognitive-model.zh.md) | 架构、信念更新、产出方程、四个模型、参数与估计、代码与运行 |
 | [04 评估](04-evaluation.zh.md) | 整局留出、评分、对照、模拟、结果解释、风险 |
 | [05 文献综述](05-literature-review.zh.md) | 风格测量、风格嵌入、可控生成和认知适应模型的方法综述 |
+| [06 结果](06-results.zh.md) | 12 折整局留出比较、输入对照（P 没看到的消息）、模型恢复、敏感性检查 |
 | [proposal/](proposal/) | 课程提案，研究问题和预测的正式表述 |
 | [paper/](paper/README.md) | 论文草稿（英文，ACM sigconf） |
 

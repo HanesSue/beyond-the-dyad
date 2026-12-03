@@ -1,6 +1,6 @@
 # 认知模型
 
-本文说明 `src/beyond_the_dyad/cognitive/` 实现的模型：架构、信念更新、产出方程、四个竞争模型、参数与估计，以及代码怎样运行。怎样评价模型和解释结果见[评估](04-evaluation.zh.md)。
+本文说明 `src/beyond_the_dyad/cognitive/` 实现的模型：架构、信念更新、产出方程、四个竞争模型、参数与估计，以及代码怎样运行。怎样评价模型和解释结果见[评估](04-evaluation.zh.md)，现行设置下的结果见[结果](06-results.zh.md)。
 
 ## 1. 模型要解释什么
 
@@ -109,6 +109,8 @@ $$
 
 $b_P$ 是 P 最早 10 条有效发言的平均风格；$v_0$ 是初始的共享不确定性；$\tau^2$ 是伙伴差异；$r$ 是单条消息的输入噪声。$b_P$ 可能已经含有早期的适应，不能称为从未受影响的固有风格。用本人风格作为共享先验的中心，也是需要做敏感性检查的初始化假设。
 
+产出只读后验均值，而后验均值只依赖 $v_0/r$ 和 $\tau^2/r$：三者同乘一个常数，$m_g$、$m_j$ 不变（`tests/test_cognitive_model.py` 检查）。所以 $r$ 固定为 1，作为 $v_0$ 与 $\tau^2$ 的单位；$v_0$ 与 $\tau^2$ 决定信念随输入变化的快慢，由训练局的边际似然选取（第 9、10 节）。$r/v_0$ 可以读作“共享预期相当于多少条消息的先验分量”。
+
 ### 6.1 每次收信只追加两项统计
 
 P 为每个来源 $j$ 维护
@@ -192,9 +194,27 @@ $$
 
 基线允许即时回应，所以称为“无长期输入适应的基线”，不能说成完全不受输入影响。
 
-伙伴独立模型使用与层级模型相匹配的边际先验方差 $v_0+\tau^2$。它搜索得到的 $\tau^2$ 只是独立先验宽度的标签，**不是共享程度的参数**。
+伙伴独立模型里每个来源的先验是 $\mathcal N(b_P,v_0I)$，各来源互不影响。层级模型里伙伴的边际先验方差是 $v_0+\tau^2$；来源之间不共享时只有这个和起作用，所以伙伴独立模型不读 $\tau^2$，只在 $v_0$ 的网格上搜索。选出的值是独立先验的宽度，**不是共享程度的参数**。完全汇聚只有 $v_0$；层级模型同时搜索 $v_0$ 和 $\tau^2$，$\tau^2=0$ 时与完全汇聚相同。
 
 所有模型在相同的目标上评分，使用相同的个人校准和输入／输出环境口径。
+
+### 8.1 安慰剂：P 没看到的消息
+
+`belief_input` 设为 `unseen` 时（`configs/placebo_unseen.json`），信念不再由 P 收到的消息更新，而由同一局里 P 既不是发信人也不是收信人的私信更新，来源仍按发信人记。即时回应、本人历史、校准和评分目标都不变，超参数照样在训练局上重新选取。
+
+这样做是因为信念的先验以 $b_P$ 为中心：任何来源的输入都会把共享预期从 $b_P$ 拉向“大家一般怎么写”。$b_P$ 只由 10 条消息估计，带有误差；P 之后的表达本来就会向总体回归，局势和话题的共同变化也会让所有人的风格一起漂移。这些都不需要 P 读过任何消息。安慰剂输入同样会产生这类漂移，所以**只有真实收信比安慰剂预测得更好的部分，才能归到接触上**。比较两者用 `scripts/compare_runs.py`（第 12 节）。
+
+`belief_input` 设为 `both` 时（`configs/exposure_and_unseen.json`），两条输入各自形成一套信念：收到的消息给出 $d$，系数 $\rho$；P 没看到的消息给出 $d^{\text{unseen}}$，系数 $\rho_{\text{unseen}}$，先验同为 $\mathcal N(0,0.5^2)$。两套信念的 $v_0$ 分别在网格上选（`v0` 与 `v0_unseen`）。产出方程变为
+
+$$
+\widehat z_{P\to B,t}=\widehat E_t+b_P+\phi\,(h_{P,t}-b_P)+\kappa\,e_{PB,t}+\rho\,d_{PB,t}+\rho_{\text{unseen}}\,d^{\text{unseen}}_{PB,t}.
+$$
+
+它与安慰剂运行的增益之差，就是收到的消息在共同漂移之外多提供的预测信息。这个设置不含层级模型：两条输入各配一个 $\tau^2$，网格要大一个数量级，设置检查会拒绝。
+
+### 8.2 方向检查
+
+把留出目标相对伙伴独立模型预测的残差，投影到“其他来源的平均输入 − $b_P$”的方向上（跨源），以及“当前对象的平均输入 − $b_P$”的方向上（同源），逐局平均（`diagnostics.direction_check`）。正值表示 P 的产出比伙伴独立模型预计的更偏向这些输入。回归均值同样会让投影偏正，所以方向检查要和安慰剂运行的同一结果对照着读。
 
 ## 9. 参数与设置
 
@@ -206,18 +226,20 @@ $$
 | $W$、$S$ | 累计 | 同上 | — |
 | $C$ | 正态先验 SD 1，回归噪声 SD 1 | 只用训练局拟合，之后固定 | `include_environment`、`environment_features`、`environment_prior_sd`、`environment_noise_sd` |
 | $\phi$、$\kappa$、$\rho$ | 各 $\mathcal N(0,0.5^2)$ | 由训练局产出约束的解析正态后验 | `phi_prior_mean`、`phi_prior_sd` 等；`include_self_history`、`include_echo` 在四个模型中一起去掉 $\phi$ 或 $\kappa$，用作消融 |
-| $\tau^2$ | 网格 0、0.1、1、10 | 训练边际似然最大的网格点 | `tau2_grid` |
-| $\sigma_{\text{out}}$ | 网格 0.5、1、1.5 | 与 $\tau^2$ 一起在训练网格上选 | `output_noise_sd_grid` |
-| $v_0$ | 1 | 固定 | `shared_prior_variance` |
-| $r$ | 1 | 固定；不是文本长度或分半距离的函数 | `input_noise_variance` |
+| $\tau^2$ | 网格 0 与 0.001–1000 | 与 $v_0$ 一起，取训练边际似然最大的网格点 | `tau2_grid` |
+| $v_0$ | 网格 0.001–10（9 个对数等距值） | 同上；基线不用，伙伴独立只搜索 $v_0$ | `shared_prior_variance_grid` |
+| $\sigma_{\text{out}}$ | — | 每个网格点上取训练边际似然最大的值（连续搜索） | — |
+| $r$ | 1 | 固定，是 $v_0$ 与 $\tau^2$ 的单位；不是文本长度或分半距离的函数 | `input_noise_variance` |
+| 信念的输入 | 收到的消息 | 安慰剂改为 P 没看到的消息，或两者各成一套信念（第 8.1 节） | `belief_input`：`received`、`unseen` 或 `both` |
+| $\rho_{\text{unseen}}$ | $\mathcal N(0,0.5^2)$ | 只在 `both` 时出现，与 $\phi$、$\kappa$、$\rho$ 一起估计 | `rho_unseen_prior_mean`、`rho_unseen_prior_sd` |
 | $\omega$ | 1 | 结构选择，不拟合 | `readout_partner_weight` |
 | $K$ | 8 | 手动设置；投影只用训练局拟合 | `n_components` |
 | 表示 | CISR | — | `representation`：`cisr` 或 `styledistance` |
 | $\rho$ 的参照 | 校准结束时的后验 | — | `adaptation_reference` |
 
-- **标准差与方差。** `output_noise_sd_grid`、`environment_prior_sd`、`environment_noise_sd` 和各系数的 `*_prior_sd` 填标准差；`tau2_grid`、`shared_prior_variance`、`input_noise_variance` 填方差。标准差 4 相当于方差 16。
-- $v_0$ 和 $r$ 一次只改一项，不要同时放开。
-- 选中了 $\tau^2$ 网格的边界时，扩大网格再看。
+- **标准差与方差。** `environment_prior_sd`、`environment_noise_sd` 和各系数的 `*_prior_sd` 填标准差；`tau2_grid`、`shared_prior_variance_grid`、`input_noise_variance` 填方差。标准差 4 相当于方差 16。
+- 只有 $v_0/r$ 和 $\tau^2/r$ 起作用，所以不要同时放开 $r$。
+- 选中的值落在网格端点时（$\tau^2=0$ 是自然下界，不算），`parameters.json` 的 `at_grid_edge` 会标出来，脚本也会打印；这时扩大网格再看。
 - 换表示或维数（例如 $K$ = 4、8、16 分别重跑）后，只比较各自相对基线的改善。
 - 每人或每个坐标一个 $\rho$ 尚未实现。
 - `models` 可以只比部分模型，正式比较保留四个。
@@ -227,11 +249,13 @@ $$
 
 **内部学习。** 给定参数和 P 截至当前真实收到的消息，$W$、$S$ 和两层后验按规则更新。不能为了预测某条发言，把那一刻的 $\theta$ 调到目标附近。
 
-**研究者拟合。** 对训练局上每组 $\tau^2$、$\sigma_{\text{out}}$ 候选，按真实顺序生成设计矩阵，用真实的后续产出估计 $\phi$、$\kappa$、$\rho$。正态先验和高斯似然共轭，系数后验和训练边际似然都有解析解；选训练边际似然最大的网格点。
+**研究者拟合。** 对训练局上每组 $(v_0,\tau^2)$ 候选，按真实顺序生成设计矩阵，用真实的后续产出估计 $\phi$、$\kappa$、$\rho$。正态先验和高斯似然共轭，给定 $\sigma_{\text{out}}$ 时系数后验和训练边际似然都有解析解；$\sigma_{\text{out}}$ 取边际似然最大的值（在对数尺度上做有界的一维搜索），再选边际似然最大的网格点。
 
-这是**有限网格上的经验贝叶斯加条件解析后验**，没有用 MCMC，也不是对全部层次参数的联合贝叶斯推断。留出局不用于选网格、拟合 PCA 或群体参数。
+这是**经验贝叶斯加条件解析后验**：$v_0$、$\tau^2$ 在有限网格上选，$\sigma_{\text{out}}$ 连续选，没有用 MCMC，也不是对全部层次参数的联合贝叶斯推断。留出局不用于选超参数、拟合 PCA 或群体参数。
 
-一个 $\rho$ 跨人、跨坐标共享；噪声按独立同分布处理。连续消息的残差可能相关，区间因此可能偏窄。95% 区间是以选中的 $\tau^2$ 和噪声为条件的区间，不是按局聚类的总体显著性检验。
+输出噪声不能用粗网格。残差的标准差约 0.92，若固定为 1，每条消息 8 个坐标的对数分数约损失 0.02，与模型之间的差距同一量级。$v_0$ 也一样：先验方差不能小于 1 时，信念对每条输入都反应过快，伙伴独立模型的训练边际似然在能取到的最窄先验处仍在上升，比较会偏向其他模型。所以 $v_0$ 要和 $\tau^2$ 一样在宽网格上选，并检查是否落在端点。
+
+一个 $\rho$ 跨人、跨坐标共享；噪声按独立同分布处理。连续消息的残差可能相关，区间因此可能偏窄。系数的 95% 区间是以选中的超参数和噪声为条件的区间，不是按局聚类的总体检验；模型之间的比较以局为单位计算不确定性，见[评估](04-evaluation.zh.md)第 2 节。
 
 ## 11. 一个手算的例子
 
@@ -254,17 +278,20 @@ P 收到 A 的一条坐标为 1 的消息。两层后验为：$g=1/3$，A 为 $2
 ```sh
 uv run python scripts/model_comparison.py                  # 第 1–11 局拟合，第 12 局留出
 uv run python scripts/model_comparison.py --test-games 3
-uv run python scripts/model_comparison.py --config settings.json
-uv run python scripts/model_comparison.py --all-folds      # 12 局轮流留出
-uv run python scripts/model_recovery.py                    # 已知机制生成数据，检查能否找回
+uv run python scripts/model_comparison.py --all-folds --jobs 12
+uv run python scripts/model_comparison.py --all-folds --jobs 12 --config configs/placebo_unseen.json
+uv run python scripts/compare_runs.py main placebo_unseen  # 两次运行的增益之差，按局配对
+uv run python scripts/model_recovery.py --jobs 20          # 已知机制生成数据，检查能否找回
 uv run pytest tests/test_cognitive_model.py
 ```
 
-第一次运行会下载编码器并编码全部消息，之后读 `.cache/embeddings/` 的缓存，一折十几秒。`--config` 的 JSON 只写要改的设置，例如：
+第一次运行会下载编码器并编码全部消息，之后读 `.cache/embeddings/` 的缓存。大部分时间花在层级模型 9 × 12 组超参数候选的回放上；`--jobs` 让各折并行，24 线程的机器上 12 折约 4 分钟。`--config` 的 JSON 只写要改的设置，例如 `configs/styledistance.json`：
 
 ```json
-{"representation": "styledistance", "tau2_grid": [0, 0.1, 1, 10, 100]}
+{"representation": "styledistance"}
 ```
+
+`configs/` 里的设置：`placebo_unseen` 与 `exposure_and_unseen` 是第 8.1 节的对照；`styledistance`、`k4`、`k16`、`window5`、`window20`、`calibration5`、`calibration20`、`personal_baseline_reference` 各改一项，做敏感性检查。
 
 ### 12.2 流程
 
@@ -272,8 +299,9 @@ uv run pytest tests/test_cognitive_model.py
 2. `data.prepare_fold`：在训练局上拟合 PCA、坐标尺度和公共阶段映射；残差 = 投影后的风格 − 环境分量。
 3. `replay.replay`：按局内顺序回放。先用发言前的历史建立预测输入，再揭晓目标，更新发送者的本人历史和接收者的收信统计。
 4. `regression`：$\phi$、$\kappa$、$\rho$ 的解析高斯后验、训练边际似然和后验预测。
-5. `fitting.fit_model`：在 $\tau^2$ × 输出噪声的网格上按训练边际似然选参数并固定。
+5. `fitting.fit_model`：对 `belief_grid` 列出的每组超参数回放一次，输出噪声连续选取，取训练边际似然最大的一组并固定。
 6. `fitting.compare`：在相同的留出目标上算对数分数、RMSE 和相对基线的分差，先逐局汇总，再对各局等权平均。
+7. `fitting.paired_by_game`：12 折汇总后，两个模型逐局分差的均值、标准误、区间和符号翻转检验（`game_level_test`）。
 
 每人最早 `calibration_messages` 条有效发言只用来估计 $b$，不评分，所以评分目标少于消息数。
 
@@ -284,31 +312,41 @@ uv run pytest tests/test_cognitive_model.py
 | `config.py` | `ExperimentConfig`：全部设置和合法性检查 | 默认值、新设置 |
 | `data.py` | `load_observations`、`public_context`、`prepare_fold` | 数据接入、公共阶段变量、训练局变换 |
 | `beliefs.py` | `moments`、`readout`：共享层与伙伴层的后验，产出时读哪一层 | 学习结构、读取规则 |
-| `replay.py` | `Person`、`Trials`、`replay` | 收信累计、本人历史、校准、即时回应、事件顺序 |
-| `regression.py` | `fit_coefficients`、`predict` | 系数先验、产出似然、后验预测 |
-| `fitting.py` | `fit_model`、`compare`、`run_fold` | 网格选择、模型比较 |
+| `replay.py` | `Person`、`Stream`、`Trials`、`replay` | 收信累计、信念的输入、本人历史、校准、即时回应、事件顺序 |
+| `regression.py` | `fit_coefficients`、`predict` | 系数先验、产出似然、输出噪声的选取、后验预测 |
+| `fitting.py` | `belief_grid`、`fit_model`、`compare`、`game_level_test`、`paired_by_game`、`run_fold` | 超参数网格、模型比较、按局的不确定性 |
 | `recovery.py` | `recovery_check` | 合成数据的生成与再拟合 |
-| `diagnostics.py` | 单条预测的逐项分解、比较图、轨迹图 | 检查和画图 |
+| `diagnostics.py` | 单条预测的逐项分解、方向检查、比较图、轨迹图 | 检查和画图 |
 
-入口脚本 `scripts/model_comparison.py`、`scripts/model_recovery.py` 只管命令行参数和写结果。
+入口脚本 `scripts/model_comparison.py`、`scripts/compare_runs.py`、`scripts/model_recovery.py` 只管命令行参数和写结果。
 
 ### 12.4 输出
 
-`model_comparison.py` 每一折写到 `outputs/model_comparison/heldout-<局>/`：
+`model_comparison.py` 的结果在 `outputs/model_comparison/<名称>/`，名称取设置文件名，没有设置文件时为 `main`。每一折写到其中的 `heldout-<局>/`：
 
 | 文件 | 内容 |
 | --- | --- |
 | `config.json` | 本次的全部设置 |
 | `comparison.csv` | 各模型在训练局、留出局上的逐局平均：对数分数、每坐标对数分数、RMSE、相对基线的分差 |
 | `per_game.csv` | 逐局结果；`delta_with_other_partner_history` 只看发言前收到过其他来源消息的目标 |
-| `parameters.json` | 各模型选中的 $\tau^2$ 与输出噪声，系数后验（均值、标准差、95% 区间、为正的概率）和协方差，网格上的全部候选 |
+| `parameters.json` | 各模型选中的超参数、输出噪声和训练边际似然，落在网格端点的超参数，系数后验（均值、标准差、95% 区间、为正的概率）和协方差，网格上的全部候选 |
 | `targets.csv` | 每个评分目标：消息 ID、收发双方、发言前的收信数与发信数、其中来自当前对象和其他来源的收信数、即时回应标记、属于训练局还是留出局、各模型的对数分数 |
-| `example.json` | 层级模型的一条留出预测的逐项分解：第一条发言前收到至少 20 条消息、其中有来自其他来源的留出目标 |
-| `predictions-<模型>.npz` | `rows`（消息表行号）、预测与实际坐标、预测标准差、设计矩阵、个人基线、内部状态（共享层均值、伙伴均值与方差、校准参照、本人近期均值） |
+| `example.json` | 层级模型（没有时用最后一个模型）的一条留出预测的逐项分解：第一条发言前收到至少 20 条消息、其中有来自其他来源的留出目标 |
+| `predictions-<模型>.npz` | `rows`（消息表行号）、预测与实际坐标、预测标准差、设计矩阵、个人基线、内部状态（共享层均值、伙伴均值与方差、校准参照、本人近期均值、来自当前对象和其他来源的平均输入） |
 | `transforms.npz` | PCA、坐标尺度、环境映射 |
-| `comparison.png`、`trajectory.png` | 留出局上相对基线的增益；留出目标最多的那个人在 PC1 上的轨迹 |
+| `comparison.png`、`trajectory.png` | 留出局上相对基线的增益；同一模型下留出目标最多的那个人在 PC1 上的轨迹 |
 
-`--all-folds` 另写 `outputs/model_comparison/leave_one_game_out.csv`。`model_recovery.py` 写到 `outputs/model_recovery/`。
+各折汇总写在 `outputs/model_comparison/<名称>/`：
+
+| 文件 | 内容 |
+| --- | --- |
+| `leave_one_game_out.csv` | 每折留出局的逐局结果 |
+| `summary.csv` | 各模型在留出局上的逐局平均 |
+| `selections.csv` | 每折每个模型选中的超参数、输出噪声、系数后验均值、是否落在网格端点 |
+| `contrasts.csv` | 模型两两之间的按局配对比较，分全部目标和有其他来源历史的目标 |
+| `directions_per_game.csv`、`directions.csv` | 方向检查（第 8.2 节）的逐局平均投影，及其按局检验 |
+
+`compare_runs.py` 写 `outputs/model_comparison/runs.csv`（各次运行的 `contrasts.csv` 合在一起）和 `versus_<参照>.csv`（同一模型相对基线的增益，在两次运行之间的按局差）。`model_recovery.py` 写到 `outputs/model_recovery/`，文件见第 13 节。
 
 对数分数越高越好。相对基线的分差为正，说明比基线预测得好；它不是模仿的概率，也不是因果效应。
 
@@ -330,13 +368,27 @@ uv run pytest tests/test_cognitive_model.py
 | 改动 | 从哪一步重跑 |
 | --- | --- |
 | 图 | 只重画 |
-| 系数先验、$\tau^2$ 或噪声网格 | `fit_model`；同一折的 `prepare_fold` 结果可以复用 |
+| 系数先验 | `fit_model`；同一折的 `prepare_fold` 结果可以复用 |
+| $v_0$ 或 $\tau^2$ 网格 | `fit_model`，每个候选要重新回放 |
 | 校准、窗口、回应、读取、$\rho$ 的参照 | `replay` 起 |
 | 表示、维数、训练局或留出局、环境变量 | `prepare_fold` 起 |
 | 学习规则或产出似然 | 另加测试，再跑 `model_recovery.py` |
 
 ## 13. 测试与恢复
 
-`tests/test_cognitive_model.py` 检查：手算的后验、$\tau^2=0$ 与完全共享等价、目标发言不提前进入预测输入、P 看不到的私信不改变 P 的状态、即时回应的门控、留出数据不改变训练局的变换、解析密度与直接的高斯计算一致、闭环生成后重建的历史一致、设置能从 JSON 读入。
+`tests/test_cognitive_model.py` 检查：
 
-`model_recovery.py` 用已知的模型生成后续风格，检查拟合能否找回系数和机制。消息顺序和每人校准期的风格来自语料，之后的风格是合成的，结果不是人类数据的证据。默认真值是层级模型、$\tau^2=1$、输出噪声 SD 1、$\phi/\kappa/\rho=0.30/0.15/0.25$，投影 4 维，用第 1、2 局拟合、第 3 局评分；一组真值、一个种子的结果不代表一般情况。
+- 手算的后验；$\tau^2=0$ 与完全共享等价；后验均值只依赖 $v_0/r$ 和 $\tau^2/r$。
+- 目标发言不提前进入预测输入；P 看不到的私信不改变 P 的状态；安慰剂的信念只由 P 没看到的消息更新；`both` 时两套信念各自只由自己的输入更新；方向检查所用的平均输入按来源分开。
+- 即时回应的门控；留出数据不改变训练局的变换。
+- 系数的解析密度与直接的高斯计算一致；选出的输出噪声使边际似然最大；超参数网格只含起作用的超参数。
+- 闭环生成后重建的历史一致；按局配对的比较以局为单位；设置能从 JSON 读入；一折能在合成消息上完整运行。
+
+`model_recovery.py` 用已知的模型生成后续风格，检查拟合能否找回系数和机制。消息顺序和每人校准期的风格来自语料，之后的风格是合成的，结果不是人类数据的证据。默认把四个真值模型、$\rho$ = 0.1 与 0.25（基线没有 $\rho$）、3 次重复和 3 个留出局（第 3、7、12 局，接触结构不同）交叉，共 63 个组合，每个组合用自己的种子生成噪声；其他真值固定为 $\phi/\kappa=0.30/0.15$、$v_0=0.1$、层级模型 $\tau^2=1$、输出噪声 SD 0.9，$K=8$，其余 11 局拟合。每个组合按真实分析的流程选超参数、拟合四个模型、在留出局上比较。
+
+| 文件 | 内容 |
+| --- | --- |
+| `runs.csv` | 每个组合一行：真值、各模型选中的超参数与输出噪声、相对基线的留出增益、胜出的模型 |
+| `coefficients.csv` | 在真实超参数和噪声下的系数估计、误差、95% 区间是否覆盖真值 |
+| `confusion.csv` | 真值模型与留出局上胜出模型的交叉表 |
+| `summary.json` | 设置与命令行参数 |

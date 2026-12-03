@@ -66,4 +66,4 @@ uv run python scripts/compare_runs.py main placebo_unseen # 比较两次运行�
 uv run python scripts/model_recovery.py                   # 用已知机制生成的数据检查模型能否被找回
 ```
 
-模型和各项设置见 [docs/03-cognitive-model.zh.md](docs/03-cognitive-model.zh.md)。18 项特征和收发历史的全语料结果由 `tests/` 用哈希锁定，两种向量用一组参考向量检查（余弦相似度须大于 0.9999）。
+模型和各项设置见 [docs/03-cognitive-model.zh.md](docs/03-cognitive-model.zh.md)，现行设置下的结果见 [docs/06-results.zh.md](docs/06-results.zh.md)。18 项特征和收发历史的全语料结果由 `tests/` 用哈希锁定，两种向量用一组参考向量检查（余弦相似度须大于 0.9999）。
