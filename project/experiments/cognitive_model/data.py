@@ -6,7 +6,8 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+import hashlib
 
 import numpy as np
 import pandas as pd
@@ -23,6 +24,7 @@ class Observations:
     messages: pd.DataFrame      # Processor().load() 的消息表，按局和局内顺序排列
     vectors: np.ndarray         # (n, 768)，行与 messages 对应
     valid: np.ndarray           # 向量可用的消息；不可用的消息仍保留在事件顺序里
+    provenance: dict = field(default_factory=dict)
 
     @property
     def games(self) -> list[int]:
@@ -30,9 +32,13 @@ class Observations:
 
 
 def load_observations(representation: str) -> Observations:
-    messages = Processor().load()
+    processor = Processor()
+    messages = processor.load()
     vectors = embeddings.encode_messages(messages, representation).astype(np.float64)
-    return Observations(messages, vectors, np.isfinite(vectors).all(axis=1))
+    status = embeddings.cached_metadata(messages, representation)
+    raw = {f"{split}.jsonl": hashlib.sha256((processor.data_dir / f"{split}.jsonl").read_bytes()).hexdigest()
+           for split in ("train", "validation", "test")}
+    return Observations(messages, vectors, status["valid"], status["provenance"] | {"raw_sha256": raw})
 
 
 def public_context(messages: pd.DataFrame, config: ExperimentConfig) -> np.ndarray:

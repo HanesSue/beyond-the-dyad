@@ -16,7 +16,14 @@ uv run python project/experiments/model_recovery.py                    # 已知�
 uv run pytest project/tests/test_cognitive_model.py
 ```
 
-第一次运行要编码全部消息，之后直接读 `.cache/embeddings/` 的缓存，一折十几秒。`--config` 的 JSON 只写要改的设置，例如：
+若有前序版本的Git历史，可先恢复已核查的向量，避免重新编码或下载模型：
+
+```sh
+uv sync
+uv run python project/scripts/restore_legacy_artifacts.py
+```
+
+恢复会核对原文、身份、编码器版本、发布哈希及截断状态，导入`.cache/embeddings/`。匹配缓存存在时，认知模型不需要embed依赖。只有没有历史资产、或要编码新文本时，才需`uv sync --extra embed`。`--config` 的 JSON 只写要改的设置，例如：
 
 ```json
 {"representation": "styledistance", "tau2_grid": [0, 0.1, 1, 10, 100]}
@@ -97,7 +104,7 @@ fitting.compare          留出目标的对数分数、RMSE 和相对基线的�
 
 ## 输出
 
-`model_comparison.py` 每一折写到 `project/outputs/model_comparison/heldout-<局>/`：
+`model_comparison.py` 每次新建运行目录，每折写到 `project/outputs/model_comparison/<运行ID>/heldout-<局>/`。`save_fold`拒绝覆盖非空目录：
 
 | 文件 | 内容 |
 | --- | --- |
@@ -109,7 +116,37 @@ fitting.compare          留出目标的对数分数、RMSE 和相对基线的�
 | `predictions-<模型>.npz` | `rows`（消息表行号）、预测与实际坐标、预测标准差、设计矩阵、个人基线、内部状态（共享层均值、伙伴均值与方差、校准参照、本人近期均值） |
 | `transforms.npz` | PCA、坐标尺度、环境映射 |
 | `comparison.png`、`trajectory.png` | 留出局上相对基线的增益；留出目标最多的那个人在 PC1 上的轨迹 |
+| `manifest.json` | 实际配置、训练／留出局、原始JSONL及向量缓存哈希、编码器版本、代码／uv锁文件哈希、运行环境与所有产物哈希 |
 
-`--all-folds` 另写 `project/outputs/model_comparison/leave_one_game_out.csv`。`model_recovery.py` 写到 `project/outputs/model_recovery/`。
+`--all-folds` 在本轮运行目录另写`leave_one_game_out.csv`和`summary.json`，每折仍单独保存；`model_recovery.py`写到`project/outputs/model_recovery/<运行ID>/`并记录真值和来源。
 
 对数分数越高越好。相对基线的分差为正，说明比基线预测得好；它不是模仿的概率，也不是因果效应。系数区间以选中的 tau² 和噪声为条件，残差按独立处理，可能偏窄。PC1 等坐标是投影方向，不对应某种命名的风格。
+
+## Notebook与关键数组
+
+[02 Notebook](../../notebooks/02-inspect-cognitive-model.ipynb)列出全部`PARAMETERS`，支持个人校准／本人窗口／读取规则／环境／先验等调整，并能独立指定训练局。`Trials.X`是`目标数×K×系数数`，列名见`Trials.names`；`Y`是`目标数×K`的实际残差减个人基线，`rows`才是消息表的原始行号，不能把目标序号当作amindex。
+
+`Person.W/S`按输入来源累计证据；`reference_W/S`保留个人校准结束时的输入快照；`own`仅保存本人近期产出。当前发言先被预测，之后才更新发言者的本人历史和接收者的输入历史。`traces`保存共享／伙伴后验及其参照，可回查每条预测。
+
+`target_accounting(result, 'hierarchical', trial=...)`将一个目标拆成b、环境、phi、kappa、rho贡献，并断言各项加总等于预测。默认留出示例是`g12-m36`（Turkey→Russia），发言前已收21条：Russia20条、其他来源1条；这是按历史支持量选取，不按风格效果挑选。
+
+Notebook含保存单元和可选闭环恢复。按照项目约定，源Notebook保持无输出；实际执行副本写到忽略的outputs目录：
+
+```sh
+uv run python project/scripts/verify_workspace.py --notebooks
+```
+
+该命令不会下载模型，执行前要求两套完整缓存存在。默认同时核对已有模型结果的输出哈希。附加`--check-current-code`会检查所有历史运行的代码哈希是否仍与当前工作树相同；旧代码产生的历史运行在此严格检查下会报版本变化，并不意味着其原始输出损坏。
+
+## 迁移核查与旧产物
+
+整理前的独立环境、`requirements`、`runner.py`和旧Notebook不再作为现行入口；依赖在`pyproject.toml/uv.lock`，拟合在`fitting.py`，入口在上级两个脚本。旧23代码指南的使用内容合并到本说明，历史原件仍可在[21b21e7的23指南](https://github.com/HanesSue/beyond-the-dyad/blob/21b21e71aa5d8dfff3e9565d7c85710c29d7d4e9/project/docs/23-cognitive-model-code-guide.zh.md)查看。
+
+`restore_legacy_artifacts.py`将旧观测、人工审阅记录、协议及结果保存在`project/outputs/legacy-artifacts/21b21e71aa5d/`，原样保留并记录Git blob与SHA256，不放回活跃代码。另导出可由当前CLI读取的`config-for-current-layout.json`，只移除已由强制缓存核查替代的旧`verify_data_hashes`开关。
+
+```sh
+uv run python project/scripts/audit_model_migration.py
+uv run pytest
+```
+
+新旧代码在同一向量、同一环境上的默认一折已通过60组数值对照。核查范围、文件映射和限制见[整理核查报告](../../docs/research-log/2026-12-02-reorganization-audit.zh.md)。

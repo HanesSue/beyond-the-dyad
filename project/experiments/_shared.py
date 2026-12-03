@@ -9,6 +9,12 @@ import json
 import math
 import random
 import sys
+import hashlib
+import importlib.metadata
+import platform
+import subprocess
+import uuid
+from datetime import datetime, timezone
 from collections import Counter
 from pathlib import Path
 
@@ -36,6 +42,61 @@ def output_dir(name: str) -> Path:
     path = OUTPUTS / name
     path.mkdir(parents=True, exist_ok=True)
     return path
+
+
+def new_run_dir(name: str) -> Path:
+    """保留每次实验，不因表示、参数或留出局相同而覆盖旧结果。"""
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    path = OUTPUTS / name / f"{stamp}-{uuid.uuid4().hex[:8]}"
+    path.mkdir(parents=True, exist_ok=False)
+    return path
+
+
+def sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def write_run_manifest(out: Path, *, kind: str, provenance: dict, config: dict, **details) -> dict:
+    """保存实际输入、配置、代码／依赖与本轮产物的来源链。"""
+    def git(*args):
+        try:
+            return subprocess.check_output(["git", *args], cwd=ROOT, stderr=subprocess.DEVNULL).decode("utf-8").strip()
+        except (OSError, subprocess.CalledProcessError):
+            return None
+    code = [ROOT / "pyproject.toml", ROOT / "uv.lock"]
+    for folder in ("project/src/beyond_the_dyad", "project/experiments", "project/experiments/cognitive_model", "project/scripts"):
+        code.extend((ROOT / folder).glob("*.py"))
+    report = {
+        "schema_version": 1, "executed_at_utc": datetime.now(timezone.utc).isoformat(),
+        "kind": kind, "config": config, "data": provenance,
+        "git_commit": git("rev-parse", "HEAD"), "git_status": git("status", "--porcelain"),
+        "python": platform.python_version(),
+        "versions": {name: importlib.metadata.version(name) for name in ("numpy", "pandas", "scipy", "scikit-learn")},
+        "code_sha256": {p.relative_to(ROOT).as_posix(): sha256(p) for p in sorted(code)},
+        "output_sha256": {p.relative_to(out).as_posix(): sha256(p) for p in sorted(out.rglob("*"))
+                          if p.is_file() and p != out / "manifest.json"},
+        **details,
+    }
+    write_json(out / "manifest.json", report)
+    return report
+
+
+def verify_run_manifest(out: Path, check_current_code: bool = False) -> dict:
+    report = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+    for relative, expected in report["output_sha256"].items():
+        path = Path(relative)
+        if path.is_absolute() or ".." in path.parts or sha256(out / path) != expected:
+            raise ValueError(f"实验输出哈希不匹配：{relative}")
+    if check_current_code:
+        for relative, expected in report["code_sha256"].items():
+            path = Path(relative)
+            if path.is_absolute() or ".." in path.parts or sha256(ROOT / path) != expected:
+                raise ValueError(f"代码已改变，需要重新运行：{relative}")
+    return report
 
 
 def read_material(name: str):

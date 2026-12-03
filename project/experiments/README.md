@@ -25,3 +25,4 @@ uv run python project/experiments/style_challenge.py    # 在仓库根目录运�
 - `materials/` 是人工材料，随 git 保存：组员审阅过的三元组、F07 的人工判断和补充说明。修改材料要记下是谁、在什么时候、为什么改。
 - 60 条真实消息每次运行时按固定种子重新抽样：每局 5 条，按长度分层。
 - 需要 embed 的实验第一次运行会下载两个编码器（各约 500 MB）。`style_reliability.py`、`corpus_support.py` 和两个认知模型脚本会编码全部消息，结果缓存在 `.cache/embeddings/`。
+- 两个认知模型脚本优先复用匹配缓存；可先运行`uv run python project/scripts/restore_legacy_artifacts.py`导入历史完整向量，此时无需embed依赖。认知结果每轮保留独立目录、配置和数据／代码／产物哈希；其他早期实验仍按各自原有输出规则执行。

@@ -77,8 +77,8 @@ def trajectory_plot(result: FoldResult, model: str = "hierarchical", coordinate:
     axes[0].scatter(order, observed, s=12, alpha=0.4, color="#6d7481", label="Observed")
     axes[0].plot(order, predicted, lw=1.4, color="#1767a6", label="Predicted mean")
     axes[0].fill_between(order, predicted - 1.96 * sd, predicted + 1.96 * sd, color="#1767a6", alpha=0.10,
-                         label="95% predictive interval")
-    axes[0].set_title(f"Game {owner[0]}, {owner[1]}: PC{coordinate + 1}")
+                         label="Conditional 95% predictive interval")
+    axes[0].set_title(f"Game {owner[0]}, {owner[1]}: PC{coordinate + 1} (not a named style trait)")
     axes[0].legend(fontsize=8, ncol=3)
     for j, name in enumerate(r.trials.names):
         axes[1].plot(order, r.trials.X[ix, coordinate, j] * r.posterior.mean[j], label=name)

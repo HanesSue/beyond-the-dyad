@@ -38,6 +38,10 @@ uv run pytest                            # 测试；没装 embed 时自动跳过
 
 在加入 `.gitattributes` 之前克隆的仓库，文本文件可能是 CRLF 行尾。在没有未提交改动时重新检出一次即可：`git rm -r --cached -q . && git reset -q --hard`。
 
+### 从整理前的版本继续研究
+
+不必重新下载编码器：`uv run python project/scripts/restore_legacy_artifacts.py`可从历史提交恢复已核查的完整向量、观测、人工审阅记录和结果到忽略目录，并导入当前缓存。两套完整缓存存在时，认知模型和两个检查Notebook可在核心uv环境运行。新旧路径、补回功能及实际验证见[迁移核查报告](project/docs/research-log/2026-12-02-reorganization-audit.zh.md)。
+
 ## 用法
 
 ```python
