@@ -1,0 +1,14 @@
+# 文本文件在所有系统上都以 LF 检出
+* text=auto eol=lf
+
+# 原始数据按字节保存，不做任何转换（部分 CSV 的消息原文里本身带换行）
+datasets/** -text
+
+# 二进制文件
+*.npz binary
+*.npy binary
+*.gz binary
+*.sqlite binary
+*.png binary
+*.jpg binary
+*.pdf binary

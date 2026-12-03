@@ -1,8 +1,0 @@
-{
-  "kind": "Synthetic algorithm check, not human data",
-  "n_reply_pairs": 4,
-  "conditional_probability": 1,
-  "baseline_probability": 0.5,
-  "official_article_coordination": 0.5,
-  "real_message_coordination_scores_computed": false
-}

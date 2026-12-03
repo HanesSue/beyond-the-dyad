@@ -1,0 +1,143 @@
+{
+  "description": "F07 请求识别的第一轮人工审阅：10 条真实消息，组员对整条消息给出一个判断。消息为有目的挑选的开发样本；中文翻译和前文摘要由 AI 生成。",
+  "annotated_on": "2026-12-01",
+  "raw_reply": "直接 非 间接 非 非 间接 直接 非 间接 非",
+  "labels": {
+    "direct": "直接请求",
+    "indirect": "间接请求",
+    "not_request": "不是请求"
+  },
+  "caution": "第一轮判断，未经裁定，不是金标准；没有给出请求片段和个数。clarifications 是看到规则结果之后的补充说明。",
+  "items": [
+    {
+      "review_id": "R01",
+      "message_id": "g12-m555",
+      "text": "Can you support me moving Nth into Hol? And support Kie if possible? Once I get Hol I think I should be pretty good to hold off Russia from the north.",
+      "translation_zh": "你能支援我从 Nth 进入 Hol 吗？如果可以，也支援一下 Kie？拿下 Hol 后，我觉得应该就能比较稳妥地从北面挡住俄国了。",
+      "context_zh": "法国此前问英国能否将 Eng 的单位移到 NTH 或别处，并说明自己的调动；英国随后回应自己正在调动，希望与俄国争夺。",
+      "user_label": "direct",
+      "user_label_raw": "直接",
+      "clarifications": [
+        {
+          "received_on": "2026-12-01",
+          "raw_reply": "我觉得都是直接请求。当前一次对话的任务量太小了，会徒增当前会话长度，可以在一次对话中尝试多处理一些任务",
+          "components": [
+            {
+              "text": "Can you support me moving Nth into Hol?",
+              "interpretation": "direct_request"
+            },
+            {
+              "text": "And support Kie if possible?",
+              "interpretation": "direct_request"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "R02",
+      "message_id": "g1-m481",
+      "text": "Oh, I didn't reply yet, did I?  Yes, I can give that support.",
+      "translation_zh": "哦，我还没回复，是吧？是的，我可以提供那个支援。",
+      "context_zh": "奥地利此前说自己正准备进攻保加利亚，并说：‘如果你能支援从希腊进攻保加利亚，我会很感激。’",
+      "user_label": "not_request",
+      "user_label_raw": "非",
+      "clarifications": []
+    },
+    {
+      "review_id": "R03",
+      "message_id": "g5-m177",
+      "text": "Talk to me. If we don't work together austria/russia will win",
+      "translation_zh": "跟我说说话。如果我们不合作，奥地利／俄国就会赢。",
+      "context_zh": "土耳其此前说需要重新考虑黑海的安排，之后问意大利：‘你收到奥地利的消息了吗？’",
+      "user_label": "indirect",
+      "user_label_raw": "间接",
+      "clarifications": [
+        {
+          "received_on": "2026-12-01",
+          "raw_reply": "我觉得分两点，首先是暗示需要合作的请求，其次是talk to me可以作为直接请求",
+          "components": [
+            {
+              "text": "Talk to me.",
+              "interpretation": "direct_request"
+            },
+            {
+              "text": "If we don't work together austria/russia will win",
+              "interpretation": "indirect_cooperation_request"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "R04",
+      "message_id": "g2-m2975",
+      "text": "Would that work for you?",
+      "translation_zh": "那样对你来说可行吗？",
+      "context_zh": "德国连续提出：可以将 Bur 交给英国，自己的单位撤回慕尼黑，专注对付奥地利；英国随后可以在秋季自行支援进入该地区。",
+      "user_label": "not_request",
+      "user_label_raw": "非",
+      "clarifications": []
+    },
+    {
+      "review_id": "R05",
+      "message_id": "g7-m557",
+      "text": "If not, you could cover Lon with it for peace of mind",
+      "translation_zh": "如果不那样的话，你可以用它守住 Lon，图个安心。",
+      "context_zh": "法国此前说，如果英国需要防守，自己不会责怪；紧接着问：‘你打算把 Yor 的单位调到 Den 吗？’",
+      "user_label": "not_request",
+      "user_label_raw": "非",
+      "clarifications": []
+    },
+    {
+      "review_id": "R06",
+      "message_id": "g10-m119",
+      "text": "Would you be interested in an adventure south?",
+      "translation_zh": "你有兴趣来一场向南的冒险吗？",
+      "context_zh": "法国此前提出维持 Bur 为非军事区、不要进入；德国回复：‘好的，同意。’",
+      "user_label": "indirect",
+      "user_label_raw": "间接",
+      "clarifications": []
+    },
+    {
+      "review_id": "R07",
+      "message_id": "g4-m2",
+      "text": "I'm hoping we can come to a few agreements. Burgundy is a trouble spot for us both. Could we dmz it? I think at the worst, non agression would be in both our best interests, but I'd definitely be open to any proposition you've got",
+      "translation_zh": "我希望我们能达成一些协议。勃艮第对我们双方来说都是个麻烦地区。我们能把它设为非军事区吗？我觉得至少，互不侵犯符合我们双方的利益；不过，你有什么提议，我肯定也愿意听。",
+      "context_zh": "原始记录中，这段双人会话没有更早的消息可供展示。",
+      "user_label": "direct",
+      "user_label_raw": "直接",
+      "clarifications": []
+    },
+    {
+      "review_id": "R08",
+      "message_id": "g5-m378",
+      "text": "Where else are you going to go if not after me?",
+      "translation_zh": "如果不冲着我来，你还打算往哪儿去？",
+      "context_zh": "英国此前对法国说：‘你干嘛这样对我们？’随后又说：‘而且现在背叛也不是好时机……’",
+      "user_label": "not_request",
+      "user_label_raw": "非",
+      "clarifications": []
+    },
+    {
+      "review_id": "R09",
+      "message_id": "g3-m1646",
+      "text": "Done! Taking Rumania in the Spring?",
+      "translation_zh": "行！春季拿罗马尼亚？",
+      "context_zh": "意大利此前提出今年帮助土耳其拿下 Rum 和 Bul。土耳其回复计划不错，并问意大利是否愿意在秋季撤出 Bul。目标句后半句省略了主语，翻译也保留这一点。",
+      "user_label": "indirect",
+      "user_label_raw": "间接",
+      "clarifications": []
+    },
+    {
+      "review_id": "R10",
+      "message_id": "g9-m704",
+      "text": "I'm mostly worried that they'll act alone or worse, make a move on me.",
+      "translation_zh": "我主要担心他们会自行行动，或者更糟，转过来进攻我。",
+      "context_zh": "俄国此前担心奥地利怀疑自己的计划，认为那可能让对方遭到背叛；意大利回应能够理解，并说自己会看看对方怎么说。",
+      "user_label": "not_request",
+      "user_label_raw": "非",
+      "clarifications": []
+    }
+  ]
+}
