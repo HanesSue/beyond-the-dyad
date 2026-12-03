@@ -61,8 +61,8 @@ env/
 .coverage
 htmlcov/
 
-# ===== 实验与脚本的运行结果（见 AGENTS.md）=====
-project/outputs/
+# ===== 脚本的运行结果（见 AGENTS.md）=====
+outputs/
 
 # ===== R =====
 .Rhistory
