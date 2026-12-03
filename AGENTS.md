@@ -11,6 +11,7 @@
 | `datasets/diplomacy/` | 原始语料（JSONL） | 只读，不改不增。用 `beyond_the_dyad.diplomacy.Processor` 读取 |
 | `src/beyond_the_dyad/` | 核心包：语料、收发历史、特征、风格向量和认知模型 | 每个改动都要有测试；不放一次性分析，不写文件到仓库 |
 | `scripts/` | 命令行入口 | 只管参数和写结果，计算放进核心包；共用的结果读写在 `_output.py` |
+| `configs/` | 命名的分析设置（JSON） | 只写相对默认值要改的项；文件名就是结果目录名，文档引用的结果要能用这里的设置重跑出来 |
 | `tests/` | pytest 测试 | 参考数据放 `tests/data/`，保持在 KB 级 |
 | `outputs/` | 脚本的运行结果 | 被 git 忽略，不提交 |
 | `.cache/` | 向量缓存等可再生的中间文件 | 被 git 忽略，不提交 |

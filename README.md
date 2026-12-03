@@ -15,6 +15,7 @@ src/beyond_the_dyad/       核心包（由 uv 安装）
   embeddings.py            CISR／StyleDistance 风格向量
   cognitive/               认知模型：顺序回放、参数拟合、留出比较与模型恢复
 scripts/                   命令行入口：编码消息、模型比较、模型恢复
+configs/                   命名的分析设置（JSON），供模型比较读取
 tests/                     测试
 docs/                      文档；论文草稿在 docs/paper/
 outputs/                   运行结果（被 git 忽略）
@@ -58,9 +59,11 @@ centre, concentration = embeddings.centroid(vectors[rows])      # 一组消息�
 脚本在仓库根目录用 `uv run` 运行，结果写到 `outputs/`：
 
 ```sh
-uv run python scripts/encode_messages.py     # 预先编码全部消息
-uv run python scripts/model_comparison.py    # 四种认知模型的整局留出比较
-uv run python scripts/model_recovery.py      # 用已知机制生成的数据检查模型能否被找回
+uv run python scripts/encode_messages.py                  # 预先编码全部消息
+uv run python scripts/model_comparison.py --all-folds     # 四种认知模型的 12 折整局留出比较
+uv run python scripts/model_comparison.py --all-folds --config configs/placebo_unseen.json
+uv run python scripts/compare_runs.py main placebo_unseen # 比较两次运行的增益
+uv run python scripts/model_recovery.py                   # 用已知机制生成的数据检查模型能否被找回
 ```
 
 模型和各项设置见 [docs/03-cognitive-model.zh.md](docs/03-cognitive-model.zh.md)。18 项特征和收发历史的全语料结果由 `tests/` 用哈希锁定，两种向量用一组参考向量检查（余弦相似度须大于 0.9999）。

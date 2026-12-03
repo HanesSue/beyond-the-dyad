@@ -1,9 +1,9 @@
 """产出方程的系数 phi、kappa、rho。
 
-给定 tau² 和输出噪声时，系数有解析的高斯后验与边际似然。每个
-目标在每个坐标上：``Y = X β + ε``，``ε ~ N(0, σ²)``，β 用零中心
-（可改）的高斯先验。系数跨人、跨坐标共享；残差按独立同分布
-处理，所以区间可能偏窄。
+每个目标在每个坐标上：``Y = X β + ε``，``ε ~ N(0, σ²)``，β 用
+零中心（可改）的高斯先验。给定输出噪声 σ 时，系数有解析的高斯
+后验与边际似然；σ 本身取训练边际似然最大的值。系数跨人、跨坐标
+共享；残差按独立同分布处理，所以区间可能偏窄。
 """
 
 from __future__ import annotations
@@ -11,9 +11,12 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 import numpy as np
+from scipy.optimize import minimize_scalar
 from scipy.special import ndtr
 
 Z95 = 1.959963984540054
+# 估计输出噪声标准差时的搜索范围
+NOISE_SD_BOUNDS = (1e-3, 1e3)
 
 
 @dataclass
@@ -29,7 +32,7 @@ class CoefficientPosterior:
     def table(self) -> list[dict]:
         """每个系数的后验均值、标准差、95% 区间和为正的概率。
 
-        均以选定的 tau² 和噪声为条件。
+        均以选定的超参数和噪声为条件。
         """
         sd = np.sqrt(np.maximum(np.diag(self.covariance), 0))
         return [
@@ -45,39 +48,89 @@ class CoefficientPosterior:
         ]
 
 
-def fit_coefficients(trials, noise_sd: float, config) -> CoefficientPosterior:
+@dataclass(frozen=True)
+class _Statistics:
+    """回归的充分统计量：r = y − X m0 是相对先验均值的残差。"""
+
+    names: tuple[str, ...]
+    prior_mean: np.ndarray
+    prior_sd: np.ndarray
+    xtx: np.ndarray
+    xtr: np.ndarray
+    rtr: float
+    n_messages: int
+    n_coordinates: int
+
+
+def _statistics(trials, config) -> _Statistics:
     n, k, j = trials.X.shape
     if n == 0:
         raise ValueError(
             "训练局里没有可评分的目标；请减少校准条数或检查训练局"
         )
     x = trials.X.reshape(n * k, j)
-    y = trials.Y.reshape(n * k)
     m0, sd = map(np.array, config.coefficient_prior(trials.names))
-    variance = noise_sd**2
-    if j:
-        prior_precision = np.diag(1 / sd**2)
-        a = prior_precision + x.T @ x / variance
-        covariance = np.linalg.inv(a)
-        mean = np.linalg.solve(a, prior_precision @ m0 + x.T @ y / variance)
-        residual = y - x @ m0
-        u = x.T @ residual / variance
-        quad = residual @ residual / variance - u @ np.linalg.solve(a, u)
-        logdet_a = 2 * np.log(np.diag(np.linalg.cholesky(a))).sum()
-        logdet = n * k * np.log(variance) + np.log(sd**2).sum() + logdet_a
-    else:
-        mean = np.empty(0)
-        covariance = np.zeros((0, 0))
-        quad = y @ y / variance
-        logdet = n * k * np.log(variance)
-    evidence = -0.5 * (n * k * np.log(2 * np.pi) + logdet + quad)
-    return CoefficientPosterior(
-        trials.names, mean, covariance, float(noise_sd), float(evidence), n, k
+    r = trials.Y.reshape(n * k) - x @ m0
+    return _Statistics(
+        trials.names, m0, sd, x.T @ x, x.T @ r, float(r @ r), n, k
     )
 
 
+def _posterior(s: _Statistics, noise_sd: float) -> CoefficientPosterior:
+    variance = noise_sd**2
+    n_obs = s.n_messages * s.n_coordinates
+    logdet = n_obs * np.log(variance)
+    if s.names:
+        a = np.diag(1 / s.prior_sd**2) + s.xtx / variance
+        u = s.xtr / variance
+        shift = np.linalg.solve(a, u)
+        mean = s.prior_mean + shift
+        covariance = np.linalg.inv(a)
+        quad = s.rtr / variance - u @ shift
+        logdet_a = 2 * np.log(np.diag(np.linalg.cholesky(a))).sum()
+        logdet += np.log(s.prior_sd**2).sum() + logdet_a
+    else:
+        mean = np.empty(0)
+        covariance = np.zeros((0, 0))
+        quad = s.rtr / variance
+    evidence = -0.5 * (n_obs * np.log(2 * np.pi) + logdet + quad)
+    return CoefficientPosterior(
+        s.names,
+        mean,
+        covariance,
+        float(noise_sd),
+        float(evidence),
+        s.n_messages,
+        s.n_coordinates,
+    )
+
+
+def fit_coefficients(
+    trials, config, noise_sd: float | None = None
+) -> CoefficientPosterior:
+    """系数后验与边际似然。
+
+    ``noise_sd`` 为 None 时，在 ``NOISE_SD_BOUNDS`` 内取边际似然
+    最大的输出噪声标准差。
+    """
+    s = _statistics(trials, config)
+    if noise_sd is not None:
+        return _posterior(s, noise_sd)
+    low, high = np.log(NOISE_SD_BOUNDS)
+    best = minimize_scalar(
+        lambda t: -_posterior(s, np.exp(t)).log_evidence,
+        bounds=(low, high),
+        method="bounded",
+        options={"xatol": 1e-8},
+    )
+    return _posterior(s, float(np.exp(best.x)))
+
+
 def predict(trials, posterior: CoefficientPosterior) -> dict[str, np.ndarray]:
-    """后验预测：对系数后验积分后的均值、对数密度、均方误差和各坐标的预测标准差。"""
+    """对系数后验积分后的预测。
+
+    返回均值、对数密度、均方误差和各坐标的预测标准差。
+    """
     n, k, j = trials.X.shape
     fitted = np.einsum("nkj,j->nk", trials.X, posterior.mean)
     error = trials.Y - fitted

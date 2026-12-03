@@ -1,0 +1,4 @@
+{
+  "belief_input": "both",
+  "models": ["baseline", "partner_only", "fully_pooled"]
+}

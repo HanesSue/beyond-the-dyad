@@ -8,9 +8,14 @@
 3. 这时才读这条消息的真实风格，加入 P 的发言历史；
 4. 把它作为 B 收到的一条消息，更新 B 的收信统计。
 
-P 收不到的私信不会改变 P 的状态。真实数据和合成数据走同一套
-更新：给定 ``simulate_coefficients`` 时，校准之后的发言由模型
-生成，之后的历史也用生成值。
+信念的输入由 ``belief_input`` 决定。``received``：P 收到的消息，
+P 收不到的私信不会改变 P 的状态。``unseen``（安慰剂）：同一局里
+P 既不是发信人也不是收信人的私信，P 收到的消息不进入信念。
+``both``：两条输入各自形成信念，各有一个系数（rho 与
+rho_unseen）。即时回应、本人历史和收信计数总是按收到的消息算。
+
+真实数据和合成数据走同一套更新：给定 ``simulate_coefficients``
+时，校准之后的发言由模型生成，之后的历史也用生成值。
 """
 
 from __future__ import annotations
@@ -29,7 +34,19 @@ TRACE_NAMES = (
     "partner_variance",
     "reference_readout",
     "self_mean",
+    "partner_input_mean",
+    "others_input_mean",
 )
+
+# 每种 belief_input 用到的输入流，第一条是主输入（内部状态的记录
+# 和方向检查都取自它）
+STREAMS = {
+    "received": ("received",),
+    "unseen": ("unseen",),
+    "both": ("received", "unseen"),
+}
+# 输入流对应的系数名和 v0 的名字；只有一条输入流时都用无后缀的名字
+_SUFFIX = {"received": "", "unseen": "_unseen"}
 
 
 @dataclass
@@ -40,10 +57,9 @@ class Trials:
     baselines: np.ndarray  # (n, K) 个人基线 b
     names: tuple[str, ...]  # X 最后一维对应的系数名
     metadata: pd.DataFrame  # 每个目标的身份和发言前的历史计数
-    traces: dict[str, np.ndarray]  # 每个目标发言前的内部状态，见 TRACE_NAMES
-    generated_residuals: np.ndarray | None = (
-        None  # 合成数据：全部消息的残差（校准期为真实值）
-    )
+    traces: dict[str, np.ndarray]  # 每个目标发言前的内部状态
+    # 合成数据：全部消息的残差（校准期为真实值）
+    generated_residuals: np.ndarray | None = None
 
     def subset(self, mask) -> Trials:
         mask = np.asarray(mask, dtype=bool)
@@ -58,17 +74,31 @@ class Trials:
         )
 
 
+class Stream:
+    """一条信念输入：各来源的累计精度 W = Σ 1/r 与加权和 S = Σ x/r。"""
+
+    def __init__(self, n_sources: int, k: int):
+        self.W = np.zeros(n_sources)
+        self.S = np.zeros((n_sources, k))
+        self.reference = None  # 校准结束时的 (W, S)
+
+    def add(self, source: int, x: np.ndarray, precision: float) -> None:
+        self.W[source] += precision
+        self.S[source] += x * precision
+
+    def snapshot(self) -> None:
+        self.reference = (self.W.copy(), self.S.copy())
+
+
 class Person:
     """一局里一个人的状态。"""
 
-    def __init__(self, k: int, n_sources: int, self_history_window: int):
-        self.W = np.zeros(n_sources)  # 每个来源的累计精度 Σ 1/r
-        self.S = np.zeros((n_sources, k))  # 每个来源的加权和 Σ x/r
-        self.reference_W = None  # 校准结束时的 W、S
-        self.reference_S = None
+    def __init__(self, k: int, n_sources: int, config):
+        streams = STREAMS[config.belief_input]
+        self.streams = {name: Stream(n_sources, k) for name in streams}
         self.calibration = []
         self.b = None  # 个人基线：最早若干条有效发言的均值
-        self.own = deque(maxlen=self_history_window)
+        self.own = deque(maxlen=config.self_history_window)
         self.last_incoming = None  # (行号, 来源, 风格)
         self.last_outgoing = -1
         self.n_in = 0
@@ -83,8 +113,13 @@ def coefficient_names(config, model: str) -> tuple[str, ...]:
     if config.include_echo:
         names.append("kappa")
     if model != "baseline":
-        names.append("rho")
+        for stream in STREAMS[config.belief_input]:
+            names.append("rho" + _stream_suffix(config, stream))
     return tuple(names)
+
+
+def _stream_suffix(config, stream: str) -> str:
+    return "" if len(STREAMS[config.belief_input]) == 1 else _SUFFIX[stream]
 
 
 def replay(
@@ -93,10 +128,18 @@ def replay(
     config,
     model: str = "hierarchical",
     tau2: float = 1.0,
+    v0: float = 1.0,
+    v0_unseen: float = 1.0,
     simulate_coefficients: dict | None = None,
     simulation_noise_sd: float = 1.0,
     seed: int | None = None,
 ) -> Trials:
+    """回放一局或多局消息，返回每个评分目标的预测输入。
+
+    ``tau2``、``v0`` 是信念的超参数，以输入噪声 r 为单位；
+    ``belief_input`` 为 both 时，未见消息的信念用 ``v0_unseen``。
+    基线模型不读信念，这些超参数不起作用。
+    """
     config.validate()
     if len(messages) != len(residuals):
         raise ValueError("消息表和残差的行数不一致")
@@ -108,6 +151,17 @@ def replay(
         name: i
         for i, name in enumerate(sorted(set(senders) | set(recipients)))
     }
+    streams = STREAMS[config.belief_input]
+    beliefs = {
+        stream: (
+            model,
+            tau2,
+            v0_unseen if _stream_suffix(config, stream) else v0,
+            config.readout_partner_weight,
+        )
+        for stream in streams
+    }
+    precision = 1 / config.input_noise_variance
     names = coefficient_names(config, model)
     simulating = simulate_coefficients is not None
     if simulating:
@@ -115,18 +169,24 @@ def replay(
         generated = np.array(residuals, copy=True)
         rng = np.random.default_rng(seed)
 
+    players = {}
+    for game, sender, recipient in zip(
+        games, senders, recipients, strict=True
+    ):
+        players.setdefault(game, set()).update((sender, recipient))
     people = {}
+
+    def person(game, who) -> Person:
+        if (game, who) not in people:
+            people[(game, who)] = Person(k, len(countries), config)
+        return people[(game, who)]
+
     xs, ys, bs, rows, history = [], [], [], [], []
     trace = {name: [] for name in TRACE_NAMES}
     for i, (game, sender, recipient, observed) in enumerate(
         zip(games, senders, recipients, residuals, strict=True)
     ):
-        for who in (sender, recipient):
-            if (game, who) not in people:
-                people[(game, who)] = Person(
-                    k, len(countries), config.self_history_window
-                )
-        p, receiver = people[(game, sender)], people[(game, recipient)]
+        p, receiver = person(game, sender), person(game, recipient)
         partner, source = countries[recipient], countries[sender]
         valid = bool(np.isfinite(observed).all())
         actual = observed
@@ -151,31 +211,26 @@ def replay(
                 columns.append(h - p.b)
             if config.include_echo:
                 columns.append(echo)
-            if model != "baseline":
-                current, mg, mj, var = readout(
-                    p.W, p.S, p.b, partner, model, tau2, config
+            states = []
+            for stream in streams:
+                states.append(
+                    _belief_change(p, stream, partner, beliefs, model, config)
                 )
-                if config.adaptation_reference == "calibration_posterior":
-                    reference = readout(
-                        p.reference_W,
-                        p.reference_S,
-                        p.b,
-                        partner,
-                        model,
-                        tau2,
-                        config,
-                    )[0]
-                else:
-                    reference = p.b.copy()
-                columns.append(current - reference)
-            else:
-                mg = mj = reference = p.b.copy()
-                var = np.zeros(k)
+                if model != "baseline":
+                    columns.append(states[-1][0])
+            _, mg, mj, var, reference = states[0]
+            main = p.streams[streams[0]]
+            # 主输入里当前对象和其他来源各自的平均风格
+            partner_input = _input_mean(main.W[partner], main.S[partner], k)
+            others_input = _input_mean(
+                main.W.sum() - main.W[partner],
+                main.S.sum(0) - main.S[partner],
+                k,
+            )
             x = np.column_stack(columns) if columns else np.zeros((k, 0))
             if simulating:
-                actual = (
-                    p.b + x @ truth + rng.normal(0, simulation_noise_sd, k)
-                )
+                noise = rng.normal(0, simulation_noise_sd, k)
+                actual = p.b + x @ truth + noise
                 generated[i] = actual
             xs.append(x)
             ys.append(actual - p.b)
@@ -190,9 +245,8 @@ def replay(
                     bool(active),
                 )
             )
-            for key, value in zip(
-                TRACE_NAMES, (mg, mj, var, reference, h), strict=True
-            ):
+            state = (mg, mj, var, reference, h, partner_input, others_input)
+            for key, value in zip(TRACE_NAMES, state, strict=True):
                 trace[key].append(value.copy())
 
         # 目标到这里才揭晓；以下更新只影响之后的行
@@ -204,14 +258,19 @@ def replay(
                 p.calibration.append(actual.copy())
                 if len(p.calibration) == config.calibration_messages:
                     p.b = np.mean(p.calibration, axis=0)
-                    p.reference_W = p.W.copy()
-                    p.reference_S = p.S.copy()
+                    for stream in p.streams.values():
+                        stream.snapshot()
         receiver.last_incoming = (i, source, actual.copy() if valid else None)
         receiver.n_in += 1
         receiver.in_by_source[source] += 1
         if valid:
-            receiver.W[source] += 1 / config.input_noise_variance
-            receiver.S[source] += actual / config.input_noise_variance
+            if "received" in streams:
+                receiver.streams["received"].add(source, actual, precision)
+            if "unseen" in streams:
+                for q in players[game] - {sender, recipient}:
+                    person(game, q).streams["unseen"].add(
+                        source, actual, precision
+                    )
 
     n = len(xs)
     rows = np.array(rows, int)
@@ -251,3 +310,29 @@ def replay(
         },
         generated if simulating else None,
     )
+
+
+def _belief_change(p: Person, stream: str, partner, beliefs, model, config):
+    """一条输入流上的信念变化 d，以及要记录的内部状态。
+
+    返回 (d, 共享层均值, 伙伴均值, 伙伴方差, 参照)。基线模型不读
+    信念，d 为 0，状态都取个人基线。
+    """
+    if model == "baseline":
+        zero = np.zeros_like(p.b)
+        return zero, p.b.copy(), p.b.copy(), zero, p.b.copy()
+    s = p.streams[stream]
+    current, mg, mj, var = readout(s.W, s.S, p.b, partner, *beliefs[stream])
+    if config.adaptation_reference == "calibration_posterior":
+        w, total = s.reference
+        reference = readout(w, total, p.b, partner, *beliefs[stream])[0]
+    else:
+        reference = p.b.copy()
+    return current - reference, mg, mj, var, reference
+
+
+def _input_mean(weight: float, total: np.ndarray, k: int) -> np.ndarray:
+    """按精度加权的平均输入风格；没有输入时为 NaN。"""
+    if weight <= 0:
+        return np.full(k, np.nan)
+    return total / weight

@@ -7,20 +7,25 @@
 
     uv run python scripts/model_comparison.py
     uv run python scripts/model_comparison.py --test-games 3
-    uv run python scripts/model_comparison.py --config settings.json
-    uv run python scripts/model_comparison.py --all-folds
+    uv run python scripts/model_comparison.py --all-folds --jobs 12
+    uv run python scripts/model_comparison.py --all-folds \\
+        --config configs/styledistance.json --jobs 12
 
-每一折的输出在 ``outputs/model_comparison/heldout-<局>/``，各文件
-的内容见 docs/03-cognitive-model.zh.md。
+``--config`` 读一个 JSON 文件，只写要改的设置；仓库里的分析设置
+放在 ``configs/``。结果在 ``outputs/model_comparison/<名称>/``：
+名称默认取设置文件名，没有设置文件时为 main。每一折一个
+``heldout-<局>/`` 目录，另有逐局结果、各折选中的超参数和按局配对
+的模型比较。各文件的内容见 docs/03-cognitive-model.zh.md。
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
@@ -29,12 +34,29 @@ from beyond_the_dyad.cognitive.config import ExperimentConfig
 from beyond_the_dyad.cognitive.data import load_observations
 from beyond_the_dyad.cognitive.diagnostics import (
     comparison_plot,
+    direction_check,
     target_accounting,
     trajectory_plot,
 )
-from beyond_the_dyad.cognitive.fitting import FoldResult, run_fold
+from beyond_the_dyad.cognitive.fitting import (
+    HYPERPARAMETERS,
+    FoldResult,
+    game_level_test,
+    paired_by_game,
+    run_fold,
+)
 
 NAME = "model_comparison"
+
+# 按局配对比较的模型对：(模型, 参照)
+CONTRASTS = (
+    ("partner_only", "baseline"),
+    ("fully_pooled", "baseline"),
+    ("hierarchical", "baseline"),
+    ("hierarchical", "partner_only"),
+    ("fully_pooled", "partner_only"),
+    ("hierarchical", "fully_pooled"),
+)
 
 
 def message_id(game_id, index) -> str:
@@ -45,13 +67,8 @@ def message_id(game_id, index) -> str:
 def targets_table(result: FoldResult) -> pd.DataFrame:
     first = next(iter(result.models.values()))
     table = first.trials.metadata.copy()
-    table.insert(
-        0,
-        "message_id",
-        list(
-            map(message_id, table["game_id"], table["absolute_message_index"])
-        ),
-    )
+    ids = map(message_id, table["game_id"], table["absolute_message_index"])
+    table.insert(0, "message_id", list(ids))
     table["split"] = np.select(
         [first.test_mask, first.train_mask], ["test", "train"], "not_used"
     )
@@ -60,10 +77,18 @@ def targets_table(result: FoldResult) -> pd.DataFrame:
     return table
 
 
+def explained_model(result: FoldResult) -> str:
+    """逐项分解和轨迹图所用的模型：层级模型，没有时用最后一个模型。"""
+    if "hierarchical" in result.models:
+        return "hierarchical"
+    return list(result.models)[-1]
+
+
 def worked_example(result: FoldResult) -> dict:
-    """层级模型的一条留出预测，拆成个人基线、环境项和各系数的贡献。"""
-    account = target_accounting(result, "hierarchical")
+    """一条留出预测，拆成个人基线、环境项和各系数的贡献。"""
+    account = target_accounting(result, explained_model(result))
     meta = account["metadata"]
+    traces = ("shared_mean", "partner_mean", "reference_readout")
     return {
         "message_id": message_id(
             meta["game_id"], meta["absolute_message_index"]
@@ -71,11 +96,26 @@ def worked_example(result: FoldResult) -> dict:
         "text": account["message"]["messages"],
         **meta.to_dict(),
         "contributions": account["table"],
-        **{
-            name: account[name]
-            for name in ("shared_mean", "partner_mean", "reference_readout")
-        },
+        **{name: account[name] for name in traces},
     }
+
+
+def selections(result: FoldResult) -> list[dict]:
+    """各模型选中的超参数与系数后验均值。"""
+    rows = []
+    for name, res in result.models.items():
+        row = {
+            "test_games": "-".join(map(str, result.prepared.test_games)),
+            "model": name,
+            **{h: res.hyperparameters.get(h) for h in HYPERPARAMETERS},
+            "noise_sd": res.posterior.noise_sd,
+            "train_log_evidence": res.posterior.log_evidence,
+            "at_grid_edge": ",".join(res.at_grid_edge),
+        }
+        for coefficient in res.posterior.table():
+            row[coefficient["parameter"]] = coefficient["mean"]
+        rows.append(row)
+    return rows
 
 
 def save_fold(result: FoldResult, out: Path) -> None:
@@ -99,9 +139,10 @@ def save_fold(result: FoldResult, out: Path) -> None:
     parameters = {}
     for name, res in result.models.items():
         parameters[name] = {
-            "tau2": res.tau2,
+            "hyperparameters": res.hyperparameters,
             "noise_sd": res.posterior.noise_sd,
             "train_log_evidence": res.posterior.log_evidence,
+            "at_grid_edge": res.at_grid_edge,
             "coefficients": res.posterior.table(),
             "covariance": res.posterior.covariance,
             "grid": res.grid,
@@ -121,19 +162,18 @@ def save_fold(result: FoldResult, out: Path) -> None:
             **res.trials.traces,
         )
     write_json(out / "parameters.json", parameters)
-    for figure_name, plot in (
-        ("comparison", comparison_plot),
-        ("trajectory", trajectory_plot),
-    ):
-        fig = plot(result)
-        fig.savefig(out / f"{figure_name}.png", dpi=160, bbox_inches="tight")
-        plt.close(fig)
+    figures = {
+        "comparison": comparison_plot(result),
+        "trajectory": trajectory_plot(result, explained_model(result)),
+    }
+    for figure_name, figure in figures.items():
+        figure.savefig(
+            out / f"{figure_name}.png", dpi=160, bbox_inches="tight"
+        )
 
 
-def fold_dir(test_games) -> Path:
-    return output_dir(
-        f"{NAME}/heldout-{'-'.join(map(str, sorted(test_games)))}"
-    )
+def format_value(value) -> str:
+    return "—" if value is None else f"{value:g}"
 
 
 def parameter_summary(result: FoldResult) -> str:
@@ -143,11 +183,94 @@ def parameter_summary(result: FoldResult) -> str:
             f"{row['parameter']}={row['mean']:.4f}"
             for row in res.posterior.table()
         )
+        edge = f"（网格端点：{', '.join(res.at_grid_edge)}）"
+        chosen = "".join(
+            f"{h}={format_value(v)}, " for h, v in res.hyperparameters.items()
+        )
         lines.append(
-            f"  {name}: tau²={res.tau2:g}, "
-            f"输出噪声 SD={res.posterior.noise_sd:g}, {coefficients}"
+            f"  {name}: {chosen}"
+            f"输出噪声 SD={res.posterior.noise_sd:.4f}, {coefficients}"
+            + (edge if res.at_grid_edge else "")
         )
     return "\n".join(lines)
+
+
+_observations = None
+
+
+def _load(representation: str) -> None:
+    global _observations
+    _observations = load_observations(representation)
+
+
+def run_and_save(config: ExperimentConfig, test_games, name: str) -> dict:
+    """拟合并保存一折，返回要汇总的表和要打印的文字。"""
+    result = run_fold(_observations, config, test_games=test_games)
+    folder = f"heldout-{'-'.join(map(str, sorted(test_games)))}"
+    out = output_dir(f"{NAME}/{name}/{folder}")
+    save_fold(result, out)
+    test = result.comparison.query("split == 'test'").drop(columns="split")
+    report = (
+        f"留出第 {', '.join(map(str, test_games))} 局\n"
+        f"{test.to_string(index=False)}\n{parameter_summary(result)}\n"
+        f"结果在 {out}\n"
+    )
+    return {
+        "per_game": result.per_game.query("split == 'test'"),
+        "selections": selections(result),
+        "directions": direction_check(result, "partner_only"),
+        "report": report,
+    }
+
+
+def summarize(results: list[dict], name: str) -> None:
+    """汇总各折：逐局结果、选中的超参数和按局配对的模型比较。"""
+    out = output_dir(f"{NAME}/{name}")
+    per_game = pd.concat([r["per_game"] for r in results], ignore_index=True)
+    write_csv(out / "leave_one_game_out.csv", per_game)
+    write_csv(
+        out / "selections.csv",
+        [row for r in results for row in r["selections"]],
+    )
+    contrasts = []
+    for column in ("mean_log_score", "delta_with_other_partner_history"):
+        for model, reference in CONTRASTS:
+            if not {model, reference} <= set(per_game["model"]):
+                continue
+            row = paired_by_game(per_game, model, reference, column)
+            contrasts.append({"targets": column} | row)
+    write_csv(out / "contrasts.csv", contrasts)
+    directions = pd.concat(
+        [r["directions"] for r in results], ignore_index=True
+    )
+    write_csv(out / "directions_per_game.csv", directions)
+    direction_tests = [
+        {"direction": d} | game_level_test(g["mean_projection"])
+        for d, g in directions.groupby("direction")
+    ]
+    write_csv(out / "directions.csv", direction_tests)
+    summary = per_game.groupby("model", as_index=False).agg(
+        games=("game_id", "nunique"),
+        mean_game_log_score=("mean_log_score", "mean"),
+        mean_game_delta_vs_baseline=("delta_log_score_vs_baseline", "mean"),
+        mean_game_rmse=("rmse", "mean"),
+    )
+    write_csv(out / "summary.csv", summary)
+    print("各折留出局的逐局平均：")
+    print(summary.to_string(index=False))
+    print("按局配对的比较（全部评分目标）：")
+    table = pd.DataFrame(contrasts).query("targets == 'mean_log_score'")
+    columns = [
+        "model",
+        "reference",
+        "mean",
+        "lower_95",
+        "upper_95",
+        "games_positive",
+        "p_sign_flip",
+    ]
+    print(table[columns].to_string(index=False))
+    print(f"汇总在 {out}")
 
 
 def main() -> None:
@@ -159,50 +282,38 @@ def main() -> None:
     parser.add_argument(
         "--all-folds", action="store_true", help="12 局轮流留出"
     )
+    parser.add_argument(
+        "--name", help="结果目录名；默认取设置文件名，否则为 main"
+    )
+    parser.add_argument("--jobs", type=int, default=1, help="并行运行的折数")
     args = parser.parse_args()
 
     if args.config:
-        config = ExperimentConfig.from_dict(
-            json.loads(args.config.read_text(encoding="utf-8"))
-        )
+        values = json.loads(args.config.read_text(encoding="utf-8"))
+        config = ExperimentConfig.from_dict(values)
     else:
         config = ExperimentConfig()
-    observations = load_observations(config.representation)
-
-    folds = (
-        [(g,) for g in observations.games]
-        if args.all_folds
-        else [tuple(args.test_games)]
-    )
-    held_out = []
-    for test_games in folds:
-        print(f"留出第 {', '.join(map(str, test_games))} 局 ……", flush=True)
-        result = run_fold(observations, config, test_games=test_games)
-        out = fold_dir(test_games)
-        save_fold(result, out)
-        held_out.append(result.per_game.query("split == 'test'"))
-        print(
-            result.comparison.query("split == 'test'")
-            .drop(columns="split")
-            .to_string(index=False)
-        )
-        print(parameter_summary(result))
-        print(f"结果在 {out}\n")
+    name = args.name or (args.config.stem if args.config else "main")
+    _load(config.representation)
 
     if args.all_folds:
-        per_game = pd.concat(held_out, ignore_index=True)
-        write_csv(output_dir(NAME) / "leave_one_game_out.csv", per_game)
-        summary = per_game.groupby("model", as_index=False).agg(
-            games=("game_id", "nunique"),
-            mean_game_log_score=("mean_log_score", "mean"),
-            mean_game_delta_vs_baseline=(
-                "delta_log_score_vs_baseline",
-                "mean",
-            ),
-            mean_game_rmse=("rmse", "mean"),
-        )
-        print("12 折留出局的逐局平均：")
-        print(summary.to_string(index=False))
+        folds = [(g,) for g in _observations.games]
+    else:
+        folds = [tuple(args.test_games)]
+    jobs = max(1, min(args.jobs, len(folds), os.cpu_count() or 1))
+    if jobs == 1:
+        results = [run_and_save(config, f, name) for f in folds]
+    else:
+        with ProcessPoolExecutor(
+            jobs, initializer=_load, initargs=(config.representation,)
+        ) as pool:
+            futures = [
+                pool.submit(run_and_save, config, f, name) for f in folds
+            ]
+            results = [future.result() for future in futures]
+    for r in results:
+        print(r["report"])
+    summarize(results, name)
 
 
 if __name__ == "__main__":

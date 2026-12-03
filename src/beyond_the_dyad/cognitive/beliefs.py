@@ -17,10 +17,11 @@ def moments(weights, sums, b, partner, model, tau2, v0):
         mean = variance * (b / v0 + sums.sum(0))
         return mean, mean, np.full_like(b, variance)
     if model == "partner_only":
-        # 先验方差取 v0 + tau²，与同一 tau² 下层级模型的伙伴边际先验相同
-        local_variance = v0 + tau2
-        variance = 1 / (1 / local_variance + weights[partner])
-        mean = variance * (b / local_variance + sums[partner])
+        # 各来源独立，先验方差就是 v0。层级模型里伙伴的边际先验是
+        # v0 + tau²；来源之间不共享时只有这个和起作用，所以这里不读
+        # tau²，由 v0 的网格单独决定
+        variance = 1 / (1 / v0 + weights[partner])
+        mean = variance * (b / v0 + sums[partner])
         return b.copy(), mean, np.full_like(b, variance)
     if model != "hierarchical":
         raise ValueError(model)
@@ -34,16 +35,14 @@ def moments(weights, sums, b, partner, model, tau2, v0):
     return mg, mj, np.full_like(b, vj)
 
 
-def readout(weights, sums, b, partner, model, tau2, config):
+def readout(weights, sums, b, partner, model, tau2, v0, partner_weight):
     """产出时读取的预期，以及 (共享层均值, 伙伴均值, 伙伴方差)。
 
-    层级模型按 ``readout_partner_weight`` 混合共享层和伙伴层；
-    其余模型读伙伴均值。
+    层级模型按 ``partner_weight`` 混合共享层和伙伴层；其余模型读
+    伙伴均值。
     """
-    mg, mj, var = moments(
-        weights, sums, b, partner, model, tau2, config.shared_prior_variance
-    )
+    mg, mj, var = moments(weights, sums, b, partner, model, tau2, v0)
     if model == "hierarchical":
-        a = config.readout_partner_weight
+        a = partner_weight
         return (1 - a) * mg + a * mj, mg, mj, var
     return mj, mg, mj, var

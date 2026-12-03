@@ -1,15 +1,17 @@
 """检查拟合结果：单条预测的逐项分解、模型比较图和轨迹图。
 
-PC1 等投影坐标是数学方向，不对应某种命名的风格。
+PC1 等投影坐标是数学方向，不对应某种命名的风格。图用
+``matplotlib.figure.Figure`` 建立，不经过 pyplot，可以在并行的
+子进程里直接保存。
 """
 
 from __future__ import annotations
 
 from collections import Counter
 
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from matplotlib.figure import Figure
 
 from .config import MODELS
 from .fitting import FoldResult
@@ -18,7 +20,9 @@ from .fitting import FoldResult
 def target_accounting(
     result: FoldResult, model: str = "hierarchical", trial: int | None = None
 ) -> dict:
-    """把一条留出目标的预测拆成个人基线、环境项和各系数的贡献，逐坐标核对加总。
+    """把一条留出目标的预测拆成各项贡献，逐坐标核对加总。
+
+    各项是个人基线、环境项和各系数的贡献。
 
     ``trial`` 是该模型评分目标的序号（不是消息表的行号）。默认取
     第一条这样的留出目标：发言前至少收到 20 条消息，其中有来自
@@ -73,7 +77,8 @@ def comparison_plot(result: FoldResult):
         "split == 'test' and model != 'baseline'"
     ).set_index("model")
     models = [m for m in MODELS if m in table.index]
-    fig, ax = plt.subplots(figsize=(6, 3.2))
+    fig = Figure(figsize=(6, 3.2))
+    ax = fig.subplots()
     ax.bar(
         models,
         table.loc[models, "mean_game_delta_vs_baseline"],
@@ -117,7 +122,8 @@ def trajectory_plot(
     observed = result.prepared.transformed[rows, coordinate]
     sd = r.predictions["predictive_sd"][ix, coordinate]
 
-    fig, axes = plt.subplots(2, 1, figsize=(10, 6), sharex=True)
+    fig = Figure(figsize=(10, 6))
+    axes = fig.subplots(2, 1, sharex=True)
     axes[0].scatter(
         order, observed, s=12, alpha=0.4, color="#6d7481", label="Observed"
     )
@@ -146,3 +152,45 @@ def trajectory_plot(
     axes[1].legend()
     fig.tight_layout()
     return fig
+
+
+def direction_check(
+    result: FoldResult, model: str = "partner_only"
+) -> pd.DataFrame:
+    """把留出目标相对某个模型预测的残差，投影到输入的方向上。
+
+    跨源方向是其他来源的平均输入风格减个人基线 b，同源方向是当前
+    对象的平均输入风格减 b。投影为正，表示 P 的实际产出比该模型的
+    预测更偏向这些输入。返回逐局的平均投影。个人基线带有估计误差，
+    回归均值也会让投影偏正，所以要和安慰剂输入的结果对照着读。
+    """
+    r = result.models[model]
+    residual = r.trials.Y - (
+        r.predictions["mean_residual"] - r.trials.baselines
+    )
+    games = r.trials.metadata["game_id"].to_numpy()
+    directions = {
+        "other_sources": "others_input_mean",
+        "same_source": "partner_input_mean",
+    }
+    rows = []
+    for direction, trace in directions.items():
+        u = r.trials.traces[trace] - r.trials.baselines
+        norm = np.linalg.norm(u, axis=1)
+        usable = r.test_mask & np.isfinite(norm) & (norm > 1e-12)
+        projection = np.full(len(norm), np.nan)
+        projection[usable] = (
+            np.einsum("nk,nk->n", residual[usable], u[usable]) / norm[usable]
+        )
+        for g in np.unique(games[usable]):
+            mask = usable & (games == g)
+            rows.append(
+                {
+                    "model": model,
+                    "direction": direction,
+                    "game_id": int(g),
+                    "n_targets": int(mask.sum()),
+                    "mean_projection": float(projection[mask].mean()),
+                }
+            )
+    return pd.DataFrame(rows)
