@@ -1,0 +1,5 @@
+# CLAUDE.md
+
+项目约束统一写在 [AGENTS.md](AGENTS.md)，所有组员和 AI 代理共用。Claude Code 通过下面的导入读取它。这里不另写规则：项目级的新约定写进 AGENTS.md，个人偏好放在你自己的用户级记忆里。
+
+@AGENTS.md

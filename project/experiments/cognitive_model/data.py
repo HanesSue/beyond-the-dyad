@@ -1,119 +1,106 @@
-"""Read frozen observations and fit all transforms on training games only."""
+"""观测数据与每一折的变换。
+
+消息表和风格向量都从核心包取。投影（PCA）、坐标尺度和公共阶段映射只用训练局拟合，
+再原样用到留出局。
+"""
 
 from __future__ import annotations
 
-import hashlib
-import json
 from dataclasses import dataclass
-from pathlib import Path
 
 import numpy as np
+import pandas as pd
 from sklearn.decomposition import PCA
 
-ROOT=Path(__file__).resolve().parents[3]
-OBS=ROOT/"project/data/style-observations/v1"
+from beyond_the_dyad import embeddings
+from beyond_the_dyad.diplomacy import Processor
 
-
-def sha(path):
-    h=hashlib.sha256()
-    with Path(path).open("rb") as f:
-        for b in iter(lambda:f.read(1024*1024),b""): h.update(b)
-    return h.hexdigest()
-
-
-def write_json(path,value):
-    Path(path).write_text(json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+"\n")
+from .config import ExperimentConfig
 
 
 @dataclass
-class ObservationDataset:
-    records: list[dict]
-    vectors: np.ndarray
-    valid: np.ndarray
-    provenance: dict
+class Observations:
+    messages: pd.DataFrame      # Processor().load() 的消息表，按局和局内顺序排列
+    vectors: np.ndarray         # (n, 768)，行与 messages 对应
+    valid: np.ndarray           # 向量可用的消息；不可用的消息仍保留在事件顺序里
 
     @property
-    def games(self): return sorted({r["game_id"] for r in self.records})
-
-    @classmethod
-    def load(cls,config):
-        config.validate()
-        release=json.loads((OBS/"release_manifest.json").read_text())
-        path=OBS/"messages.jsonl"
-        if config.verify_data_hashes:
-            assert sha(path)==release["artifact_sha256"]["messages.jsonl"]
-        records=[json.loads(l) for l in path.read_text().splitlines()]
-        entry=release["cached_assets"][config.representation]
-        cache=ROOT/entry["path"]
-        published=OBS/"assets"/Path(entry["path"]).name
-        asset=cache if cache.exists() else published
-        if not asset.exists(): raise FileNotFoundError("Restore assets with python3 project/experiments/style_observations/transfer.py --restore")
-        if config.verify_data_hashes: assert sha(asset)==entry["sha256"]
-        archive=np.load(asset)
-        assert archive["ids"].tolist()==[r["record_id"] for r in records]
-        vectors=archive["vectors"].astype(np.float64)
-        index_path=OBS/"embedding_index.jsonl"
-        if config.verify_data_hashes: assert sha(index_path)==release["artifact_sha256"]["embedding_index.jsonl"]
-        status={r["record_id"]:r for r in (json.loads(l) for l in index_path.read_text().splitlines()) if r["model"]==config.representation}
-        valid=np.array([status[r["record_id"]]["valid"] and not status[r["record_id"]]["truncated"] for r in records])
-        valid &= np.isfinite(vectors).all(1)
-        assert vectors.shape==(len(records),768)
-        assert [(r["game_id"],r["amindex"]) for r in records]==sorted((r["game_id"],r["amindex"]) for r in records)
-        return cls(records,vectors,valid,{"release_sha256":sha(OBS/"release_manifest.json"),
-            "messages_sha256":sha(path),"vector_sha256":entry["sha256"],"revision":entry["revision"],
-            "representation":config.representation,"total_messages":len(records),"valid_messages":int(valid.sum())})
+    def games(self) -> list[int]:
+        return sorted(self.messages["game_id"].unique().tolist())
 
 
-def public_context(records,config):
-    result=[]
-    for r in records:
-        year=float(r["year"])-config.calendar_origin_year
-        values={"year":year,"year_squared":year**2,"fall":float(r["season"]=="Fall"),"winter":float(r["season"]=="Winter")}
-        result.append([values[k] for k in config.environment_features])
-    return np.asarray(result,dtype=float).reshape(len(records),len(config.environment_features))
+def load_observations(representation: str) -> Observations:
+    messages = Processor().load()
+    vectors = embeddings.encode_messages(messages, representation).astype(np.float64)
+    return Observations(messages, vectors, np.isfinite(vectors).all(axis=1))
+
+
+def public_context(messages: pd.DataFrame, config: ExperimentConfig) -> np.ndarray:
+    """每条消息发出前就公开的阶段变量，列按 ``config.environment_features`` 排列。"""
+    year = messages["years"].to_numpy(dtype=float) - config.calendar_origin_year
+    season = messages["seasons"].to_numpy()
+    columns = {
+        "year": year,
+        "year_squared": year**2,
+        "fall": (season == "Fall").astype(float),
+        "winter": (season == "Winter").astype(float),
+    }
+    if not config.environment_features:
+        return np.empty((len(messages), 0))
+    return np.column_stack([columns[name] for name in config.environment_features])
 
 
 @dataclass
 class PreparedFold:
-    dataset: ObservationDataset
-    train_games: tuple[int,...]
-    test_games: tuple[int,...]
-    transformed: np.ndarray
-    residuals: np.ndarray
-    environment: np.ndarray
+    observations: Observations
+    train_games: tuple[int, ...]
+    test_games: tuple[int, ...]
+    transformed: np.ndarray             # (n, K) 投影并按训练局尺度标准化后的风格 z；不可用的行为 NaN
+    residuals: np.ndarray               # z 减去环境分量；收信和发信都用这一口径
+    environment: np.ndarray             # (n, K) 公共阶段分量 E
     projection: PCA
     projection_scale: np.ndarray
     context_mean: np.ndarray
     context_scale: np.ndarray
-    context_coefficients: np.ndarray
+    context_coefficients: np.ndarray    # 环境映射 C 的后验均值，(1 + 阶段变量数, K)
     context_covariance: np.ndarray
 
 
-def prepare_fold(dataset,train_games,test_games,config):
-    train_games,test_games=tuple(sorted(train_games)),tuple(sorted(test_games))
-    if not train_games or not test_games or set(train_games)&set(test_games): raise ValueError("Require nonempty disjoint train/test games")
-    if (set(train_games)|set(test_games))-set(dataset.games): raise ValueError("Unknown game")
-    train=np.array([r["game_id"] in train_games for r in dataset.records]) & dataset.valid
-    if train.sum()<=config.n_components: raise ValueError("Too few valid training messages for PCA")
-    pca=PCA(n_components=config.n_components,svd_solver="randomized",random_state=config.random_seed)
-    train_z=pca.fit_transform(dataset.vectors[train])
-    scale=train_z.std(0,ddof=0)
-    if np.any(scale<1e-10): raise ValueError("Degenerate projection; reduce n_components")
-    z=np.full((len(dataset.records),config.n_components),np.nan)
-    z[dataset.valid]=pca.transform(dataset.vectors[dataset.valid])/scale
-    context=public_context(dataset.records,config)
-    mean=context[train].mean(0)
-    cscale=context[train].std(0)
-    cscale=np.where(cscale>1e-10,cscale,1.)
-    q=np.column_stack([np.ones(len(context)),(context-mean)/cscale])
+def prepare_fold(observations: Observations, train_games, test_games,
+                 config: ExperimentConfig) -> PreparedFold:
+    train_games, test_games = tuple(sorted(train_games)), tuple(sorted(test_games))
+    if not train_games or not test_games or set(train_games) & set(test_games):
+        raise ValueError("训练局和留出局都不能为空，也不能重叠")
+    if (set(train_games) | set(test_games)) - set(observations.games):
+        raise ValueError("语料里没有这一局")
+    messages, valid = observations.messages, observations.valid
+    train = messages["game_id"].isin(train_games).to_numpy() & valid
+    if train.sum() <= config.n_components:
+        raise ValueError("训练局的可用消息少于 PCA 维数")
+
+    pca = PCA(n_components=config.n_components, svd_solver="randomized", random_state=config.random_seed)
+    train_z = pca.fit_transform(observations.vectors[train])
+    scale = train_z.std(0, ddof=0)
+    if np.any(scale < 1e-10):
+        raise ValueError("有投影坐标在训练局里没有变化，请减小 n_components")
+    z = np.full((len(messages), config.n_components), np.nan)
+    z[valid] = pca.transform(observations.vectors[valid]) / scale
+
+    context = public_context(messages, config)
+    mean = context[train].mean(0)
+    context_scale = context[train].std(0)
+    context_scale = np.where(context_scale > 1e-10, context_scale, 1.0)
+    q = np.column_stack([np.ones(len(context)), (context - mean) / context_scale])
     if config.include_environment:
-        precision=np.eye(q.shape[1])/config.environment_prior_sd**2
-        a=precision+q[train].T@q[train]/config.environment_noise_sd**2
-        covariance=np.linalg.inv(a)
-        coefficients=np.linalg.solve(a,q[train].T@z[train]/config.environment_noise_sd**2)
-        environment=q@coefficients
+        # 每个坐标一个零中心高斯先验的线性回归，取后验均值
+        precision = np.eye(q.shape[1]) / config.environment_prior_sd**2
+        a = precision + q[train].T @ q[train] / config.environment_noise_sd**2
+        covariance = np.linalg.inv(a)
+        coefficients = np.linalg.solve(a, q[train].T @ z[train] / config.environment_noise_sd**2)
+        environment = q @ coefficients
     else:
-        covariance=np.eye(q.shape[1])*config.environment_prior_sd**2
-        coefficients=np.zeros((q.shape[1],config.n_components))
-        environment=np.zeros_like(z)
-    return PreparedFold(dataset,train_games,test_games,z,z-environment,environment,pca,scale,mean,cscale,coefficients,covariance)
+        covariance = np.eye(q.shape[1]) * config.environment_prior_sd**2
+        coefficients = np.zeros((q.shape[1], config.n_components))
+        environment = np.zeros_like(z)
+    return PreparedFold(observations, train_games, test_games, z, z - environment, environment,
+                        pca, scale, mean, context_scale, coefficients, covariance)

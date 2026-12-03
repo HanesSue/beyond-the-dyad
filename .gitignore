@@ -49,12 +49,8 @@ __pycache__/
 .eggs/
 build/
 dist/
-.venv/
-.venv-style-probe/
-.venv-convokit-probe/
-.venv-cognitive/
-.cache/cognitive/
-.cache/style-probe/
+.venv*/
+.cache/
 venv/
 env/
 .env
@@ -64,6 +60,9 @@ env/
 .ruff_cache/
 .coverage
 htmlcov/
+
+# ===== 实验与脚本的运行结果（见 AGENTS.md）=====
+project/outputs/
 
 # ===== R =====
 .Rhistory
