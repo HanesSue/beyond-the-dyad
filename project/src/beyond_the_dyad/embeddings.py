@@ -39,11 +39,71 @@ ENCODERS = {
 
 # 本文件位于 project/src/beyond_the_dyad/，缓存放在仓库根目录被 Git 忽略的 .cache/ 下
 CACHE_DIR = Path(__file__).resolve().parents[3] / ".cache" / "embeddings"
+CACHE_VERSION = 2
+
+
+def cache_path(name: str, cache_dir: Path = CACHE_DIR) -> Path:
+    return Path(cache_dir) / f"{name}-{ENCODERS[name].revision[:12]}.npz"
+
+
+def message_digest(messages: pd.DataFrame) -> str:
+    return hashlib.sha256("\x1e".join(messages["messages"].tolist()).encode("utf-8")).hexdigest()
+
+
+def _read_cache(messages: pd.DataFrame, name: str, cache_dir: Path) -> dict | None:
+    path = cache_path(name, cache_dir)
+    if not path.exists():
+        return None
+    required = {"schema_version", "encoder_revision", "text_sha256", "vectors", "game_id",
+                "absolute_message_index", "token_lengths", "max_sequence_length", "truncated"}
+    try:
+        with np.load(path, allow_pickle=False) as cached:
+            if not required <= set(cached.files):
+                return None   # 旧缓存缺少截断／身份信息，不能默默当作完整有效观测
+            data = {k: cached[k] for k in cached.files}
+        if (int(data["schema_version"]) != CACHE_VERSION
+                or str(data["encoder_revision"]) != ENCODERS[name].revision
+                or str(data["text_sha256"]) != message_digest(messages)):
+            return None
+        for key in ("game_id", "absolute_message_index"):
+            if not np.array_equal(data[key], messages[key].to_numpy()):
+                return None
+        n = len(messages)
+        if data["vectors"].shape != (n, 768) or data["token_lengths"].shape != (n,) or data["truncated"].shape != (n,):
+            return None
+        if int(data["max_sequence_length"]) <= 0 or (data["token_lengths"] < 0).any():
+            return None
+        if not np.array_equal(data["truncated"], data["token_lengths"] > int(data["max_sequence_length"])):
+            return None
+        data["valid"] = np.isfinite(data["vectors"]).all(1) & ~data["truncated"].astype(bool)
+        return data
+    except (OSError, ValueError, KeyError):
+        return None
+
+
+def cached_metadata(messages: pd.DataFrame, name: str, cache_dir: Path = CACHE_DIR) -> dict:
+    """读取经身份、原文、版本和形状核查的状态；截断消息不作为完整观测。"""
+    data = _read_cache(messages, name, cache_dir)
+    if data is None:
+        raise ValueError("没有匹配且带完整状态的缓存；请编码消息或运行 restore_legacy_artifacts.py")
+    path = cache_path(name, cache_dir)
+    digest = hashlib.sha256()
+    with path.open("rb") as f:
+        for block in iter(lambda: f.read(1024 * 1024), b""):
+            digest.update(block)
+    return {"valid": data["valid"], "truncated": data["truncated"], "token_lengths": data["token_lengths"],
+            "provenance": {"encoder": ENCODERS[name].repo_id, "revision": ENCODERS[name].revision,
+                           "text_sha256": str(data["text_sha256"]), "cache_sha256": digest.hexdigest(),
+                           "cache_schema": CACHE_VERSION, "valid_messages": int(data["valid"].sum()),
+                           "truncated_messages": int(data["truncated"].sum())}}
 
 
 def load_encoder(name: str, device: str = "cpu") -> SentenceTransformer:
-    import torch
-    from sentence_transformers import SentenceTransformer
+    try:
+        import torch
+        from sentence_transformers import SentenceTransformer
+    except ImportError as exc:
+        raise ImportError("没有匹配的向量缓存；编码新消息需要 uv sync --extra embed。也可先恢复历史向量缓存。") from exc
 
     spec = ENCODERS[name]
     # StyleDistance 以 bfloat16 保存，默认会按 bfloat16 加载；统一用 float32
@@ -70,17 +130,19 @@ def encode_messages(messages: pd.DataFrame, name: str, cache_dir: Path = CACHE_D
 
     结果缓存在 ``cache_dir/{name}-{版本前 12 位}.npz``；缓存只在消息原文完全相同时复用。
     """
-    spec = ENCODERS[name]
     texts = messages["messages"].tolist()
-    digest = hashlib.sha256("\x1e".join(texts).encode("utf-8")).hexdigest()
-    path = Path(cache_dir) / f"{name}-{spec.revision[:12]}.npz"
-    if path.exists():
-        with np.load(path) as cached:
-            if str(cached["text_sha256"]) == digest:
-                return cached["vectors"]
-    vectors = encode(texts, load_encoder(name), batch_size=batch_size, show_progress_bar=show_progress_bar)
+    cached = _read_cache(messages, name, cache_dir)
+    if cached is not None:
+        return cached["vectors"]
+    encoder = load_encoder(name)
+    lengths = np.array([len(ids) for ids in encoder.tokenizer(texts)["input_ids"]])
+    vectors = encode(texts, encoder, batch_size=batch_size, show_progress_bar=show_progress_bar)
+    path = cache_path(name, cache_dir)
     path.parent.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(path, vectors=vectors, text_sha256=np.array(digest),
+    np.savez_compressed(path, vectors=vectors, text_sha256=np.array(message_digest(messages)),
+                        schema_version=CACHE_VERSION, encoder_revision=ENCODERS[name].revision,
+                        token_lengths=lengths, max_sequence_length=encoder.max_seq_length,
+                        truncated=lengths > encoder.max_seq_length,
                         game_id=messages["game_id"].to_numpy(),
                         absolute_message_index=messages["absolute_message_index"].to_numpy())
     return vectors
