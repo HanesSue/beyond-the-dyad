@@ -27,6 +27,7 @@ outputs/                   运行结果（被 git 忽略）
 ```sh
 uv sync          # 全部依赖和开发工具，含 sentence-transformers 和 torch
 uv run pytest    # 测试；第一次运行会下载两个编码器
+uv run ruff format && uv run ruff check   # PEP 8 格式与检查
 ```
 
 添加依赖用 `uv add`，不要用 pip，也不要另建虚拟环境。

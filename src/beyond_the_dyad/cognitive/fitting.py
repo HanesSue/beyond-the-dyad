@@ -26,7 +26,7 @@ class ModelResult:
     train_mask: np.ndarray
     test_mask: np.ndarray
     predictions: dict[str, np.ndarray]
-    grid: list[dict]                    # 网格上每个候选的训练边际似然和系数
+    grid: list[dict]  # 网格上每个候选的训练边际似然和系数
 
 
 @dataclass
@@ -34,16 +34,22 @@ class FoldResult:
     config: ExperimentConfig
     prepared: PreparedFold
     models: dict[str, ModelResult]
-    comparison: pd.DataFrame            # 每个模型在训练局、留出局上的逐局平均
+    comparison: pd.DataFrame  # 每个模型在训练局、留出局上的逐局平均
     per_game: pd.DataFrame
 
 
-def fit_model(prepared: PreparedFold, config: ExperimentConfig, model: str,
-              residuals: np.ndarray | None = None) -> ModelResult:
+def fit_model(
+    prepared: PreparedFold,
+    config: ExperimentConfig,
+    model: str,
+    residuals: np.ndarray | None = None,
+) -> ModelResult:
     residuals = prepared.residuals if residuals is None else residuals
     messages = prepared.observations.messages
     # 基线和完全汇聚模型里 tau² 不起作用
-    tau_grid = (0.0,) if model in {"baseline", "fully_pooled"} else config.tau2_grid
+    tau_grid = (
+        (0.0,) if model in {"baseline", "fully_pooled"} else config.tau2_grid
+    )
     grid, best = [], None
     for tau in tau_grid:
         trials = replay(messages, residuals, config, model, float(tau))
@@ -53,22 +59,52 @@ def fit_model(prepared: PreparedFold, config: ExperimentConfig, model: str,
         train = trials.subset(train_mask)
         for noise in config.output_noise_sd_grid:
             posterior = fit_coefficients(train, noise, config)
-            grid.append({"tau2": float(tau), "noise_sd": noise, "train_log_evidence": posterior.log_evidence,
-                         "coefficients": dict(zip(posterior.names, posterior.mean.tolist(), strict=True))})
+            grid.append(
+                {
+                    "tau2": float(tau),
+                    "noise_sd": noise,
+                    "train_log_evidence": posterior.log_evidence,
+                    "coefficients": dict(
+                        zip(
+                            posterior.names,
+                            posterior.mean.tolist(),
+                            strict=True,
+                        )
+                    ),
+                }
+            )
             if best is None or posterior.log_evidence > best[0]:
-                best = (posterior.log_evidence, tau, posterior, trials, train_mask, test_mask)
+                best = (
+                    posterior.log_evidence,
+                    tau,
+                    posterior,
+                    trials,
+                    train_mask,
+                    test_mask,
+                )
     _, tau, posterior, trials, train_mask, test_mask = best
     if not test_mask.any():
         raise ValueError("留出局里没有校准之后的目标")
-    return ModelResult(model, float(tau), posterior, trials, train_mask, test_mask,
-                       predict(trials, posterior), grid)
+    return ModelResult(
+        model,
+        float(tau),
+        posterior,
+        trials,
+        train_mask,
+        test_mask,
+        predict(trials, posterior),
+        grid,
+    )
 
 
-def compare(results: dict[str, ModelResult]) -> tuple[pd.DataFrame, pd.DataFrame]:
+def compare(
+    results: dict[str, ModelResult],
+) -> tuple[pd.DataFrame, pd.DataFrame]:
     """逐局汇总对数分数、RMSE 和相对基线的分差，再对局等权平均。
 
-    所有模型必须评分同一组目标。``delta_with_other_partner_history`` 只看发言前收到过
-    其他来源消息的目标。
+    所有模型必须评分同一组目标。
+    ``delta_with_other_partner_history`` 只看发言前收到过其他来源
+    消息的目标。
     """
     reference = results.get("baseline")
     rows = []
@@ -76,7 +112,10 @@ def compare(results: dict[str, ModelResult]) -> tuple[pd.DataFrame, pd.DataFrame
         if reference is not None:
             if not np.array_equal(res.trials.rows, reference.trials.rows):
                 raise ValueError(f"{name} 与 baseline 评分的目标不同")
-            delta = res.predictions["log_score"] - reference.predictions["log_score"]
+            delta = (
+                res.predictions["log_score"]
+                - reference.predictions["log_score"]
+            )
         else:
             delta = np.full(len(res.trials.Y), np.nan)
         games = res.trials.metadata["game_id"].to_numpy()
@@ -89,33 +128,49 @@ def compare(results: dict[str, ModelResult]) -> tuple[pd.DataFrame, pd.DataFrame
             scores = res.predictions["log_score"][mask]
             errors = res.predictions["squared_error"][mask]
             third = mask & has_others
-            rows.append({
-                "model": name,
-                "split": "test" if np.any(res.test_mask & mask) else "train",
-                "game_id": int(g),
-                "n_targets": int(mask.sum()),
-                "mean_log_score": float(scores.mean()),
-                "mean_log_score_per_coordinate": float(scores.mean() / k),
-                "rmse": float(np.sqrt(errors.mean())),
-                "delta_log_score_vs_baseline": float(np.mean(delta[mask])) if reference else None,
-                "targets_with_other_partner_history": int(third.sum()),
-                "delta_with_other_partner_history":
-                    float(delta[third].mean()) if reference and third.any() else None,
-            })
+            rows.append(
+                {
+                    "model": name,
+                    "split": "test"
+                    if np.any(res.test_mask & mask)
+                    else "train",
+                    "game_id": int(g),
+                    "n_targets": int(mask.sum()),
+                    "mean_log_score": float(scores.mean()),
+                    "mean_log_score_per_coordinate": float(scores.mean() / k),
+                    "rmse": float(np.sqrt(errors.mean())),
+                    "delta_log_score_vs_baseline": float(np.mean(delta[mask]))
+                    if reference
+                    else None,
+                    "targets_with_other_partner_history": int(third.sum()),
+                    "delta_with_other_partner_history": float(
+                        delta[third].mean()
+                    )
+                    if reference and third.any()
+                    else None,
+                }
+            )
     per_game = pd.DataFrame(rows)
     summary = per_game.groupby(["model", "split"], as_index=False).agg(
         games=("game_id", "nunique"),
         n_targets=("n_targets", "sum"),
         mean_game_log_score=("mean_log_score", "mean"),
-        mean_game_log_score_per_coordinate=("mean_log_score_per_coordinate", "mean"),
+        mean_game_log_score_per_coordinate=(
+            "mean_log_score_per_coordinate",
+            "mean",
+        ),
         mean_game_rmse=("rmse", "mean"),
         mean_game_delta_vs_baseline=("delta_log_score_vs_baseline", "mean"),
     )
     return summary, per_game
 
 
-def run_fold(observations: Observations, config: ExperimentConfig, test_games=(12,),
-             train_games=None) -> FoldResult:
+def run_fold(
+    observations: Observations,
+    config: ExperimentConfig,
+    test_games=(12,),
+    train_games=None,
+) -> FoldResult:
     """一折：默认除留出局以外的局全部用来训练。"""
     config.validate()
     if train_games is None:

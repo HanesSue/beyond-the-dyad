@@ -54,6 +54,11 @@
 - 模型、向量和其他下载或生成的大文件放 `.cache/` 或 HuggingFace 的默认缓存，不提交。
 - 提交前看 `git status`，确认没有运行结果、缓存、数据副本、大文件或密钥。
 
+## 代码风格
+
+- 遵循 PEP 8：代码行宽 79，注释和文档字符串 72，设置写在 `pyproject.toml`。
+- 提交前运行 `uv run ruff format` 和 `uv run ruff check`，两者都要通过。
+
 ## 测试
 
 - 提交前运行 `uv run pytest`。需要下载编码器的测试标记为 `embed`，第一次运行会下载两个模型（各约 500 MB）；可以用 `uv run pytest -m "not embed"` 跳过。

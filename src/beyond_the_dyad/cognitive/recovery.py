@@ -17,30 +17,69 @@ from .replay import replay
 DEFAULT_TRUTH = {"phi": 0.3, "kappa": 0.15, "rho": 0.25}
 
 
-def recovery_check(prepared: PreparedFold, config: ExperimentConfig, true_model: str = "hierarchical",
-                   true_tau2: float = 1.0, true_noise_sd: float = 1.0, true_coefficients: dict | None = None,
-                   seed: int = 20261203, compare_models: bool = True) -> dict:
+def recovery_check(
+    prepared: PreparedFold,
+    config: ExperimentConfig,
+    true_model: str = "hierarchical",
+    true_tau2: float = 1.0,
+    true_noise_sd: float = 1.0,
+    true_coefficients: dict | None = None,
+    seed: int = 20261203,
+    compare_models: bool = True,
+) -> dict:
     truth = true_coefficients or DEFAULT_TRUTH
-    generated = replay(prepared.observations.messages, prepared.residuals, config, true_model, true_tau2,
-                       simulate_coefficients=truth, simulation_noise_sd=true_noise_sd, seed=seed)
-    train_mask = generated.metadata["game_id"].isin(prepared.train_games).to_numpy()
+    generated = replay(
+        prepared.observations.messages,
+        prepared.residuals,
+        config,
+        true_model,
+        true_tau2,
+        simulate_coefficients=truth,
+        simulation_noise_sd=true_noise_sd,
+        seed=seed,
+    )
+    train_mask = (
+        generated.metadata["game_id"].isin(prepared.train_games).to_numpy()
+    )
     # 在真实的 tau² 和噪声下估计系数
-    conditional = fit_coefficients(generated.subset(train_mask), true_noise_sd, config)
-    coefficients = pd.DataFrame([
-        row | {"true_value": truth[row["parameter"]], "error": row["mean"] - truth[row["parameter"]],
-               "true_in_95": row["lower_95"] <= truth[row["parameter"]] <= row["upper_95"]}
-        for row in conditional.table()
-    ])
+    conditional = fit_coefficients(
+        generated.subset(train_mask), true_noise_sd, config
+    )
+    coefficients = pd.DataFrame(
+        [
+            row
+            | {
+                "true_value": truth[row["parameter"]],
+                "error": row["mean"] - truth[row["parameter"]],
+                "true_in_95": row["lower_95"]
+                <= truth[row["parameter"]]
+                <= row["upper_95"],
+            }
+            for row in conditional.table()
+        ]
+    )
     fitted, comparison, per_game = {}, pd.DataFrame(), pd.DataFrame()
     if compare_models:
-        fitted = {m: fit_model(prepared, config, m, residuals=generated.generated_residuals)
-                  for m in config.models}
+        fitted = {
+            m: fit_model(
+                prepared, config, m, residuals=generated.generated_residuals
+            )
+            for m in config.models
+        }
         comparison, per_game = compare(fitted)
     return {
-        "truth": {"model": true_model, "tau2": true_tau2, "noise_sd": true_noise_sd,
-                  "coefficients": truth, "seed": seed},
+        "truth": {
+            "model": true_model,
+            "tau2": true_tau2,
+            "noise_sd": true_noise_sd,
+            "coefficients": truth,
+            "seed": seed,
+        },
         "coefficients": coefficients,
         "comparison": comparison,
         "per_game": per_game,
-        "selected": {m: {"tau2": r.tau2, "noise_sd": r.posterior.noise_sd} for m, r in fitted.items()},
+        "selected": {
+            m: {"tau2": r.tau2, "noise_sd": r.posterior.noise_sd}
+            for m, r in fitted.items()
+        },
     }

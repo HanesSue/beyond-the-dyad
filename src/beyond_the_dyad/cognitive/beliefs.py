@@ -1,7 +1,8 @@
-"""P 对交流对象的信念：共享层 g 与伙伴层 theta 的高斯后验，逐坐标解析计算。
+"""P 对交流对象的信念：共享层 g 与伙伴层 theta 的高斯后验。
 
-输入只有 P 收到的消息，按来源 j 累计成两项统计：
-``weights[j] = Σ 1/r``，``sums[j] = Σ x/r``。``b`` 是 P 的个人基线，用作共享层的先验中心。
+各坐标独立，解析计算。输入只有 P 收到的消息，按来源 j 累计成
+两项统计：``weights[j] = Σ 1/r``，``sums[j] = Σ x/r``。``b`` 是
+P 的个人基线，用作共享层的先验中心。
 """
 
 from __future__ import annotations
@@ -36,9 +37,12 @@ def moments(weights, sums, b, partner, model, tau2, v0):
 def readout(weights, sums, b, partner, model, tau2, config):
     """产出时读取的预期，以及 (共享层均值, 伙伴均值, 伙伴方差)。
 
-    层级模型按 ``readout_partner_weight`` 混合共享层和伙伴层；其余模型读伙伴均值。
+    层级模型按 ``readout_partner_weight`` 混合共享层和伙伴层；
+    其余模型读伙伴均值。
     """
-    mg, mj, var = moments(weights, sums, b, partner, model, tau2, config.shared_prior_variance)
+    mg, mj, var = moments(
+        weights, sums, b, partner, model, tau2, config.shared_prior_variance
+    )
     if model == "hierarchical":
         a = config.readout_partner_weight
         return (1 - a) * mg + a * mj, mg, mj, var

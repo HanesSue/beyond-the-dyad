@@ -1,4 +1,8 @@
-"""脚本共用的结果读写：结果写到仓库根目录被 Git 忽略的 ``outputs/<名称>/``，文本一律 UTF-8、LF。"""
+"""脚本共用的结果读写。
+
+结果写到仓库根目录被 Git 忽略的 ``outputs/<名称>/``，文本一律
+UTF-8、LF。
+"""
 
 from __future__ import annotations
 
@@ -19,7 +23,10 @@ def output_dir(name: str) -> Path:
 
 
 def to_builtin(value):
-    """把 numpy 和 pandas 的值转成可写入 JSON 的内置类型；NaN 与无穷写成 null。"""
+    """把 numpy 和 pandas 的值转成可写入 JSON 的内置类型。
+
+    NaN 与无穷写成 null。
+    """
     if isinstance(value, (pd.Series, dict)):
         return {str(k): to_builtin(v) for k, v in dict(value).items()}
     if isinstance(value, pd.DataFrame):
@@ -38,9 +45,13 @@ def to_builtin(value):
 
 
 def write_json(path: Path, value) -> None:
-    text = json.dumps(to_builtin(value), ensure_ascii=False, indent=2, allow_nan=False)
+    text = json.dumps(
+        to_builtin(value), ensure_ascii=False, indent=2, allow_nan=False
+    )
     Path(path).write_text(text + "\n", encoding="utf-8", newline="\n")
 
 
 def write_csv(path: Path, rows) -> None:
-    pd.DataFrame(rows).to_csv(path, index=False, encoding="utf-8", lineterminator="\n")
+    pd.DataFrame(rows).to_csv(
+        path, index=False, encoding="utf-8", lineterminator="\n"
+    )
