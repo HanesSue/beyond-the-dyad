@@ -528,5 +528,5 @@ v0、v1、CISR 和 StyleDistance 都处理相同的 108 条新文本；两个冻
 
 核对最终Notebook哈希、当前全部代码哈希、19个保存输出哈希，报告留存于结果根目录。完整12折、来源重分配、未见消息安慰剂、内容／复制控制及记忆成本解释仍未完成。环境项只有公共阶段，未声称控制全部真实交流条件；条件区间不作为聚类人口显著性或因果证据。
 
-设计见[22](22-cognitive-model-experiment-design.zh.md)，新增代码／pipeline／参数修改与重跑依赖、真实数值示例见[23](23-cognitive-model-code-guide.zh.md)。更新文档索引与根入口；本轮不提交或推送Git。
+设计见[22](../22-cognitive-model-experiment-design.zh.md)，新增代码／pipeline／参数修改与重跑依赖、真实数值示例见[23](https://github.com/HanesSue/beyond-the-dyad/blob/21b21e7/project/docs/23-cognitive-model-code-guide.zh.md)。更新文档索引与根入口；本轮不提交或推送Git。
 

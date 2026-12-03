@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | `datasets/diplomacy/` | 原始语料（JSONL） | 只读，不改不增。用 `beyond_the_dyad.diplomacy.Processor` 读取；`csv/` 是旧导出，不要使用 |
 | `project/src/beyond_the_dyad/` | 核心包：后续研究复用的代码 | 每个改动都要有测试；不放一次性分析、不写文件到仓库 |
-| `project/experiments/` | 实验脚本 | 不进核心包；调用核心包完成测量；共用工具放 `_shared.py`、`_consistency.py` |
+| `project/experiments/` | 实验脚本 | 不进核心包；调用核心包完成测量；共用工具放 `_shared.py`、`_consistency.py`，认知模型的模块放 `cognitive_model/` |
 | `project/experiments/materials/` | 人工材料：审阅过的三元组、人工标注 | 随 git 保存；修改时记下谁、何时、为什么 |
 | `project/scripts/` | 为文档出图出表的分析脚本 | 文档引用的图写到 `project/docs/assets/` |
 | `project/tests/` | pytest 测试 | 参考数据放 `project/tests/data/`，保持在 KB 级 |
@@ -65,7 +65,7 @@
 ## 文档
 
 - `project/docs/` 用中文；论文在 `project/docs/paper/`，用英文和 ACM sigconf 格式，篇幅精炼。
-- 现行方案写在 `project/docs/` 的编号文档里，按主题组织。不要每做一步就新建一份编号文档；过程性的讨论写进已有文档、PR 说明或 `project/docs/style-measurement-log/`。
+- 现行方案写在 `project/docs/` 的编号文档里，按主题组织。不要每做一步就新建一份编号文档；过程性的讨论写进已有文档、PR 说明或 `project/docs/research-log/`。
 - `project/docs/README.md` 里的项目阶段、任务状态和组员决定，只在组员明确同意后修改。记录决定时写清楚是谁、在什么时候做的决定。与你对话的那位组员，不代表全组。
 - 文档里的链接用相对路径；要引用已从仓库删除的文件，用指向具体 commit 的 GitHub 永久链接。
 

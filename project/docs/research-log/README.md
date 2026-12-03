@@ -1,13 +1,13 @@
-# 风格测量过程记录
+# 研究过程记录
 
-2026 年 11 月 30 日至 12 月 1 日风格测量阶段的计划、讨论、试测和核查记录，按时间顺序编号；正文里“见 07”“见 14”这类引用即指这些编号。06（特征定义）是现行文档，在上级目录。
+2026 年 11 月 30 日至 12 月 2 日风格测量和认知模型设计的计划、讨论、试测和核查记录，按时间顺序编号；正文里“见 07”“见 14”这类引用即指这些编号。06（特征定义）和 22（认知模型设计）是现行文档，在上级目录。
 
 这些是历史记录，现行方案以上级目录的文档为准：
 
-- 文中的“用户”指负责这一阶段的组员，记录的是那一轮的决定。
-- 文中引用的代码、数据和结果链接到 commit `e351b87`。
+- 文中的“用户”指 Luis Zhang，记录的是那一轮的决定。
+- 文中引用的代码、数据和结果链接到 commit `e351b87`；认知模型最初的代码、notebook、代码指南（23）和结果在 commit `21b21e7`。
 - 对应的实验脚本在 [project/experiments/](../../experiments/README.md)；重跑的数字不一定与文中完全相同。
-- 18、19 描述的全语料观测数据和 `store.py` 接口已由核心包 `beyond_the_dyad` 取代，用法见根目录的 [README](../../../README.md)。
+- 18、19 描述的全语料观测数据和 `store.py` 接口已由核心包 `beyond_the_dyad` 取代，用法见根目录的 [README](../../../README.md)。05 的 S023 描述的独立虚拟环境、主 notebook 和 `project/results/` 已由 [cognitive_model/](../../experiments/cognitive_model/README.md) 取代，在 uv 环境里运行。
 
 | 文档 | 内容 | 对应的实验 |
 | --- | --- | --- |
@@ -26,3 +26,5 @@
 | [17 ConvoKit 适用性与试测](17-convokit-evaluation.zh.md) | 官方模块及 21／18／8 维比较；ConvoKit 已退出候选 | `convokit_probe.py` |
 | [18 完整风格观测交付](18-style-observation-handoff.zh.md) | 全语料观测数据与读取接口 | 核心包、`corpus_support.py` |
 | [19 风格建模直观说明](19-style-modeling-quick-guide.zh.md) | 用真实消息说明观测数据包含什么 | 核心包、`corpus_support.py` |
+| [20 双层贝叶斯模型草案](20-two-level-bayesian-model-draft.zh.md) | 共享层与伙伴层的结构、参数和手算例子；实现以 22 为准 | `cognitive_model/` |
+| [21 真实交流的覆盖缺口](21-real-conversation-model-coverage.zh.md) | 语境与信息内容、本人表达延续、即时回应、产出读取、近期性和社会因素，以及扩展的优先级 | `cognitive_model/` |

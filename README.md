@@ -15,11 +15,11 @@ project/
     features.py              18 项可解释风格特征（命中次数与适用机会）
     embeddings.py            CISR／StyleDistance 风格向量
     markers.py               先导分析用的 13 个粗略正则标记
-  experiments/               风格测量实验脚本，不属于核心包；materials/ 是人工材料
+  experiments/               实验脚本，不属于核心包；cognitive_model/ 是认知模型，materials/ 是人工材料
   scripts/                   为文档出图出表的分析脚本
   tests/                     测试
-  notebooks/                 检查风格观测的 Notebook
-  docs/                      文档；过程记录在 docs/style-measurement-log/，论文草稿在 docs/paper/
+  notebooks/                 检查风格观测和认知模型的 Notebook
+  docs/                      文档；过程记录在 docs/research-log/，论文草稿在 docs/paper/
   outputs/                   运行结果（被 git 忽略）
 ```
 
@@ -66,6 +66,7 @@ centre, concentration = embeddings.centroid(vectors[rows])
 
 ```sh
 uv run python project/experiments/style_challenge.py     # 各实验见 project/experiments/README.md
+uv run python project/experiments/model_comparison.py    # 四种认知模型的整局留出比较
 uv run python project/scripts/pilot_carryover.py         # 先导分析
 uv run python project/scripts/plot_pilot_carryover.py    # 先导分析的图，输出到 project/docs/assets/pilot/
 uv run python project/scripts/encode_messages.py         # 预先编码全部消息
