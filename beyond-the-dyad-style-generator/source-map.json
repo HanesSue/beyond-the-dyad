@@ -1,0 +1,9 @@
+{
+  "source_sha256": {
+    "project/style.py": "3e1aa0989feadb95676c9c2b767359858951c75556e0a46bca1225a47db1caa2",
+    "project/revise_style.py": "95b426d7be238d5cb54a13a7af7ec1c46e00c68635e1f7a422403d72df7acd8d",
+    "project/profile_style.py": "ab6c31035ec25e8e61124d3d6688f128e1a9a0678adc7cdcef0ea5cdc9da829d",
+    "project/style_generator_template.py": "d689d4265b039e3b710e52c8ac6af6c849a32e204ae1ea460b98b8a8710d504b"
+  },
+  "method": "Copy original AST statement source spans without rewriting extraction rules; direct clean-text re-encoding removes machine-local cache dependencies."
+}

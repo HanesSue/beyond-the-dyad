@@ -1,0 +1,10 @@
+{
+  "cisr": {
+    "repo_id": "AnnaWegmann/Style-Embedding",
+    "revision": "d7d0f5ca829316a8f5695e49dfce80b86db5e76c"
+  },
+  "styledistance": {
+    "repo_id": "StyleDistance/styledistance",
+    "revision": "b7df5f0b0480773c097ba3121d83ca32b71015ca"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "source_only": true,
+  "data_included": false,
+  "vectors_included": false,
+  "weights_included": false,
+  "files": [
+    {
+      "path": "README.zh.md",
+      "bytes": 4280,
+      "sha256": "0e358af7522ec7d81b49913dbf53df8d6badbb3fb5f90124451fc111f348c613"
+    },
+    {
+      "path": "VALIDATION.json",
+      "bytes": 536,
+      "sha256": "5d23194667040f906f4585fe2fbdf05d9d4eb769b66c11892e92849dc2922599"
+    },
+    {
+      "path": "encoders.json",
+      "bytes": 256,
+      "sha256": "1f19e361f7e0dfa909f09780dedbada1c24d4ca56e3f9bb9d294211137ea0116"
+    },
+    {
+      "path": "generate_style_vectors.py",
+      "bytes": 8162,
+      "sha256": "d689d4265b039e3b710e52c8ac6af6c849a32e204ae1ea460b98b8a8710d504b"
+    },
+    {
+      "path": "project/src/beyond_the_dyad/__init__.py",
+      "bytes": 174,
+      "sha256": "465a2e63f930075c2c1cd941ef04d718ffde3e45ca62c023529b8dd75c6a3c18"
+    },
+    {
+      "path": "project/src/beyond_the_dyad/diplomacy.py",
+      "bytes": 9151,
+      "sha256": "a921ae1667c69c979104d8f8179a1561bd793885a54c25f2f5f376ddc98f351e"
+    },
+    {
+      "path": "project/src/beyond_the_dyad/exposure.py",
+      "bytes": 2962,
+      "sha256": "de8c36d3d205ad370bfe3b8e58a3ab678df3a38e118dde8248778872df2d0180"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 619,
+      "sha256": "3f687b3de912623b37a4c4604ea2d67ff10f4fbaa9b22c2dc08321e86c07f49c"
+    },
+    {
+      "path": "source-map.json",
+      "bytes": 594,
+      "sha256": "771b34f94d0c678a30c36accd96c5c57e7b0d9fb24203a03ee504ccdc0786888"
+    },
+    {
+      "path": "style_rules.py",
+      "bytes": 13106,
+      "sha256": "ecfa0df97e4a0939f58bfa452dc8f12c7c43352b898f5449f4d5b29386cac37d"
+    },
+    {
+      "path": "tests/test_style_generator.py",
+      "bytes": 3170,
+      "sha256": "1de5f22f4007c34f685ad3b334ee9558d254fa49f23e50a310606e547a994ade"
+    },
+    {
+      "path": "uv.lock",
+      "bytes": 131962,
+      "sha256": "e8dae7cca6f8ac1edddc9d336ac09c410a68088d437cd2c3915546dce9fea777"
+    }
+  ]
+}
