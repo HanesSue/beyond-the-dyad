@@ -33,6 +33,7 @@ class EncoderSpec:
     revision: str  # HuggingFace 提交号
     kind: str  # style／authorship／semantic
     dimension: int
+    max_tokens: int  # 单条输入的最大 token 数（含特殊标记），超出截断
 
 
 ENCODERS: dict[str, EncoderSpec] = {
@@ -44,6 +45,7 @@ ENCODERS: dict[str, EncoderSpec] = {
             "d7d0f5ca829316a8f5695e49dfce80b86db5e76c",
             "style",
             768,
+            512,
         ),
         EncoderSpec(
             "styledistance",
@@ -51,12 +53,14 @@ ENCODERS: dict[str, EncoderSpec] = {
             "b7df5f0b0480773c097ba3121d83ca32b71015ca",
             "style",
             768,
+            512,
         ),
         EncoderSpec(
             "luar",
             "rrivera1849/LUAR-MUD",
             "f1db50251805ed69b43cf4f72ea2f0e231f36a1c",
             "authorship",
+            512,
             512,
         ),
         EncoderSpec(
@@ -65,6 +69,7 @@ ENCODERS: dict[str, EncoderSpec] = {
             "e8c3b32edf5434bc2275fc9bab85f82640a19130",
             "semantic",
             768,
+            384,
         ),
     )
 }
@@ -73,12 +78,16 @@ ENCODERS: dict[str, EncoderSpec] = {
 class Encoder:
     """一个已加载的编码器。
 
-    子类提供 ``max_length``、``token_lengths`` 和 ``_encode``。
+    子类提供 ``token_lengths`` 和 ``_encode``。
     """
 
     def __init__(self, spec: EncoderSpec, device: str = "cpu"):
         self.spec = spec
         self.device = device
+
+    @property
+    def max_length(self) -> int:
+        return self.spec.max_tokens
 
     def encode(
         self,
@@ -119,10 +128,6 @@ class SentenceTransformerEncoder(Encoder):
             model_kwargs={"dtype": torch.float32},
         )
 
-    @property
-    def max_length(self) -> int:
-        return self.model.max_seq_length
-
     def token_lengths(self, texts):
         return [len(ids) for ids in self.model.tokenizer(texts)["input_ids"]]
 
@@ -138,8 +143,6 @@ class SentenceTransformerEncoder(Encoder):
 
 class LuarEncoder(Encoder):
     """LUAR-MUD 的单条消息版本：RoBERTa 均值池化后接线性层。"""
-
-    MAX_LENGTH = 512
 
     def __init__(self, spec: EncoderSpec, device: str = "cpu"):
         super().__init__(spec, device)
@@ -184,10 +187,6 @@ class LuarEncoder(Encoder):
         self.linear.to(device).eval()
         self._torch = torch
 
-    @property
-    def max_length(self) -> int:
-        return self.MAX_LENGTH
-
     def token_lengths(self, texts):
         return [len(ids) for ids in self.tokenizer(texts)["input_ids"]]
 
@@ -205,7 +204,7 @@ class LuarEncoder(Encoder):
                 rows = order[start : start + batch_size]
                 batch = self.tokenizer(
                     [texts[i] for i in rows],
-                    max_length=self.MAX_LENGTH,
+                    max_length=self.max_length,
                     padding=True,
                     truncation=True,
                     return_tensors="pt",
@@ -215,6 +214,17 @@ class LuarEncoder(Encoder):
                 pooled = (hidden * mask).sum(1) / mask.sum(1).clamp(min=1e-9)
                 out[rows] = self.linear(pooled).cpu().numpy()
         return out
+
+
+def token_lengths(name: str, texts: Sequence[str]) -> np.ndarray:
+    """每条文本的 token 数（含首尾特殊标记），只加载分词器。"""
+    from transformers import AutoTokenizer
+
+    spec = ENCODERS[name]
+    tokenizer = AutoTokenizer.from_pretrained(
+        spec.repo_id, revision=spec.revision
+    )
+    return np.array([len(ids) for ids in tokenizer(list(texts))["input_ids"]])
 
 
 def load(name: str, device: str = "cpu") -> Encoder:

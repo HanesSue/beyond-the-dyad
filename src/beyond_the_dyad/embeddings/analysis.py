@@ -93,6 +93,13 @@ def cosine_shift(raw: np.ndarray, masked: np.ndarray) -> np.ndarray:
     return np.einsum("nd,nd->n", raw, masked)
 
 
+def canonical_correlations(a: np.ndarray, b: np.ndarray) -> list[float]:
+    """两组得分之间的典型相关（降序）。"""
+    qa, _ = np.linalg.qr(a - a.mean(0))
+    qb, _ = np.linalg.qr(b - b.mean(0))
+    return np.linalg.svd(qa.T @ qb, compute_uv=False).tolist()
+
+
 def subspace_overlap(a: np.ndarray, b: np.ndarray) -> float:
     """两组正交归一的行向量张成子空间的重合度，0 到 1。
 

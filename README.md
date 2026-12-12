@@ -9,7 +9,7 @@
 | 文档 | 内容 |
 | --- | --- |
 | [01 文献综述](docs/01-literature-review.zh.md) | 风格的对象与测量、认知适应模型、观察数据中社会影响的识别 |
-| [02 数据集与处理](docs/02-data.zh.md) | 两份语料与收发结构、内容遮盖、18 项风格特征与观测、风格编码器与向量结构 |
+| [02 数据集与处理](docs/02-data.zh.md) | 两份语料与收发结构、内容遮盖、18 项风格特征与观测、Diplomacy 的 forms20、风格编码器与向量结构 |
 | [03 建模与方法](docs/03-methods.zh.md) | 层级学习者与产出方程、回放与输入流、估计与控制设置、行为特征与生成数据 |
 | [04 实验设计与实验](docs/04-experiments.zh.md) | 配对改写、生成数据上的检验、人类数据上的估计、行为特征 |
 | [05 结论](docs/05-conclusions.zh.md) | 研究结论与限制 |
@@ -48,12 +48,14 @@ pdflatex main
 
 ## 运行
 
-结果写到被 git 忽略的 `outputs/<名称>/`，图写到 `docs/assets/figures/`。每个脚本用命令行参数配置，`--help` 列出全部选项，`--name` 改结果目录名，`--no-figure` 不重新生成图。`--corpus` 选择语料（`enron` 或 `diplomacy`，默认 `enron`），默认的结果目录名带语料名。下面的命令依次完成数据分析、编码与向量分析（只用于 Diplomacy）、配对改写、人类数据上的认知模型和生成数据上的检验，最后导出每条消息的风格观测。`simulation_study.py` 的图与人类数据比较，需要先运行同一语料的 `cognitive_model.py`。
+结果写到被 git 忽略的 `outputs/<名称>/`，图写到 `docs/assets/figures/`。每个脚本用命令行参数配置，`--help` 列出全部选项，`--name` 改结果目录名，`--no-figure` 不重新生成图。`--corpus` 选择语料（`enron` 或 `diplomacy`，默认 `enron`），默认的结果目录名带语料名。下面的命令依次完成数据分析、编码与向量分析和 forms20 风格观测（只用于 Diplomacy）、配对改写、人类数据上的认知模型和生成数据上的检验，最后导出每条消息的风格观测。`simulation_study.py` 的图与人类数据比较，需要先运行同一语料的 `cognitive_model.py`。
 
 ```sh
 uv run python scripts/data_analysis.py
 uv run python scripts/embed.py                       # 四个编码器 × 原文与遮盖文本
 uv run python scripts/embedding_analysis.py
+uv run python scripts/style_vectors.py               # forms20 与 CISR、StyleDistance 向量
+uv run python scripts/style_analysis.py
 uv run python scripts/rewrite_validation.py --corpus enron
 uv run python scripts/rewrite_validation.py --corpus diplomacy
 uv run python scripts/cognitive_model.py --corpus enron
@@ -64,7 +66,7 @@ uv run python scripts/export_observations.py --corpus enron
 uv run python scripts/export_observations.py --corpus diplomacy
 ```
 
-`embed.py` 可以只编码部分编码器或文本版本（`--encoders cisr luar --text masked`）；`--export DIR` 把每组向量连同消息键和编码器版本写成 npz，再加 `--pca K` 另写一个 CSV，含消息键和前 K 个标准化主成分得分。`rewrite_validation.py` 的 `--messages` 改抽取的消息数；`cognitive_model.py` 的 `--bootstrap` 改重抽样的次数，`--chunk` 改每批同时计算的重抽样次数（受显存限制），`--seed` 改随机种子；`simulation_study.py` 的 `--worlds` 改每个真值生成的世界数，`--chunk` 改每批估计的世界数。
+`embed.py` 可以只编码部分编码器或文本版本（`--encoders cisr luar --text masked`，`author` 是 forms20 的作者文本）；`style_vectors.py` 的 `--encoders` 不给名称时只计算 forms20；`--export DIR` 把每组向量连同消息键和编码器版本写成 npz，再加 `--pca K` 另写一个 CSV，含消息键和前 K 个标准化主成分得分。`rewrite_validation.py` 的 `--messages` 改抽取的消息数；`cognitive_model.py` 的 `--bootstrap` 改重抽样的次数，`--chunk` 改每批同时计算的重抽样次数（受显存限制），`--seed` 改随机种子；`simulation_study.py` 的 `--worlds` 改每个真值生成的世界数，`--chunk` 改每批估计的世界数。
 
 | 脚本 | 输出 | 文档中的位置 |
 | --- | --- | --- |
@@ -73,6 +75,8 @@ uv run python scripts/export_observations.py --corpus diplomacy
 | `rewrite_validation.py` | `rewrites.csv`：抽取的消息及三种改写；`validation.csv`：逐特征的内容变化、语域变化和相关；`summary.json`：模型版本与编码器相似度 | 04 第 1 节 |
 | `cognitive_model.py` | `fits.csv`：各设置下四个模型和三种输入流的估计；`profiles.csv`：$c$ 的剖面似然；`signatures.csv`：行为特征及对照之差的点估计与重抽样区间；`scores.csv`：留出一折的预测对数似然；`bootstrap.csv`：每次重抽样的估计；`per_feature.csv`：逐特征（Diplomacy 含 C01）的估计和行为特征；`gamma.csv`：记忆衰减；`summary.json`：区间与留出预测的合计 | 04 第 3、4 节 |
 | `simulation_study.py` | `calibration.json`：生成参数；`predictions.csv`：学习者对输入分配的预测；`worlds.csv`：每个世界的估计和行为特征；`summary.csv`：按真值和设置汇总的均值、标准差和 95% 范围；图 `model-predictions-<语料>`、`simulation-signatures-<语料>` | 03 第 1 节，04 第 2、4 节 |
+| `style_vectors.py` | `messages.csv.gz`：行号 `row`、消息编号 `message_id`（`g{局}-m{局内序号}`）、收发人、序号、阶段和原文；`author-text.jsonl.gz`：作者文本、转述与未解决引用、句段歧义和不计入选择的缩约，以及词数和句段数；`forms20-definitions.json`：20 项的编号、名称、机会单位、最少机会数和词表；`forms20/message-vectors.npz`：17,289 × 20 的 `values`（$c/n$）、`counts`、`opportunities`、`count_valid`、`value_valid`，以及 `message_ids`、`row_indices`、`axes`；`<编码器>/<编码器>-message-vectors.npz`：17,289 × 768 的 `vectors` 与 `valid_rows`；`<编码器>/token-diagnostics.npz`：每条输入的 token 数；`summary.json`：作者文本的标记计数、各项的可用消息与合计、编码器版本与可用行数 | 02 第 3、4 节 |
+| `style_analysis.py` | `forms20.csv`：forms20 每一项的可用消息、合并比率、命中率、分半信度、5／10／20 条发送块的覆盖和与 18 项特征对应项的发信人层面相关；`components.csv`：两个编码器前 K 个主成分的方差比例、方差来源（$\eta^2$）和分半信度；`correlations.csv`：主成分与 forms20、C01、长度和内容计数的 Spearman 相关；`probes.csv`：探针 $R^2$；`summary.json`：谱、平行分析、个体识别、与遮盖文本向量的余弦和两个编码器的典型相关 | 02 第 3、4 节 |
 | `export_observations.py` | `messages.csv`：每条消息的收发信息、18 项特征和 C01 的命中次数（`c_`）与适用机会数（`n_`），以及保留各维的标准化风格（`x_`）和观测噪声（`r_`）；`learners.csv`：每名学习者的观测数、各维基线（`b_`）及其后验方差（`var_`）；`dimensions.csv`：各维的尺度、发信人内部方差、二项部分、有观测的消息数、观测噪声中位数和 $V$ | 02 第 3 节，03 第 3 节 |
 
 核心包也可以直接调用：
@@ -104,6 +108,8 @@ src/beyond_the_dyad/       核心包
   corpus.py                两份语料的统一消息表与内容遮盖
   masking.py               遮盖 Diplomacy 的游戏内容（国家、地名、部队指令等）
   features.py              18 项可解释风格特征（命中次数与适用机会）
+  forms.py                 forms20：作者文本与 20 项词形和形式计数（Diplomacy）
+  measurement.py           风格观测的覆盖、分半信度和个体识别
   descriptives.py          数据分析的描述统计
   rewrites.py              配对改写的测量验证
   embeddings/              编码器组件、向量缓存、主成分分析与向量分析

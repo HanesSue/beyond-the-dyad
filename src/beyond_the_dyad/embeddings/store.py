@@ -1,9 +1,11 @@
 """全语料向量的计算、缓存和读取。
 
 一组向量由编码器名称和文本版本确定：``raw`` 是原文，``masked`` 是
-``masking.mask`` 之后的文本。缓存在 ``.cache/embeddings/``，文件名
-是 ``{编码器}-{版本前 12 位}[-masked].npz``，只在文本的 SHA-256
-完全相同时复用。
+``masking.mask`` 之后的文本，``author`` 是 forms20 的作者文本经
+``forms.encoder_text`` 遮盖之后的文本。缓存在
+``.cache/embeddings/``，文件名是
+``{编码器}-{提交号前 12 位}[-{文本版本}].npz``（原文没有后缀），只在
+文本的 SHA-256 完全相同时复用。
 """
 
 from __future__ import annotations
@@ -15,10 +17,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .. import masking
+from .. import forms, masking
 from . import encoders
 
-TEXT_VARIANTS = ("raw", "masked")
+TEXT_VARIANTS = ("raw", "masked", "author")
 
 # 本文件位于 src/beyond_the_dyad/embeddings/，缓存放在仓库根目录被
 # Git 忽略的 .cache/ 下
@@ -64,7 +66,24 @@ def texts(messages: pd.DataFrame, variant: str = "raw") -> list[str]:
     raw = messages["messages"].tolist()
     if variant == "raw":
         return raw
-    return masking.mask_many(raw)[0]
+    if variant == "masked":
+        return masking.mask_many(raw)[0]
+    return [forms.encoder_text(forms.author_text(t).text) for t in raw]
+
+
+def author_rows(
+    messages: pd.DataFrame, name: str
+) -> tuple[np.ndarray, np.ndarray]:
+    """``author`` 版本每条输入的 token 数，以及向量可用的行。
+
+    可用指作者文本可用（``forms.AuthorText.usable``），且不超过编码器
+    的最大长度。
+    """
+    lengths = encoders.token_lengths(name, texts(messages, "author"))
+    usable = np.array(
+        [forms.author_text(t).usable for t in messages["messages"]]
+    )
+    return lengths, usable & (lengths <= encoders.ENCODERS[name].max_tokens)
 
 
 def cache_path(name: str, variant: str) -> Path:

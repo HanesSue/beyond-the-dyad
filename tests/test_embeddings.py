@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from beyond_the_dyad import embeddings
+from beyond_the_dyad import embeddings, forms
 from beyond_the_dyad.embeddings import analysis
 
 
@@ -42,10 +42,25 @@ def test_other_encoders_give_unit_vectors(name):
     )
 
 
-def test_masked_texts_keep_rows(messages):
-    raw = embeddings.texts(messages.head(50), "raw")
-    masked = embeddings.texts(messages.head(50), "masked")
-    assert len(raw) == len(masked) == 50
+@pytest.mark.embed
+@pytest.mark.parametrize("name", ["cisr", "styledistance", "mpnet"])
+def test_max_tokens_and_tokenizer_match_the_model(name):
+    encoder = embeddings.load_encoder(name)
+    spec = embeddings.ENCODERS[name]
+    assert encoder.model.max_seq_length == spec.max_tokens
+    texts = ["lol ok", " Could you support me into place?\n"]
+    assert embeddings.token_lengths(
+        name, texts
+    ).tolist() == encoder.token_lengths(texts)
+
+
+def test_text_variants_keep_rows(messages):
+    head = messages.head(50)
+    variants = {v: embeddings.texts(head, v) for v in embeddings.TEXT_VARIANTS}
+    assert all(len(texts) == 50 for texts in variants.values())
+    assert variants["author"][0] == forms.encoder_text(
+        forms.author_text(head["messages"].iloc[0]).text
+    )
 
 
 def test_pca_scores_are_standardized_and_reproducible():

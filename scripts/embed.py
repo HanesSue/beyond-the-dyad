@@ -28,9 +28,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--text",
         nargs="+",
-        default=list(embeddings.TEXT_VARIANTS),
+        default=["raw", "masked"],
         choices=embeddings.TEXT_VARIANTS,
-        help="原文 raw、遮盖后 masked，或两者",
+        help="原文 raw、遮盖后 masked、forms20 的作者文本 author",
     )
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--device", default="cpu", help="cpu 或 cuda")

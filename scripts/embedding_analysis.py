@@ -148,13 +148,6 @@ def analyse(result, table, messages, args) -> dict:
     }
 
 
-def canonical_agreement(a: np.ndarray, b: np.ndarray) -> list[float]:
-    """两组得分之间的典型相关（降序）。"""
-    qa, _ = np.linalg.qr(a - a.mean(0))
-    qb, _ = np.linalg.qr(b - b.mean(0))
-    return np.linalg.svd(qa.T @ qb, compute_uv=False).tolist()
-
-
 def main() -> None:
     args = parse_args()
     out = output_dir(args.name)
@@ -162,7 +155,7 @@ def main() -> None:
     table = message_table(messages)
     sets, results = {}, {}
     for name in args.encoders:
-        for variant in embeddings.TEXT_VARIANTS:
+        for variant in ("raw", "masked"):
             result = embeddings.load(messages, name, variant)
             sets[(name, variant)] = result
             results[(name, variant)] = analyse(result, table, messages, args)
@@ -224,7 +217,7 @@ def main() -> None:
             sy = results[(y, "masked")]["reduction"].transform(
                 sets[(y, "masked")].vectors
             )
-            agreement[f"{x}~{y}"] = canonical_agreement(sx, sy)
+            agreement[f"{x}~{y}"] = analysis.canonical_correlations(sx, sy)
     feature_effect = descriptives.feature_masking_effect(
         table["raw_features"],
         table["masked_features"],
