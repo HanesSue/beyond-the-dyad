@@ -1,0 +1,5 @@
+[project]
+name = "beyond-the-dyad-model-module"
+version = "0.2.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["numpy==2.5.4"]

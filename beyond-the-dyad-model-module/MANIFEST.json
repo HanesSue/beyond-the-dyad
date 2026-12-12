@@ -1,0 +1,88 @@
+{
+  "model_version": "cognitive-models-v4-separated-adaptation",
+  "source": "project/model.py",
+  "source_sha256": "0b2b4062fea73f03ae97eea1aa7cd535d881924e2a9c3da71c342072b39941a7",
+  "unmodified_model_copy": true,
+  "all_models": [
+    "model1",
+    "model2",
+    "model3",
+    "model4",
+    "model5",
+    "model6",
+    "model7",
+    "model8",
+    "model9",
+    "model10",
+    "model11",
+    "model12",
+    "model13"
+  ],
+  "source_ablation_sha256": "ee926e420767d8ff6090c90a54d91a7e0716b69ee41fa7535ab42735ed570850",
+  "source_ablation_models": [
+    "model1",
+    "model9",
+    "model10",
+    "model11",
+    "model12",
+    "model13"
+  ],
+  "tested_numpy": "2.5.4",
+  "files": [
+    {
+      "path": "MODEL_GUIDE.zh.md",
+      "bytes": 30681,
+      "sha256": "48dc88412fdd0ba72276308d68025cfb9b6938d9266b1f45579b860a237cb14b"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2040,
+      "sha256": "482e27180882cf787ca9911aabc98a106938dd84b1c1462969f8cafc93bcc9ab"
+    },
+    {
+      "path": "ablation_demo.py",
+      "bytes": 4707,
+      "sha256": "5b7f38ba6c0f87cae76559f0040cd3be515db1b8f9ba949d4a3b598e7d6a53c6"
+    },
+    {
+      "path": "examples.py",
+      "bytes": 4338,
+      "sha256": "a187bfe120a5e97267e86ab6f8b4543d1f594dd7fa5cd52455b1141f66fb9bc0"
+    },
+    {
+      "path": "forms20-schema.json",
+      "bytes": 859,
+      "sha256": "de467c85ab4a521a18ddbb884693de833e47a45891ebac448879859a5d40d003"
+    },
+    {
+      "path": "model.py",
+      "bytes": 21599,
+      "sha256": "0b2b4062fea73f03ae97eea1aa7cd535d881924e2a9c3da71c342072b39941a7"
+    },
+    {
+      "path": "parameter_specs.json",
+      "bytes": 15245,
+      "sha256": "521dc4b46a12bf3bde68eabc0c017472275c18123022525f5205172d33f556ff"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 131,
+      "sha256": "ef1d83f7b25b103096a7c3e74b547afdc67c6e48d9a2c3233be631b54a5215e2"
+    },
+    {
+      "path": "smoke_test.py",
+      "bytes": 3113,
+      "sha256": "e4b99b3344ce6ac3c9eb4ee1188fe1be67c1db4df03a75c938758461568a8dc1"
+    },
+    {
+      "path": "source_ablation.py",
+      "bytes": 32595,
+      "sha256": "ee926e420767d8ff6090c90a54d91a7e0716b69ee41fa7535ab42735ed570850"
+    },
+    {
+      "path": "test_source_ablation.py",
+      "bytes": 1360,
+      "sha256": "3b35cf43599b34566c3b49cb7463c7f20de44adfe6c0db8ee8f756c22c46e9ab"
+    }
+  ]
+}

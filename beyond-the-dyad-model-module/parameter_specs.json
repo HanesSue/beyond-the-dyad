@@ -1,0 +1,786 @@
+{
+  "bounded20": {
+    "model1": [
+      {
+        "name": "phi",
+        "size": 1,
+        "lower": 2.0,
+        "upper": 200.0,
+        "default": 20.0,
+        "transform": "log"
+      },
+      {
+        "name": "boundary_weight",
+        "size": 1,
+        "lower": 0.01,
+        "upper": 0.99,
+        "default": 0.2,
+        "transform": "linear"
+      }
+    ],
+    "model2": [
+      {
+        "name": "phi",
+        "size": 1,
+        "lower": 2.0,
+        "upper": 200.0,
+        "default": 20.0,
+        "transform": "log"
+      },
+      {
+        "name": "boundary_weight",
+        "size": 1,
+        "lower": 0.01,
+        "upper": 0.99,
+        "default": 0.2,
+        "transform": "linear"
+      },
+      {
+        "name": "nu",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 0.2,
+        "default": 0.01,
+        "transform": "linear"
+      },
+      {
+        "name": "drift",
+        "size": 20,
+        "lower": -3.0,
+        "upper": 3.0,
+        "default": 0.0,
+        "transform": "linear"
+      },
+      {
+        "name": "stage",
+        "size": 20,
+        "lower": -1.0,
+        "upper": 1.0,
+        "default": 0.0,
+        "transform": "linear"
+      }
+    ],
+    "model3": [
+      {
+        "name": "phi",
+        "size": 1,
+        "lower": 2.0,
+        "upper": 200.0,
+        "default": 20.0,
+        "transform": "log"
+      },
+      {
+        "name": "boundary_weight",
+        "size": 1,
+        "lower": 0.01,
+        "upper": 0.99,
+        "default": 0.2,
+        "transform": "linear"
+      },
+      {
+        "name": "alpha",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.1,
+        "transform": "linear"
+      },
+      {
+        "name": "w",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.5,
+        "transform": "linear"
+      }
+    ],
+    "model4": [
+      {
+        "name": "phi",
+        "size": 1,
+        "lower": 2.0,
+        "upper": 200.0,
+        "default": 20.0,
+        "transform": "log"
+      },
+      {
+        "name": "boundary_weight",
+        "size": 1,
+        "lower": 0.01,
+        "upper": 0.99,
+        "default": 0.2,
+        "transform": "linear"
+      },
+      {
+        "name": "alpha",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.1,
+        "transform": "linear"
+      },
+      {
+        "name": "w",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.5,
+        "transform": "linear"
+      }
+    ],
+    "model5": [
+      {
+        "name": "phi",
+        "size": 1,
+        "lower": 2.0,
+        "upper": 200.0,
+        "default": 20.0,
+        "transform": "log"
+      },
+      {
+        "name": "boundary_weight",
+        "size": 1,
+        "lower": 0.01,
+        "upper": 0.99,
+        "default": 0.2,
+        "transform": "linear"
+      },
+      {
+        "name": "rho",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.5,
+        "transform": "linear"
+      },
+      {
+        "name": "w",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.5,
+        "transform": "linear"
+      }
+    ],
+    "model6": [
+      {
+        "name": "phi",
+        "size": 1,
+        "lower": 2.0,
+        "upper": 200.0,
+        "default": 20.0,
+        "transform": "log"
+      },
+      {
+        "name": "boundary_weight",
+        "size": 1,
+        "lower": 0.01,
+        "upper": 0.99,
+        "default": 0.2,
+        "transform": "linear"
+      },
+      {
+        "name": "alpha",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.2,
+        "transform": "linear"
+      },
+      {
+        "name": "consolidation",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.02,
+        "transform": "linear"
+      },
+      {
+        "name": "forget",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.02,
+        "transform": "linear"
+      },
+      {
+        "name": "w",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.5,
+        "transform": "linear"
+      }
+    ],
+    "model7": [
+      {
+        "name": "phi",
+        "size": 1,
+        "lower": 2.0,
+        "upper": 200.0,
+        "default": 20.0,
+        "transform": "log"
+      },
+      {
+        "name": "boundary_weight",
+        "size": 1,
+        "lower": 0.01,
+        "upper": 0.99,
+        "default": 0.2,
+        "transform": "linear"
+      },
+      {
+        "name": "decay",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 2.0,
+        "default": 0.5,
+        "transform": "linear"
+      },
+      {
+        "name": "cue",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 6.0,
+        "default": 0.0,
+        "transform": "linear"
+      },
+      {
+        "name": "w",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.5,
+        "transform": "linear"
+      }
+    ],
+    "model8": [
+      {
+        "name": "phi",
+        "size": 1,
+        "lower": 2.0,
+        "upper": 200.0,
+        "default": 20.0,
+        "transform": "log"
+      },
+      {
+        "name": "boundary_weight",
+        "size": 1,
+        "lower": 0.01,
+        "upper": 0.99,
+        "default": 0.2,
+        "transform": "linear"
+      },
+      {
+        "name": "contrast",
+        "size": 1,
+        "lower": -2.0,
+        "upper": 2.0,
+        "default": 0.5,
+        "transform": "linear"
+      }
+    ],
+    "model9": [
+      {
+        "name": "phi",
+        "size": 1,
+        "lower": 2.0,
+        "upper": 200.0,
+        "default": 20.0,
+        "transform": "log"
+      },
+      {
+        "name": "boundary_weight",
+        "size": 1,
+        "lower": 0.01,
+        "upper": 0.99,
+        "default": 0.2,
+        "transform": "linear"
+      },
+      {
+        "name": "s",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.5,
+        "transform": "linear"
+      }
+    ],
+    "model10": [
+      {
+        "name": "phi",
+        "size": 1,
+        "lower": 2.0,
+        "upper": 200.0,
+        "default": 20.0,
+        "transform": "log"
+      },
+      {
+        "name": "boundary_weight",
+        "size": 1,
+        "lower": 0.01,
+        "upper": 0.99,
+        "default": 0.2,
+        "transform": "linear"
+      },
+      {
+        "name": "s",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.5,
+        "transform": "linear"
+      },
+      {
+        "name": "reversion",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.01,
+        "transform": "linear"
+      }
+    ],
+    "model11": [
+      {
+        "name": "phi",
+        "size": 1,
+        "lower": 2.0,
+        "upper": 200.0,
+        "default": 20.0,
+        "transform": "log"
+      },
+      {
+        "name": "boundary_weight",
+        "size": 1,
+        "lower": 0.01,
+        "upper": 0.99,
+        "default": 0.2,
+        "transform": "linear"
+      },
+      {
+        "name": "s",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.5,
+        "transform": "linear"
+      },
+      {
+        "name": "alpha",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.01,
+        "transform": "linear"
+      }
+    ],
+    "model12": [
+      {
+        "name": "phi",
+        "size": 1,
+        "lower": 2.0,
+        "upper": 200.0,
+        "default": 20.0,
+        "transform": "log"
+      },
+      {
+        "name": "boundary_weight",
+        "size": 1,
+        "lower": 0.01,
+        "upper": 0.99,
+        "default": 0.2,
+        "transform": "linear"
+      },
+      {
+        "name": "s",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.5,
+        "transform": "linear"
+      },
+      {
+        "name": "alpha",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.01,
+        "transform": "linear"
+      }
+    ],
+    "model13": [
+      {
+        "name": "phi",
+        "size": 1,
+        "lower": 2.0,
+        "upper": 200.0,
+        "default": 20.0,
+        "transform": "log"
+      },
+      {
+        "name": "boundary_weight",
+        "size": 1,
+        "lower": 0.01,
+        "upper": 0.99,
+        "default": 0.2,
+        "transform": "linear"
+      },
+      {
+        "name": "s",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.5,
+        "transform": "linear"
+      },
+      {
+        "name": "alpha",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.01,
+        "transform": "linear"
+      }
+    ]
+  },
+  "embedding768_rank4": {
+    "model1": [
+      {
+        "name": "noise_scale",
+        "size": 1,
+        "lower": 0.05,
+        "upper": 5.0,
+        "default": 1.0,
+        "transform": "log"
+      }
+    ],
+    "model2": [
+      {
+        "name": "noise_scale",
+        "size": 1,
+        "lower": 0.05,
+        "upper": 5.0,
+        "default": 1.0,
+        "transform": "log"
+      },
+      {
+        "name": "nu",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 0.2,
+        "default": 0.01,
+        "transform": "linear"
+      },
+      {
+        "name": "drift",
+        "size": 4,
+        "lower": -3.0,
+        "upper": 3.0,
+        "default": 0.0,
+        "transform": "linear"
+      },
+      {
+        "name": "stage",
+        "size": 4,
+        "lower": -1.0,
+        "upper": 1.0,
+        "default": 0.0,
+        "transform": "linear"
+      }
+    ],
+    "model3": [
+      {
+        "name": "noise_scale",
+        "size": 1,
+        "lower": 0.05,
+        "upper": 5.0,
+        "default": 1.0,
+        "transform": "log"
+      },
+      {
+        "name": "alpha",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.1,
+        "transform": "linear"
+      },
+      {
+        "name": "w",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.5,
+        "transform": "linear"
+      }
+    ],
+    "model4": [
+      {
+        "name": "noise_scale",
+        "size": 1,
+        "lower": 0.05,
+        "upper": 5.0,
+        "default": 1.0,
+        "transform": "log"
+      },
+      {
+        "name": "alpha",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.1,
+        "transform": "linear"
+      },
+      {
+        "name": "w",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.5,
+        "transform": "linear"
+      }
+    ],
+    "model5": [
+      {
+        "name": "noise_scale",
+        "size": 1,
+        "lower": 0.05,
+        "upper": 5.0,
+        "default": 1.0,
+        "transform": "log"
+      },
+      {
+        "name": "rho",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.5,
+        "transform": "linear"
+      },
+      {
+        "name": "w",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.5,
+        "transform": "linear"
+      }
+    ],
+    "model6": [
+      {
+        "name": "noise_scale",
+        "size": 1,
+        "lower": 0.05,
+        "upper": 5.0,
+        "default": 1.0,
+        "transform": "log"
+      },
+      {
+        "name": "alpha",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.2,
+        "transform": "linear"
+      },
+      {
+        "name": "consolidation",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.02,
+        "transform": "linear"
+      },
+      {
+        "name": "forget",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.02,
+        "transform": "linear"
+      },
+      {
+        "name": "w",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.5,
+        "transform": "linear"
+      }
+    ],
+    "model7": [
+      {
+        "name": "noise_scale",
+        "size": 1,
+        "lower": 0.05,
+        "upper": 5.0,
+        "default": 1.0,
+        "transform": "log"
+      },
+      {
+        "name": "decay",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 2.0,
+        "default": 0.5,
+        "transform": "linear"
+      },
+      {
+        "name": "cue",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 6.0,
+        "default": 0.0,
+        "transform": "linear"
+      },
+      {
+        "name": "w",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.5,
+        "transform": "linear"
+      }
+    ],
+    "model8": [
+      {
+        "name": "noise_scale",
+        "size": 1,
+        "lower": 0.05,
+        "upper": 5.0,
+        "default": 1.0,
+        "transform": "log"
+      },
+      {
+        "name": "contrast",
+        "size": 1,
+        "lower": -2.0,
+        "upper": 2.0,
+        "default": 0.5,
+        "transform": "linear"
+      }
+    ],
+    "model9": [
+      {
+        "name": "noise_scale",
+        "size": 1,
+        "lower": 0.05,
+        "upper": 5.0,
+        "default": 1.0,
+        "transform": "log"
+      },
+      {
+        "name": "s",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.5,
+        "transform": "linear"
+      }
+    ],
+    "model10": [
+      {
+        "name": "noise_scale",
+        "size": 1,
+        "lower": 0.05,
+        "upper": 5.0,
+        "default": 1.0,
+        "transform": "log"
+      },
+      {
+        "name": "s",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.5,
+        "transform": "linear"
+      },
+      {
+        "name": "reversion",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.01,
+        "transform": "linear"
+      }
+    ],
+    "model11": [
+      {
+        "name": "noise_scale",
+        "size": 1,
+        "lower": 0.05,
+        "upper": 5.0,
+        "default": 1.0,
+        "transform": "log"
+      },
+      {
+        "name": "s",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.5,
+        "transform": "linear"
+      },
+      {
+        "name": "alpha",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.01,
+        "transform": "linear"
+      }
+    ],
+    "model12": [
+      {
+        "name": "noise_scale",
+        "size": 1,
+        "lower": 0.05,
+        "upper": 5.0,
+        "default": 1.0,
+        "transform": "log"
+      },
+      {
+        "name": "s",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.5,
+        "transform": "linear"
+      },
+      {
+        "name": "alpha",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.01,
+        "transform": "linear"
+      }
+    ],
+    "model13": [
+      {
+        "name": "noise_scale",
+        "size": 1,
+        "lower": 0.05,
+        "upper": 5.0,
+        "default": 1.0,
+        "transform": "log"
+      },
+      {
+        "name": "s",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.5,
+        "transform": "linear"
+      },
+      {
+        "name": "alpha",
+        "size": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "default": 0.01,
+        "transform": "linear"
+      }
+    ]
+  }
+}
