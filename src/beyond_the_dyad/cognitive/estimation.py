@@ -4,24 +4,26 @@ P 写给 B 的消息偏离 P 的基线 b_P 的部分为
 
     z = ρ (θ̂_B(c) − b_P) + η e + 固定效应 + 误差，误差方差 φ r。
 
-四种设置只在基线和产出方程吸收的固定效应上不同：
+b_P 是 P 全部消息按精度加权的平均。四种设置只在产出方程吸收的
+固定效应上不同：
 
-- ``early``：b_P 取 P 的前 10 条消息，不设固定效应，观测只取前 10
-  条之后、且 P 已收到 B 和其他人消息的消息（论文初稿的设计）；
-- ``player``：b_P 取 P 的全部消息，吸收玩家截距；
-- ``period``：再吸收局 × 阶段的截距，去掉同局共同的时间变化；
-- ``cell``：吸收发信人 × 阶段的截距，只比较同一发信人在同一阶段
-  写给不同对象的消息。
+- ``person``：发信人截距，只比较 P 自己随时间和对象的变化；
+- ``period``：再吸收世界 × 时段的截距，去掉共同的时间变化；
+- ``pair``：发信人 × 收信人与世界 × 时段的截距，只比较 P 在不同时间
+  写给同一对象的消息；
+- ``drift``：发信人 × 收信人与发信人 × 语境的截距（Enron 的语境是
+  月份，Diplomacy 是阶段），再去掉 P 自己的缓慢漂移，只比较同一语境
+  之内 P 写给同一对象的消息。
 
-后三种设置另吸收关系阶段 × 特征的截距（``Replay.stage``：P 是否已
-收到 B 的消息、是否已给 B 写过信）。首次接触的消息多为问候和自我
-介绍，体裁本身有特定的风格；P 此前收到的消息同样多是别人的首次
-接触，不吸收这一项，共同的体裁会被当成跨伙伴迁移。
+四种设置都吸收关系阶段 × 特征的截距（``Replay.stage``：P 是否已
+收到 B 的消息、是否已给 B 写过信）。首次接触的消息多为问候、自我
+介绍和提议，体裁本身有特定的风格；P 此前收到的消息同样多是别人的
+首次接触，不吸收这一项，共同的体裁会被当成跨伙伴迁移。
 
-``x`` 可以带一个前导批量维（模拟世界）；局权重 ``game_weights``
-也可以带一个前导批量维（整局重抽样、留一局）。两者不同时使用。
-``include`` 把产出方程限制在一部分观测上（如开局阶段），证据和
-基线仍来自全部消息。
+只有学习者发出的消息（``Replay.observed``）进入产出方程。重抽样和
+留出预测的单位是 ``Replay.cluster``：``cluster_weights`` 的最后一维
+是单位数，可以带前导批量维（重抽样、留出）；``x`` 也可以带一个前导
+批量维（模拟世界），两者不同时使用。
 """
 
 from __future__ import annotations
@@ -29,29 +31,32 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 import numpy as np
+import pandas as pd
+import scipy.sparse
+import scipy.sparse.csgraph
 import torch
 
 from .learner import posterior
-from .replay import Replay, evidence
+from .replay import Replay, evidence, pair_evidence
 
 C_GRID = tuple(np.round(np.linspace(0, 1, 41), 4))
 FLOOR = 1e-3  # V 与基线间方差的下限
-CALIBRATION = 10  # early 设置的基线条数
 MODELS = ("none", "specific", "pooled", "partial")
+FOLDS = 12  # 留出预测的折数；单位不多于 12 个时每个单位一折
+FOLD_SEED = 20261212
 
 
 @dataclass(frozen=True)
 class Setting:
-    baseline: str  # early：前 CALIBRATION 条；full：全部消息
     groups: tuple[str, ...]  # 产出方程吸收的固定效应
-    stage: bool  # 是否吸收关系阶段 × 特征的截距
+    stage: bool = True  # 是否吸收关系阶段 × 特征的截距
 
 
 SETTINGS = {
-    "early": Setting("early", (), False),
-    "player": Setting("full", ("player",), True),
-    "period": Setting("full", ("player", "period"), True),
-    "cell": Setting("full", ("cell",), True),
+    "person": Setting(("person",)),
+    "period": Setting(("person", "period")),
+    "pair": Setting(("pair", "period")),
+    "drift": Setting(("pair", "person_context")),
 }
 STAGES = 4  # Replay.stage 的取值数
 
@@ -73,82 +78,87 @@ class Data:
             )
         return self._cache[key]
 
+    def pair_evidence(self):
+        if "pair" not in self._cache:
+            self._cache["pair"] = pair_evidence(self.rep, self.x, self.r)
+        return self._cache["pair"]
+
     def index(self, name: str) -> torch.Tensor:
         key = ("index", name)
         if key not in self._cache:
+            rep = self.rep
             values = {
-                "player": self.rep.player,
-                "period": self.rep.period,
-                "cell": self.rep.cell,
-                "stage": self.rep.stage,
-                "game": np.unique(self.rep.game, return_inverse=True)[1],
+                "person": rep.sender,
+                "period": rep.period,
+                "pair": rep.pair,
+                "person_context": rep.person_context,
+                "stage": rep.stage,
+                "cluster": np.maximum(rep.cluster, 0),
             }[name]
             self._cache[key] = torch.as_tensor(values, device=self.x.device)
         return self._cache[key]
 
     @property
-    def n_games(self) -> int:
-        return len(np.unique(self.rep.game))
+    def n_clusters(self) -> int:
+        return int(self.rep.persons["cluster"].max()) + 1
 
     def subset(self, columns) -> Data:
         """只保留部分特征，回放结构共用。"""
         return Data(self.rep, self.x[..., columns], self.r[:, columns])
 
+    def tensor(self, values, dtype=None) -> torch.Tensor:
+        return torch.as_tensor(
+            values, dtype=dtype or self.x.dtype, device=self.x.device
+        )
+
 
 @dataclass
 class Baselines:
-    b: torch.Tensor  # (..., 玩家数, K)
-    variance: torch.Tensor  # (..., 玩家数, K) b 的后验方差
+    b: torch.Tensor  # (..., 人数, K)
+    variance: torch.Tensor  # (..., 人数, K) b 的后验方差
 
 
-def _tensor(data: Data, values, dtype=None) -> torch.Tensor:
-    return torch.as_tensor(
-        values, dtype=dtype or data.x.dtype, device=data.x.device
-    )
+def unit_weights(data: Data, cluster_weights=None):
+    """每条消息和每个人的权重，形状 (..., N) 与 (..., 人数)。
 
-
-def unit_weights(data: Data, game_weights):
-    """每个观测和每个玩家的权重，形状 (..., N) 与 (..., 玩家数)。"""
-    if game_weights is None:
-        return (
-            torch.ones(data.rep.n, dtype=data.x.dtype, device=data.x.device),
-            torch.ones(
-                data.rep.n_players, dtype=data.x.dtype, device=data.x.device
-            ),
-        )
-    games = data.index("game")
-    player_game = np.searchsorted(
-        np.unique(data.rep.game), data.rep.players["game_id"].to_numpy()
-    )
+    非学习者的消息和非学习者本人权重为 0。
+    """
+    rep = data.rep
+    observed = data.tensor(rep.observed)
+    learner = data.tensor(rep.persons["learner"].to_numpy())
+    if cluster_weights is None:
+        return observed, learner
+    person_cluster = np.maximum(rep.persons["cluster"].to_numpy(), 0)
     return (
-        game_weights[..., games],
-        game_weights[..., _tensor(data, player_game, torch.int64)],
+        cluster_weights[..., data.index("cluster")] * observed,
+        cluster_weights[..., data.tensor(person_cluster, torch.int64)]
+        * learner,
     )
 
 
-def _precision(r: torch.Tensor) -> torch.Tensor:
-    return torch.where(torch.isfinite(r), 1 / r, torch.zeros_like(r))
+def baselines(data: Data, obs_weights, person_weights) -> Baselines:
+    """每个人的基线：全部消息按精度加权的平均，向群体均值收缩。
 
-
-def baselines(data: Data, setting: Setting, player_weights=None) -> Baselines:
-    """每个玩家的基线：按精度加权的平均，向群体均值收缩。"""
-    precision = _precision(data.r)
-    if setting.baseline == "early":
-        early = _tensor(data, data.rep.rank < CALIBRATION)
-        precision = precision * early[:, None]
-    players = data.index("player")
-    shape = (data.rep.n_players, data.x.shape[-1])
-    W = torch.zeros(shape, dtype=data.x.dtype, device=data.x.device)
-    W.index_add_(0, players, precision)
+    群体均值和人与人之间的方差由矩估计得到，后者扣除抽样方差，
+    下限 ``FLOOR``。
+    """
+    precision = torch.where(
+        torch.isfinite(data.r), 1 / data.r, torch.zeros_like(data.r)
+    )
+    precision = precision * obs_weights[..., None]
+    persons = data.index("person")
+    n, k = data.rep.n_persons, data.x.shape[-1]
+    W = torch.zeros(
+        (*precision.shape[:-2], n, k), dtype=data.x.dtype, device=data.x.device
+    )
+    W.index_add_(W.dim() - 2, persons, precision)
     values = torch.where(precision > 0, data.x, torch.zeros_like(data.x))
-    S = torch.zeros(
-        (*data.x.shape[:-2], *shape), dtype=data.x.dtype, device=data.x.device
-    )
-    S.index_add_(S.dim() - 2, players, values * precision)
+    lead = torch.broadcast_shapes(values.shape[:-2], precision.shape[:-2])
+    S = torch.zeros((*lead, n, k), dtype=data.x.dtype, device=data.x.device)
+    S.index_add_(S.dim() - 2, persons, values * precision)
     has = W > 0
     raw = S / W.clamp_min(1e-12)
-    pw = 1.0 if player_weights is None else player_weights[..., None]
-    weight = pw * has
+    weight = person_weights[..., None] * has
     total = weight.sum(-2)
     mean = (weight * raw).sum(-2) / total
     spread = (weight * (raw - mean[..., None, :]) ** 2).sum(-2) / total
@@ -159,59 +169,23 @@ def baselines(data: Data, setting: Setting, player_weights=None) -> Baselines:
     return Baselines(b, 1 / precision_b)
 
 
-def total_variance(data: Data, base: Baselines, player_weights=None):
-    """V：伙伴的平均风格偏离 P 的基线的方差，扣除抽样噪声。
+def total_variance(data: Data, base: Baselines, person_weights):
+    """V：来源的平均风格偏离 P 的基线的方差，扣除抽样噪声。
 
-    E[d²] = V + 1/W + Var(b̂)，按 (玩家, 伙伴) 对平均后解出。
+    每个 (P, 来源) 流满足 E[d²] = V + 1/W + Var(b̂)。按随机效应
+    元分析的矩估计，各流以证据 W 为权平均后解出 V：
+    V = Σ W (d² − 1/W − Var(b̂)) / Σ W。大多数流只有几条消息，等权
+    平均时它们的抽样方差估计误差会主导结果。
     """
-    W, S = data.evidence(stream="pair")
-    has = W > 0
-    d = S / W.clamp_min(1e-12) - base.b[..., None, :]
-    excess = d**2 - 1 / W.clamp_min(1e-12) - base.variance[..., None, :]
-    pw = 1.0 if player_weights is None else player_weights[..., None, None]
-    weight = pw * has
-    V = (weight * excess).sum((-3, -2)) / weight.sum((-3, -2))
+    W, S = data.pair_evidence()
+    persons = data.tensor(data.rep.stream_person, torch.int64)
+    b = base.b.index_select(base.b.dim() - 2, persons)
+    var_b = base.variance.index_select(base.variance.dim() - 2, persons)
+    d = S / W.clamp_min(1e-12) - b
+    excess = d**2 - 1 / W.clamp_min(1e-12) - var_b
+    weight = person_weights[..., persons][..., None] * W
+    V = (weight * excess).sum(-2) / weight.sum(-2)
     return V.clamp_min(FLOOR)
-
-
-def environment_correlation(
-    data: Data, base: Baselines, V, stream: str = "pair", player_weights=None
-) -> torch.Tensor:
-    """c_env：同一 P 的两个不同伙伴的偏离之间的协方差除以 V。
-
-    两个伙伴的抽样噪声独立，但共享 P 的基线误差，所以协方差减去
-    Var(b̂)。``stream="elsewhere"`` 时伙伴的风格取自他们发给 P 以外
-    的人的消息，排除伙伴向 P 靠拢造成的相关。返回汇总全部特征的
-    c_env，形状为前导批量维。
-    """
-    W, S = data.evidence(stream=stream)
-    has = W > 0
-    d = torch.where(
-        has, S / W.clamp_min(1e-12) - base.b[..., None, :], torch.zeros_like(S)
-    )
-    n = has.sum(-2)
-    cross = d.sum(-2) ** 2 - (d**2).sum(-2)  # 不同伙伴两两乘积之和
-    pw = 1.0 if player_weights is None else player_weights[..., None]
-    weight = pw * n * (n - 1)
-    covariance = (pw * cross).sum(-2) / weight.sum(-2)
-    covariance = covariance - (weight * base.variance).sum(-2) / weight.sum(-2)
-    return covariance.sum(-1) / V.sum(-1)
-
-
-def observed(data: Data, setting: Setting, include=None) -> torch.Tensor:
-    """(N,) 进入产出方程的观测。"""
-    keep = np.ones(data.rep.n, dtype=bool) if include is None else include
-    if setting.baseline == "early":
-        rep = data.rep
-        rows = np.arange(rep.n)
-        from_b = rep.counts[rows, rep.source]
-        keep = (
-            keep
-            & (rep.rank >= CALIBRATION)
-            & (from_b > 0)
-            & (rep.counts.sum(1) > from_b)
-        )
-    return _tensor(data, keep)
 
 
 def design(
@@ -226,20 +200,42 @@ def design(
     """产出方程的目标 z = y − b 和预测量 u = [θ̂_B − b, e]。
 
     ``model`` 为 ``none`` 时只有回声项 e（ρ = 0 的学习者）。``c``
-    为标量或形状 (..., 1) 的张量，``V`` 为 (..., K)。
+    为标量或形状为前导批量维的张量，``V`` 为 (..., K)。
     """
     rep = data.rep
-    b = base.b[..., data.index("player"), :]
-    last = _tensor(data, np.maximum(rep.last, 0), torch.int64)
-    reply = _tensor(data, rep.reply)[:, None]
+    b = base.b.index_select(base.b.dim() - 2, data.index("person"))
+    last = data.tensor(np.maximum(rep.last, 0), torch.int64)
+    reply = data.tensor(rep.reply)[:, None]
     previous = torch.nan_to_num(data.x[..., last, :] - b) * reply
     z = data.x - b
     if model == "none":
         return z, previous[..., None]
     W, S = data.evidence(gamma_index, stream)
-    source = _tensor(data, rep.source, torch.int64)
-    _, theta, _, _ = posterior(W, S, b, source, c, V[..., None, :])
+    _, theta, _, _ = posterior(
+        W,
+        S,
+        b,
+        rep.tensor("row_obs", W.device),
+        rep.tensor("target", W.device),
+        c,
+        V,
+    )
     return z, torch.stack([theta - b, previous], dim=-1)
+
+
+RIDGE = 1e-10  # 相对对角线均值的岭项
+
+
+def _solve(gram, rhs):
+    """半正定方程组 gram · x = rhs，加极小的岭项后求解。
+
+    Gram 矩阵可能奇异：时段指示变量在第一组内去均值后线性相关，
+    某些时段或某一列在部分重抽样中权重全为 0。岭项使这些方向的
+    解为 0，拟合值不受影响；批量伪逆在 GPU 上要做 SVD，慢得多。
+    """
+    scale = gram.diagonal(dim1=-2, dim2=-1).mean(-1).clamp_min(1e-12)
+    eye = torch.eye(gram.shape[-1], dtype=gram.dtype, device=gram.device)
+    return torch.linalg.solve(gram + RIDGE * scale[..., None, None] * eye, rhs)
 
 
 def _demean(values, weight, groups, n_groups):
@@ -260,20 +256,133 @@ def _demean(values, weight, groups, n_groups):
     return values - means.index_select(values.dim() - 3, groups)
 
 
+def _observed_codes(data: Data, name: str):
+    """只在观测上编号的组：非观测的消息权重为 0，归入第 0 组。"""
+    key = ("observed codes", name)
+    if key not in data._cache:
+        values = data.index(name).cpu().numpy()
+        observed = data.rep.observed
+        codes = np.zeros(len(values), dtype=np.int64)
+        codes[observed] = np.unique(values[observed], return_inverse=True)[1]
+        data._cache[key] = (
+            torch.as_tensor(codes, device=data.x.device),
+            int(codes.max()) + 1,
+        )
+    return data._cache[key]
+
+
+@dataclass
+class _Cells:
+    """两组固定效应在观测上出现的格子 (g, t)。
+
+    第二组的水平按格子图的连通块分块（同一 g 的格子把它们的 t 连在
+    一起），每块补齐到同样大小 ``size``，Gram 矩阵按块求解。
+    ``slot`` 是 t 在分块向量中的位置，``diagonal`` 是它在分块矩阵
+    对角线上的位置；``i``、``j`` 是同一 g 内的全部有序格子对，
+    ``position`` 是格子对在分块矩阵中的位置。
+    """
+
+    row: torch.Tensor  # (N,) 每条消息的格子
+    g: torch.Tensor  # (格子数,)
+    slot: torch.Tensor  # (格子数,) 格子的 t 在分块向量中的位置
+    diagonal: torch.Tensor  # (格子数,)
+    i: torch.Tensor
+    j: torch.Tensor
+    position: torch.Tensor
+    n_g: int
+    blocks: int
+    size: int
+
+
+def _cells(data: Data, groups: tuple[str, str]) -> _Cells:
+    key = ("cells", groups)
+    if key not in data._cache:
+        first, n_g = _observed_codes(data, groups[0])
+        second, n_t = _observed_codes(data, groups[1])
+        flat = (first * n_t + second).cpu().numpy()
+        cells, row = np.unique(flat, return_inverse=True)
+        cell_g, cell_t = cells // n_t, cells % n_t
+        graph = scipy.sparse.coo_matrix(
+            (np.ones(len(cells)), (cell_g, n_g + cell_t)),
+            shape=(n_g + n_t, n_g + n_t),
+        )
+        labels = scipy.sparse.csgraph.connected_components(
+            graph, directed=False
+        )[1][n_g:]
+        block = np.unique(labels, return_inverse=True)[1]
+        local = pd.Series(block).groupby(block).cumcount().to_numpy()
+        size = int(local.max()) + 1
+        slot = block * size + local
+        diagonal = slot * size + local
+        frame = pd.DataFrame({"cell": np.arange(len(cells)), "g": cell_g})
+        pairs = frame.merge(frame, on="g")
+        i, j = pairs["cell_x"].to_numpy(), pairs["cell_y"].to_numpy()
+        ti, tj = cell_t[i], cell_t[j]
+        as_t = lambda a: torch.as_tensor(a, device=data.x.device)  # noqa: E731
+        data._cache[key] = _Cells(
+            row=as_t(row),
+            g=as_t(cell_g),
+            slot=as_t(slot[cell_t]),
+            diagonal=as_t(diagonal[cell_t]),
+            i=as_t(i),
+            j=as_t(j),
+            position=as_t(slot[ti] * size + local[tj]),
+            n_g=n_g,
+            blocks=int(block.max()) + 1,
+            size=size,
+        )
+    return data._cache[key]
+
+
 def _absorb_groups(data: Data, values, weight, groups: tuple[str, ...]):
-    """吸收固定效应；两组固定效应交替投影，直到变化小于数值精度。"""
-    codes = [data.index(g) for g in groups]
-    sizes = [int(c.max()) + 1 for c in codes]
-    if len(codes) == 1:
-        return _demean(values, weight, codes[0], sizes[0])
-    tolerance = 1e-8 if values.dtype == torch.float64 else 1e-4
-    for _ in range(100):
-        before = values
-        for code, size in zip(codes, sizes, strict=True):
-            values = _demean(values, weight, code, size)
-        if float((values - before).abs().max()) < tolerance:
-            break
-    return values
+    """吸收固定效应。
+
+    一组时在组内去均值。两组时按 Frisch–Waugh 精确求解：``values``
+    和第二组的指示变量都在第一组内去均值，再在每个特征内把
+    ``values`` 对去均值后的指示变量做加权投影。指示变量不展开，它们
+    的 Gram 矩阵由格子 (g, t) 上的权重和 A 算出：
+    D̃ᵀWD̃ = diag(Σ_g A_g) − Σ_g A_g A_gᵀ / s_g，只在实际出现的格子
+    和同一 g 内的格子对上计算，按连通块分块求解。第一组内去均值后，
+    组均值项与 ``values`` 的交叉积为 0。
+    """
+    first, n_first = _observed_codes(data, groups[0])
+    values = _demean(values, weight, first, n_first)
+    if len(groups) == 1:
+        return values
+    cells = _cells(data, groups)
+    lead, k = weight.shape[:-2], weight.shape[-1]
+    axis = weight.dim() - 2
+    n_b, size = cells.blocks, cells.size
+    A = weight.new_zeros((*lead, len(cells.g), k))
+    A.index_add_(axis, cells.row, weight)
+    s = weight.new_zeros((*lead, cells.n_g, k))
+    s.index_add_(axis, cells.g, A)
+    scaled = A / s.index_select(axis, cells.g).clamp_min(1e-12)
+    pairs = A.index_select(axis, cells.i) * scaled.index_select(axis, cells.j)
+    gram = weight.new_zeros((*lead, n_b * size * size, k))
+    gram.index_add_(axis, cells.diagonal, A)
+    gram.index_add_(axis, cells.position, -pairs)
+    # (…, K, 块, size, size)
+    gram = gram.unflatten(axis, (n_b, size, size)).movedim(-1, -4)
+    row_slot = cells.slot[cells.row]
+    cross = values.new_zeros(
+        (*values.shape[:-3], n_b * size, *values.shape[-2:])
+    )
+    cross.index_add_(values.dim() - 3, row_slot, weight[..., None] * values)
+    cross = cross.unflatten(values.dim() - 3, (n_b, size)).movedim(-2, -4)
+    delta = _solve(gram, cross).flatten(-3, -2)  # (…, K, 块 × size, m)
+    # Σ_t A_gt δ_t / s_g：每个格子的 δ_t 按 A / s 加到它的 g 上
+    at_cell = (
+        delta.index_select(-2, cells.slot) * scaled.movedim(-1, -2)[..., None]
+    )
+    group_mean = at_cell.new_zeros(
+        (*at_cell.shape[:-2], cells.n_g, at_cell.shape[-1])
+    )
+    group_mean.index_add_(-2, cells.g, at_cell)
+    fitted = delta.index_select(-2, row_slot) - group_mean.index_select(
+        -2, first
+    )
+    return values - fitted.movedim(-3, -2)
 
 
 def absorb(data: Data, values, weight, setting: Setting):
@@ -288,23 +397,18 @@ def absorb(data: Data, values, weight, setting: Setting):
         dummies = stage[:, None, : STAGES - 1].to(values.dtype)
         dummies = dummies.expand(*values.shape[:-1], STAGES - 1)
         values = torch.cat([values, dummies], dim=-1)
-    if setting.groups:
-        values = _absorb_groups(data, values, weight, setting.groups)
+    values = _absorb_groups(data, values, weight, setting.groups)
     if not setting.stage:
         return values
     values, d = values[..., : 1 - STAGES], values[..., 1 - STAGES :]
     gram = torch.einsum("...nk,...nka,...nkb->...kab", weight, d, d)
     cross = torch.einsum("...nk,...nka,...nkm->...kam", weight, d, values)
-    coef = torch.linalg.pinv(gram) @ cross
+    coef = _solve(gram, cross)
     return values - torch.einsum("...nka,...kam->...nkm", d, coef)
 
 
-def regression(data, z, u, obs_weights, setting: Setting):
-    """加权最小二乘 z ≈ u β，误差方差 φ r。
-
-    返回 β (..., q)、φ (...)、对数似然 (...) 和有效条目数。按伪逆
-    求解，某一列在部分重抽样中全为 0 时其系数为 0。
-    """
+def _prepare(data: Data, z, u, obs_weights, setting: Setting):
+    """去掉固定效应后的 (z, u) 与权重 w = 观测权重 / r。"""
     ok = torch.isfinite(z) & torch.isfinite(data.r)
     r = torch.where(ok, data.r, torch.ones_like(data.r))
     w = torch.where(ok, obs_weights[..., None] / r, torch.zeros_like(r))
@@ -313,10 +417,19 @@ def regression(data, z, u, obs_weights, setting: Setting):
     )
     values = torch.where(ok[..., None], values, torch.zeros_like(values))
     values = absorb(data, values, w, setting)
-    z, u = values[..., 0], values[..., 1:]
+    return values[..., 0], values[..., 1:], w, ok, r
+
+
+def regression(data, z, u, obs_weights, setting: Setting):
+    """加权最小二乘 z ≈ u β，误差方差 φ r。
+
+    返回 β (..., q)、φ (...)、对数似然 (...) 和有效条目数。某一列在
+    部分重抽样中全为 0 时其系数为 0（``_solve``）。
+    """
+    z, u, w, ok, r = _prepare(data, z, u, obs_weights, setting)
     A = torch.einsum("...nk,...nkp,...nkq->...pq", w, u, u)
     rhs = torch.einsum("...nk,...nkp,...nk->...p", w, u, z)
-    beta = (torch.linalg.pinv(A) @ rhs[..., None])[..., 0]
+    beta = _solve(A, rhs[..., None])[..., 0]
     residual = z - torch.einsum("...nkp,...p->...nk", u, beta)
     entries = (obs_weights[..., None] * ok).sum((-2, -1))
     phi = (w * residual**2).sum((-2, -1)) / entries
@@ -342,11 +455,6 @@ class Fit:
         }
 
 
-def _batch_c(c, like: torch.Tensor):
-    c = torch.as_tensor(c, dtype=like.dtype, device=like.device)
-    return c[..., None] if c.dim() else c
-
-
 def fit_at(
     data: Data,
     setting: Setting,
@@ -357,14 +465,11 @@ def fit_at(
     gamma_index: int = 0,
     stream: str = "received",
     model: str = "partial",
-    include=None,
 ):
-    keep = observed(data, setting, include)
-    z, u = design(data, base, _batch_c(c, V), V, gamma_index, stream, model)
-    beta, phi, loglik, _ = regression(data, z, u, obs_weights * keep, setting)
+    z, u = design(data, base, c, V, gamma_index, stream, model)
+    beta, phi, loglik, _ = regression(data, z, u, obs_weights, setting)
     if model == "none":
-        zero = torch.zeros_like(phi)
-        return zero, beta[..., 0], phi, loglik
+        return torch.zeros_like(phi), beta[..., 0], phi, loglik
     return beta[..., 0], beta[..., 1], phi, loglik
 
 
@@ -391,40 +496,26 @@ def _refine(grid: torch.Tensor, values: torch.Tensor) -> torch.Tensor:
 def estimate(
     data: Data,
     setting: Setting,
-    game_weights=None,
+    cluster_weights=None,
     gamma_index: int = 0,
     stream: str = "received",
     model: str = "partial",
     c_grid=C_GRID,
-    include=None,
 ) -> Fit:
     """全部参数。``model`` 固定 c（specific 为 0，pooled 为 1）
-    或 ρ（none 为 0）。
-
-    ``partial`` 在 c 的网格上求剖面似然，再在最大值附近插值。
+    或 ρ（none 为 0）；``partial`` 在 c 的网格上求剖面似然，再在
+    最大值附近插值。
     """
-    obs_w, player_w = unit_weights(data, game_weights)
-    base = baselines(data, setting, player_w)
-    V = total_variance(data, base, player_w)
+    obs_w, person_w = unit_weights(data, cluster_weights)
+    base = baselines(data, obs_w, person_w)
+    V = total_variance(data, base, person_w)
     lead = torch.broadcast_shapes(data.x.shape[:-2], obs_w.shape[:-1])
+    args = (base, V, obs_w, gamma_index, stream)
     if model != "partial":
-        c = {"none": 0.0, "specific": 0.0, "pooled": 1.0}[model]
-        c = torch.full(lead, c, dtype=data.x.dtype, device=data.x.device)
-        rho, eta, phi, loglik = fit_at(
-            data,
-            setting,
-            c,
-            base,
-            V,
-            obs_w,
-            gamma_index,
-            stream,
-            model,
-            include,
-        )
+        value = {"none": 0.0, "specific": 0.0, "pooled": 1.0}[model]
+        c = torch.full(lead, value, dtype=data.x.dtype, device=data.x.device)
+        rho, eta, phi, loglik = fit_at(data, setting, c, *args, model)
         return Fit(c, rho, eta, phi, loglik, V)
-    args = (base, V, obs_w, gamma_index, stream, "partial", include)
-    grid = _tensor(data, c_grid)
     profile = torch.stack(
         [
             fit_at(data, setting, float(c), *args)[3].expand(lead)
@@ -432,71 +523,68 @@ def estimate(
         ],
         dim=-1,
     )
-    c_hat = _refine(grid, profile)
+    c_hat = _refine(data.tensor(c_grid), profile)
     rho, eta, phi, loglik = fit_at(data, setting, c_hat, *args)
     return Fit(c_hat, rho, eta, phi, loglik, V, profile)
 
 
-def estimate_gamma(data: Data, setting: Setting, game_weights=None, **kw):
+def estimate_gamma(data: Data, setting: Setting, cluster_weights=None, **kw):
     """在回放的 γ 网格上取似然最大的 γ。
 
     返回 (最优 γ 的位置, 每个 γ 的拟合)。
     """
     fits = [
-        estimate(data, setting, game_weights, gamma_index=i, **kw)
+        estimate(data, setting, cluster_weights, gamma_index=i, **kw)
         for i in range(len(data.rep.gammas))
     ]
     loglik = torch.stack([f.loglik for f in fits], dim=-1)
     return loglik.argmax(-1), fits
 
 
-def game_draws(n_games: int, n: int, seed: int) -> np.ndarray:
-    """整局有放回重抽样的权重，形状 (n, 局数)。"""
+def cluster_draws(n_clusters: int, n: int, seed: int) -> np.ndarray:
+    """单位有放回重抽样的权重，形状 (n, 单位数)。"""
     rng = np.random.default_rng(seed)
-    return rng.multinomial(n_games, np.full(n_games, 1 / n_games), n)
+    return rng.multinomial(n_clusters, np.full(n_clusters, 1 / n_clusters), n)
 
 
-def leave_one_out_weights(n_games: int) -> np.ndarray:
-    """逐局留一的权重，形状 (局数, 局数)。"""
-    return 1.0 - np.eye(n_games)
+def folds(n_clusters: int) -> np.ndarray:
+    """每个单位所属的折；单位不多于 ``FOLDS`` 个时每个单位一折。"""
+    if n_clusters <= FOLDS:
+        return np.arange(n_clusters)
+    rng = np.random.default_rng(FOLD_SEED)
+    return rng.permutation(np.arange(n_clusters) % FOLDS)
 
 
 def predictive_score(
-    data: Data, setting: Setting, model: str, c_grid=C_GRID
+    data: Data,
+    setting: Setting,
+    model: str,
+    gamma_index: int = 0,
+    c_grid=C_GRID,
 ) -> torch.Tensor:
-    """留一局的预测对数似然，形状 (..., 局数)。
+    """留出一折的预测对数似然，形状 (..., 折数)。
 
-    在其余局上估计学习者的参数（c、ρ、η、φ 和 V），再对留出局
-    计算对数似然；留出局的玩家基线和固定效应只用留出局本身估计，
-    所有模型相同。
+    在其余折上估计学习者的参数（c、ρ、η、φ 和 V），再对留出折计算
+    对数似然；留出折的基线和固定效应只用留出折本身估计，所有模型
+    相同。
     """
+    assignment = data.tensor(folds(data.n_clusters), torch.int64)
     scores = []
-    for game in range(data.n_games):
-        train = torch.ones(
-            data.n_games, dtype=data.x.dtype, device=data.x.device
+    for fold in range(int(assignment.max()) + 1):
+        held = (assignment == fold).to(data.x.dtype)
+        fit = estimate(
+            data, setting, 1 - held, gamma_index, model=model, c_grid=c_grid
         )
-        train[game] = 0
-        fit = estimate(data, setting, train, model=model, c_grid=c_grid)
-        obs_w, player_w = unit_weights(data, 1 - train)
-        obs_w = obs_w * observed(data, setting)
-        base = baselines(data, setting, player_w)
-        z, u = design(data, base, _batch_c(fit.c, fit.V), fit.V, model=model)
-        ok = torch.isfinite(z) & torch.isfinite(data.r)
-        r = torch.where(ok, data.r, torch.ones_like(data.r))
-        w = torch.where(ok, obs_w[..., None] / r, torch.zeros_like(r))
-        values = torch.cat(
-            [torch.where(ok, z, torch.zeros_like(z))[..., None], u], dim=-1
-        )
-        values = torch.where(ok[..., None], values, torch.zeros_like(values))
-        values = absorb(data, values, w, setting)
+        obs_w, person_w = unit_weights(data, held)
+        base = baselines(data, obs_w, person_w)
+        z, u = design(data, base, fit.c, fit.V, gamma_index, model=model)
+        z, u, w, ok, r = _prepare(data, z, u, obs_w, setting)
         coef = (
             fit.eta[..., None]
             if model == "none"
             else torch.stack([fit.rho, fit.eta], dim=-1)
         )
-        residual = values[..., 0] - torch.einsum(
-            "...nkp,...p->...nk", values[..., 1:], coef
-        )
+        residual = z - torch.einsum("...nkp,...p->...nk", u, coef)
         phi = fit.phi[..., None, None]
         scores.append(
             -0.5

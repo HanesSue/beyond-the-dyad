@@ -74,7 +74,7 @@ Reitter、Keller 与 Moore 在 ACT-R 框架下用使用频率、新近程度和�
 
 在自然交流中，P 的输入与 P 的产出相关，可以来自学习，也可以来自其他来源。Manski 的反射问题指出，若个体的结果取决于所在群体的平均结果，从群体均值与个体结果的相关无法区分内生的社会影响、群体特征的作用和共同环境的作用（[文献 24](https://doi.org/10.2307/2298123)）。Bramoullé 等证明，在社会网络中，若存在不直接相连的“朋友的朋友”，即不传递的三元组，同伴效应在线性模型中可以识别，前提是网络本身与误差无关（[文献 25](https://doi.org/10.1016/j.jeconom.2008.12.021)）。Shalizi 与 Thomas 证明，在观察性的网络数据中，同质性造成的相似与传染造成的相似一般无法区分，除非对潜在特征作很强的假设（[文献 26](https://doi.org/10.1177/0049124111404820)）。
 
-这些结论对本项目有三点直接含义。第一，伙伴之间的风格相关并不说明 P 从伙伴那里学到了什么：P 与伙伴可能共处同一局势和时段，伙伴也可能在向 P 靠拢，二者都使 P 的输入与 P 的产出相关。第二，未见消息作为负对照暴露（[文献 27](https://doi.org/10.1097/EDE.0b013e3181d61eeb)），排除的是与 P 是否接收消息无关的混杂；由于风格沿收发网络传播，P 未接收的消息也带有 P 此前消息的影响，真实存在的迁移会在负对照上留下非零的效应，负对照的预期值需要在生成数据上确定。第三，每局的玩家各自扮演分配给自己的国家（[文献 28](https://aclanthology.org/2020.acl-main.353/)），不能选择同局的其他玩家，伙伴之间因相互选择而产生的同质性弱于一般社交网络；但与谁通信、结盟和谈论什么仍由玩家决定。
+这些结论对本项目有三点直接含义。第一，伙伴之间的风格相关并不说明 P 从伙伴那里学到了什么：P 与伙伴可能共处同一局势和时段，伙伴也可能在向 P 靠拢，二者都使 P 的输入与 P 的产出相关。第二，未见消息作为负对照暴露（[文献 27](https://doi.org/10.1097/EDE.0b013e3181d61eeb)），排除的是与 P 是否接收消息无关的混杂；由于风格沿收发网络传播，P 未接收的消息也带有 P 此前消息的影响，真实存在的迁移会在负对照上留下非零的效应，负对照的预期值需要在生成数据上确定。第三，两份语料中伙伴的来源不同。Diplomacy 的玩家各自扮演分配给自己的国家（[文献 28](https://aclanthology.org/2020.acl-main.353/)），不能选择同局的其他玩家，伙伴之间因相互选择而产生的同质性弱于一般社交网络，但与谁通信、结盟和谈论什么仍由玩家决定。Enron 语料是一家公司员工的邮箱（[文献 29](https://www.ceas.cc/papers-2004/168.pdf)），通信对象随职位、部门和业务而定，同一时期写给 P 的人、他们的写法和 P 自己的写法可能随 P 的工作一起缓慢变化，这种共同的变化同样使 P 的输入与产出相关。P 在一条消息之后才收到的消息不可能被 P 学到，却同样带有这种变化，可以作为它的对照。
 
 ## 参考文献
 
@@ -106,3 +106,4 @@ Reitter、Keller 与 Moore 在 ACT-R 框架下用使用频率、新近程度和�
 26. Shalizi, C. R., & Thomas, A. C. (2011). [Homophily and Contagion Are Generically Confounded in Observational Social Network Studies](https://doi.org/10.1177/0049124111404820). *Sociological Methods & Research, 40*(2), 211–239.
 27. Lipsitch, M., Tchetgen Tchetgen, E., & Cohen, T. (2010). [Negative Controls: A Tool for Detecting Confounding and Bias in Observational Studies](https://doi.org/10.1097/EDE.0b013e3181d61eeb). *Epidemiology, 21*(3), 383–388.
 28. Peskov, D., Cheng, B., Elgohary, A., Barrow, J., Danescu-Niculescu-Mizil, C., & Boyd-Graber, J. (2020). [It Takes Two to Lie: One to Lie, and One to Listen](https://aclanthology.org/2020.acl-main.353/). *ACL*.
+29. Klimt, B., & Yang, Y. (2004). [Introducing the Enron Corpus](https://www.ceas.cc/papers-2004/168.pdf). *First Conference on Email and Anti-Spam (CEAS)*.

@@ -81,3 +81,6 @@ literature/
 
 # ===== Data =====
 /data/
+
+# ===== Enron 邮件归档（约 440 MB，下载命令见 README）=====
+datasets/enron/

@@ -6,7 +6,8 @@
 
 | 位置 | 放什么 | 规则 |
 | --- | --- | --- |
-| `datasets/diplomacy/` | 原始语料（JSONL） | 只读，不改不增。用 `beyond_the_dyad.diplomacy.Processor` 读取 |
+| `datasets/diplomacy/` | Diplomacy 原始语料（JSONL） | 只读，不改不增。用 `beyond_the_dyad.diplomacy.Processor` 读取 |
+| `datasets/enron/` | Enron 邮件归档（CMU 2015 年版，约 440 MB） | 被 git 忽略，按 README 的命令下载；只读。用 `beyond_the_dyad.enron.Processor` 读取 |
 | `src/beyond_the_dyad/` | 核心包：语料、收发历史、特征、风格向量和认知模型 | 每个改动都要有测试；不放一次性分析，不写文件到仓库 |
 | `scripts/` | 命令行入口 | 只管参数（argparse）和写结果，计算放进核心包；`--name` 是结果目录名，文档引用的结果要能用 README 里的命令重跑出来；共用的结果读写在 `_output.py`，作图设置在 `_plotting.py` |
 | `tests/` | pytest 测试 | 参考数据放 `tests/data/`，保持在 KB 级 |
@@ -19,7 +20,7 @@
 
 ## 不重复造轮子
 
-- 读语料用 `diplomacy.Processor`，每条消息之前的收发历史用 `exposure.Exposure`，内容遮盖用 `masking`，18 项特征用 `features`，风格向量用 `embeddings`（每个编码器一个组件，模型版本已固定），认知模型用 `cognitive`。不要另写一套读取、遮盖、特征、历史、编码或模型。
+- 两份语料统一为 `corpus.Corpus`（`corpus.load("diplomacy")`、`corpus.load("enron")`），原始读取分别在 `diplomacy.Processor` 和 `enron.Processor`；每条消息之前的收发历史用 `cognitive.replay`，内容遮盖用 `corpus.mask`（Diplomacy 的规则在 `masking`，Enron 的在 `enron.mask`），18 项特征用 `features`，风格向量用 `embeddings`（每个编码器一个组件，模型版本已固定），认知模型用 `cognitive`。不要另写一套读取、遮盖、特征、历史、编码或模型。
 - 新增工具之前，先看核心包里有没有现成的；能用成熟的库就不要手写。
 - 18 项特征的规则定义见 `docs/02-data.zh.md`，认知模型的定义和设置见 `docs/03-methods.zh.md`。
 
@@ -62,7 +63,7 @@
 ## 测试
 
 - 提交前运行 `uv run pytest`。需要下载编码器的测试标记为 `embed`，第一次运行会下载四个编码器（各约 300–500 MB）；可以用 `uv run pytest -m "not embed"` 跳过。
-- 核心包的改动要加或更新测试。`masking`、`features` 和 `exposure` 的全语料结果用 SHA256 锁定；有意修改规则时更新哈希，并在提交说明里写清楚改了什么、影响哪些特征。
+- 核心包的改动要加或更新测试。`masking` 和 `features` 的全语料结果用 SHA256 锁定，两份语料的规模和收发结构（`tests/test_corpus.py`、`tests/test_enron.py`、`tests/test_cognitive.py`）用计数锁定；有意修改规则时更新哈希或计数，并在提交说明里写清楚改了什么、影响哪些结果。需要 Enron 归档的测试标记为 `enron`，没有下载归档时用 `-m "not enron"` 跳过。
 
 ## Git 协作
 

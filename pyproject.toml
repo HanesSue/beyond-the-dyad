@@ -33,7 +33,10 @@ build-backend = "uv_build"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-markers = ["embed: 下载编码器模型（第一次运行各约 500 MB）"]
+markers = [
+    "embed: 下载编码器模型（第一次运行各约 500 MB）",
+    "enron: 需要 Enron 邮件归档（约 440 MB，见 README）",
+]
 
 # PEP 8：代码行宽 79，注释和文档字符串 72
 [tool.ruff]

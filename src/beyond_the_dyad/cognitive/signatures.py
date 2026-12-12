@@ -1,92 +1,207 @@
 """行为特征（docs/03 第 4 节）：人类数据与生成数据上的同一组统计量。
 
-统计量都在发信人 × 阶段的单元内计算，只比较 P 在同一阶段写给不同
-对象的消息，并吸收关系阶段 × 特征的截距（``cell`` 设置）。对每个
-观测：z = y − b；d_B 是 B 此前发给 P 的平均风格
-减 b（P 还没有收到 B 的消息时为 0）；d_O 是其他伙伴合并后的平均
-风格减 b；e 是回声项。回归按 1/r 加权，先在单元内去均值。
+对每个观测（P 写给 B），偏离都相对 P 的基线 b_P，按 1/r 加权：
 
-- 迁移随 B 的证据衰减：z ~ d_B + e + Σ_k d_O·1[B 的消息条数在第 k
-  箱]，得到各箱的经验迁移系数 β_O(k)。伙伴特异的学习者各箱都为 0；
-  汇聚的学习者在 B 的证据少时最大；
-- 收信对象效应：z ~ d_B + e，取 d_B 的系数，即 P 在同一阶段写给
-  不同对象时向各自风格靠拢的程度。
+- ``O``：P 最近收到的 ``WINDOW`` 条来自 B 以外的人的消息的平均；
+- ``B``：B 此前发给 P 的全部消息的平均（P 尚未收到时为 0）；
+- ``own``：P 最近写给 B 以外的人的 ``WINDOW`` 条消息的平均，控制
+  P 自身风格的短程波动；
+- ``e``：回声项，直接回复时 B 最近一条消息的偏离。
+
+回归 z ~ O + B + own + e 在发信人 × 收信人与世界 × 时段的截距之内
+进行，并吸收关系阶段截距（``estimation.SETTINGS["pair"]``），O 的
+系数是经验迁移系数：P 在不同时间写给同一对象时，向近来其他人的风格
+靠拢的程度。同一回归换掉 O 得到四个对照：
+
+- ``lead``：P 在这条消息之后才收到的 ``WINDOW`` 条消息（与 O 同时
+  进入回归）。学习只能来自已收到的消息；
+- ``unseen``：O 中每条消息换成同一发信人此前发给 P 以外的人的私信
+  （``replay``），只取找得到替换的位置，看到的与看不到的同时进入
+  回归；
+- ``thread``：O 去掉与这条消息主题相同的消息，排除转述同一件事；
+- ``unprompted``：O 只取发出时 P 还没有给发信人写过信的消息。
+
+``evidence`` 按 P 此前从 B 收到的条数分箱估计迁移系数：部分汇聚的
+学习者在 B 的证据少时迁移最大；``evidence_lead`` 在每个分箱里同时
+放入 lead；``lags`` 按消息的远近分箱，比较同样
+远近的 B 与其他人的消息。
 """
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+
 import numpy as np
 import torch
 
-from .estimation import SETTINGS, Baselines, Data, Setting, regression
+from .estimation import SETTINGS, Data, Setting, regression
 
+WINDOW = 10
+DEPTH = 60  # 从最近的多少条收信或发信里挑选
+LAG_BINS = ((1, 1), (2, 3), (4, 10), (11, 30))
 EVIDENCE_EDGES = (0, 1, 3, 6, 15, 40)
 EVIDENCE_LABELS = ("0", "1–2", "3–5", "6–14", "15–39", "40+")
 
 
-def deviations(data: Data, base: Baselines, stream: str = "received") -> dict:
-    """每个观测的 z、d_B、d_O、e，形状都是 (..., N, K)。
+@dataclass
+class Neighbors:
+    """每个观测的候选消息（行号，−1 为无），最近的在前。"""
 
-    ``stream="unseen"`` 时 d_B、d_O 取替换输入（B 本人的证据不变），
-    ``"unprompted"`` 时只用发出时 P 还没有给发信人写过信的消息。
-    """
+    before: np.ndarray  # (N, DEPTH) 此前收到的
+    after: np.ndarray  # (N, DEPTH) 此后收到的
+    own: np.ndarray  # (N, DEPTH) P 此前发出的
+
+
+def neighbors(rep, depth: int = DEPTH) -> Neighbors:
+    n, steps = rep.n, np.arange(depth)
+    obs = np.flatnonzero(rep.observed)
+    p, m = rep.sender[obs], rep.received[obs]
+    start, end = rep.inbox_start[p][:, None], rep.inbox_start[p + 1][:, None]
+    last = len(rep.inbox) - 1
+
+    before = np.full((n, depth), -1)
+    q = start + m[:, None] - 1 - steps
+    before[obs] = np.where(q >= start, rep.inbox[np.clip(q, 0, last)], -1)
+    after = np.full((n, depth), -1)
+    q = start + m[:, None] + steps
+    after[obs] = np.where(q < end, rep.inbox[np.clip(q, 0, last)], -1)
+
+    # P 此前发出的消息：同一发信人按时间排列的观测
+    order = obs[np.lexsort((obs, rep.time[obs], p))]
+    owner = rep.sender[order]
+    first = np.r_[0, np.flatnonzero(np.diff(owner)) + 1]
+    begin = np.repeat(first, np.diff(np.r_[first, len(order)]))[:, None]
+    q = np.arange(len(order))[:, None] - 1 - steps
+    own = np.full((n, depth), -1)
+    own[order] = np.where(q >= begin, order[np.maximum(q, 0)], -1)
+    return Neighbors(before, after, own)
+
+
+def _ranked(rows: np.ndarray, keep: np.ndarray) -> np.ndarray:
+    """候选中满足条件者按远近的名次（最近为 1），不满足为 0。"""
+    keep = keep & (rows >= 0)
+    return np.where(keep, np.cumsum(keep, axis=1), 0)
+
+
+def _lookup(values: np.ndarray, rows: np.ndarray, missing) -> np.ndarray:
+    return np.where(rows >= 0, values[np.maximum(rows, 0)], missing)
+
+
+def _mean(data: Data, rows: np.ndarray, select: np.ndarray, b):
+    """所选消息相对 b 的偏离按 1/r 加权的平均，(..., N, K)。"""
+    idx = data.tensor(np.maximum(rows, 0), torch.int64)
+    chosen = data.tensor(select & (rows >= 0))
+    r = data.r[idx]
+    p = torch.where(torch.isfinite(r), 1 / r, torch.zeros_like(r))
+    p = p * chosen[..., None]
+    x = torch.nan_to_num(data.x[..., idx, :])
+    total = p.sum(-2)
+    mean = (p * x).sum(-2) / total.clamp_min(1e-12)
+    return torch.where(total > 0, mean - b, torch.zeros_like(b))
+
+
+@dataclass
+class Design:
+    z: torch.Tensor
+    columns: dict  # 名称 → (..., N, K)
+
+
+def regressors(data: Data, b_persons, nb: Neighbors) -> Design:
+    """全部统计量用到的回归量。``b_persons`` 为 (..., 人数, K)。"""
     rep = data.rep
-    W, S = data.evidence(stream=stream)
-    b = base.b[..., data.index("player"), :]
-    source = torch.as_tensor(rep.source, device=W.device)
-    rows = torch.arange(rep.n, device=W.device)
-    WB, SB = W[rows, source], S[..., rows, source, :]
-    WO, SO = W.sum(-2) - WB, S.sum(-2) - SB
+    b = b_persons.index_select(b_persons.dim() - 2, data.index("person"))
+    recipient = rep.recipient[:, None]
+    source = _lookup(rep.sender, nb.before, -1)
+    other = _ranked(nb.before, source != recipient)
+    from_b = _ranked(nb.before, source == recipient)
+    later = _ranked(nb.after, _lookup(rep.sender, nb.after, -1) != recipient)
+    mine = _ranked(nb.own, _lookup(rep.recipient, nb.own, -1) != recipient)
+    window = (other >= 1) & (other <= WINDOW)
+
+    edges = _lookup(rep.edge_of, nb.before, -1)
+    replaced = _lookup(rep.edge_unseen, edges, -1)
+    unprompted = _lookup(rep.edge_unprompted, edges, False)
+    thread = rep.thread[:, None]
+    same = (thread >= 0) & (_lookup(rep.thread, nb.before, -1) == thread)
+    elsewhere = _ranked(nb.before, (source != recipient) & ~same)
+
+    W, S = data.evidence()
+    target = rep.tensor("target", W.device)
+    has = (target >= 0)[:, None]
+    WB = W[target.clamp_min(0)] * has
+    SB = S[..., target.clamp_min(0), :] * has
     zero = torch.zeros_like(b)
-    last = torch.as_tensor(np.maximum(rep.last, 0), device=W.device)
-    reply = torch.as_tensor(rep.reply, dtype=W.dtype, device=W.device)
-    return {
-        "z": data.x - b,
-        "d_B": torch.where(WB > 0, SB / WB.clamp_min(1e-12) - b, zero),
-        "d_O": torch.where(WO > 0, SO / WO.clamp_min(1e-12) - b, zero),
-        "e": torch.nan_to_num(data.x[..., last, :] - b) * reply[:, None],
+    last = data.tensor(np.maximum(rep.last, 0), torch.int64)
+    reply = data.tensor(rep.reply)[:, None]
+    columns = {
+        "O": _mean(data, nb.before, window, b),
+        "B": torch.where(WB > 0, SB / WB.clamp_min(1e-12) - b, zero),
+        "own": _mean(data, nb.own, (mine >= 1) & (mine <= WINDOW), b),
+        "e": torch.nan_to_num(data.x[..., last, :] - b) * reply,
+        "lead": _mean(data, nb.after, (later >= 1) & (later <= WINDOW), b),
+        "seen": _mean(data, nb.before, window & (replaced >= 0), b),
+        "unseen": _mean(data, replaced, window & (replaced >= 0), b),
+        "thread": _mean(
+            data, nb.before, (elsewhere >= 1) & (elsewhere <= WINDOW), b
+        ),
+        "unprompted": _mean(data, nb.before, window & unprompted, b),
     }
+    for lo, hi in LAG_BINS:
+        columns[f"O{lo}-{hi}"] = _mean(
+            data, nb.before, (other >= lo) & (other <= hi), b
+        )
+        columns[f"B{lo}-{hi}"] = _mean(
+            data, nb.before, (from_b >= lo) & (from_b <= hi), b
+        )
+        columns[f"own{lo}-{hi}"] = _mean(
+            data, nb.own, (mine >= lo) & (mine <= hi), b
+        )
+    bins = np.digitize(rep.heard, EVIDENCE_EDGES) - 1
+    for k, label in enumerate(EVIDENCE_LABELS):
+        mask = data.tensor(bins == k)[:, None]
+        columns[f"O|{label}"] = columns["O"] * mask
+        columns[f"lead|{label}"] = columns["lead"] * mask
+    return Design(data.x - b, columns)
+
+
+SPECIFICATIONS = {
+    "main": ("O", "B", "own", "e"),
+    "lead": ("O", "lead", "B", "own", "e"),
+    "unseen": ("seen", "unseen", "B", "own", "e"),
+    "thread": ("thread", "B", "own", "e"),
+    "unprompted": ("unprompted", "B", "own", "e"),
+    "evidence": tuple(f"O|{label}" for label in EVIDENCE_LABELS)
+    + ("B", "own", "e"),
+    "evidence_lead": tuple(
+        f"{kind}|{label}"
+        for kind in ("O", "lead")
+        for label in EVIDENCE_LABELS
+    )
+    + ("B", "own", "e"),
+    "lags": tuple(
+        f"{kind}{lo}-{hi}" for kind in ("O", "B", "own") for lo, hi in LAG_BINS
+    )
+    + ("e",),
+}
 
 
 def statistics(
     data: Data,
-    base: Baselines,
-    weights=None,
-    stream: str = "received",
-    setting: Setting = SETTINGS["cell"],
+    b_persons,
+    nb: Neighbors,
+    obs_weights,
+    setting: Setting = SETTINGS["pair"],
+    specifications=SPECIFICATIONS,
 ) -> dict:
-    """``evidence`` (..., 箱数) 与 ``addressee`` (...)。
+    """每个设定的系数：名称 → {回归量: (...)}。
 
-    ``weights`` 是每个观测的权重 (..., N)，用于整局重抽样或只取一部分
-    观测（如开局阶段）。没有观测、或 d_O 全为 0 的分箱记为 NaN。
-    ``setting`` 决定吸收的截距，默认是发信人 × 阶段加关系阶段。
+    ``obs_weights`` 是每条消息的权重 (..., N)，用于重抽样；非观测的
+    消息权重须为 0。
     """
-    rep = data.rep
-    dev = deviations(data, base, stream)
-    from_b = rep.counts[np.arange(rep.n), rep.source]
-    bins = np.digitize(from_b, EVIDENCE_EDGES) - 1
-    ones = (
-        torch.ones(rep.n, dtype=data.x.dtype, device=data.x.device)
-        if weights is None
-        else weights
-    )
-    columns = [dev["d_B"], dev["e"]]
-    masks = torch.stack(
-        [
-            torch.as_tensor(bins == k, device=data.x.device)
-            for k in range(len(EVIDENCE_EDGES))
-        ]
-    )
-    for mask in masks:
-        columns.append(dev["d_O"] * mask[:, None])
-    beta, *_ = regression(
-        data, dev["z"], torch.stack(columns, dim=-1), ones, setting
-    )
-    addressee, *_ = regression(
-        data, dev["z"], torch.stack(columns[:2], dim=-1), ones, setting
-    )
-    nonzero = (dev["d_O"] != 0).any(-1)[..., None, :]
-    used = ones[..., None, :] * (masks & nonzero)
-    empty = used.sum(-1) == 0
-    evidence = torch.where(empty, torch.nan, beta[..., 2:])
-    return {"evidence": evidence, "addressee": addressee[..., 0]}
+    design = regressors(data, b_persons, nb)
+    out = {}
+    for name, names in specifications.items():
+        u = torch.stack([design.columns[c] for c in names], dim=-1)
+        beta, *_ = regression(data, design.z, u, obs_weights, setting)
+        out[name] = {c: beta[..., i] for i, c in enumerate(names)}
+    return out

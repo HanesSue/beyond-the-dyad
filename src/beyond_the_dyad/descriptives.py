@@ -1,21 +1,22 @@
-"""语料与经历结构的描述统计（``docs/02-data.zh.md`` 第 1 节的数字）。
+"""语料与收发结构的描述统计（``docs/02-data.zh.md`` 第 1 节的数字）。
 
-输入是 ``Processor().load()`` 的消息表、``exposure.structure`` 的
-经历结构表和 ``masking.mask_many`` 的替换计数。长度按空格分隔的
-单元计。
+输入是 ``corpus.Corpus`` 和它的 ``cognitive.replay.Replay``。长度按
+空格分隔的单元计；收发结构只对学习者发出的消息（观测）统计。
 """
 
 from __future__ import annotations
 
+import re
+
 import numpy as np
 import pandas as pd
 
-CALIBRATION_SIZES = (0, 3, 5, 10, 20)
-# 观测时已收到 B 的消息数和 P 两次写给 B 之间其他伙伴的消息数的分组
-EVIDENCE_BINS = (0, 1, 3, 6, 11, 31, np.inf)
-EVIDENCE_LABELS = ("0", "1–2", "3–5", "6–10", "11–30", "31+")
+# 观测时已收到 B 的消息数，和 P 两次写给 B 之间收到其他人的消息数
+HEARD_BINS = (0, 1, 3, 6, 15, 40, np.inf)
+HEARD_LABELS = ("0", "1–2", "3–5", "6–14", "15–39", "40+")
 BETWEEN_BINS = (0, 1, 2, 3, 6, np.inf)
 BETWEEN_LABELS = ("0", "1", "2", "3–5", "6+")
+_TOKEN = re.compile(r"<([A-Z]+)>")
 
 
 def token_lengths(texts) -> np.ndarray:
@@ -44,118 +45,6 @@ def _quantiles(values) -> dict:
     }
 
 
-def corpus(messages: pd.DataFrame) -> dict:
-    lengths = token_lengths(messages["messages"])
-    per_game = messages.groupby("game_id").size()
-    per_player = messages.groupby(["game_id", "speakers"]).size()
-    roles = pd.concat(
-        [
-            messages[["game_id", "speakers"]].set_axis(["g", "p"], axis=1),
-            messages[["game_id", "receivers"]].set_axis(["g", "p"], axis=1),
-        ]
-    ).drop_duplicates()
-    largest = per_game.sort_values(ascending=False)
-    return {
-        "messages": int(len(messages)),
-        "games": int(per_game.size),
-        "roles": int(len(roles)),
-        "senders": int(per_player.size),
-        "directed_pairs": int(
-            messages.groupby(["game_id", "speakers", "receivers"]).ngroups
-        ),
-        "messages_per_game": per_game.to_dict(),
-        "two_largest_games": {
-            "games": largest.index[:2].tolist(),
-            "share": float(largest.iloc[:2].sum() / len(messages)),
-        },
-        "messages_per_sender": _quantiles(per_player.to_numpy())
-        | {"min": int(per_player.min())},
-        "length_tokens": _quantiles(lengths),
-        "at_most_7_tokens": _share(lengths <= 7),
-        "at_most_20_tokens": _share(lengths <= 20),
-        "messages_per_year": messages.groupby("years").size().to_dict(),
-        "messages_per_season": messages.groupby("seasons").size().to_dict(),
-    }
-
-
-def masking(messages: pd.DataFrame, counts: pd.DataFrame, masked) -> dict:
-    """各类内容在多少消息里出现、被替换了多少次。"""
-    raw = token_lengths(messages["messages"])
-    after = token_lengths(masked)
-    return {
-        "messages_with": {
-            c: _share(counts[c].to_numpy() > 0) for c in counts.columns
-        },
-        "any": _share(counts.to_numpy().sum(1) > 0),
-        "replacements": counts.sum().astype(int).to_dict(),
-        "length_tokens_raw": _quantiles(raw),
-        "length_tokens_masked": _quantiles(after),
-    }
-
-
-def exposure(structure: pd.DataFrame, calibration: int = 10) -> dict:
-    """跨伙伴经历的机会结构。
-
-    ``calibration`` 是论文中估计个人基线的条数 K；观测是 P 已发出
-    K 条以上、且已从 B 和其他伙伴都收到过消息的产出。
-    """
-    s = structure
-    from_b = s["n_from_recipient"].to_numpy() > 0
-    from_others = s["n_from_others"].to_numpy() > 0
-    both = from_b & from_others
-    any_input = (from_b | from_others).astype(bool)
-    has_previous = s["recipient_changed"].notna().to_numpy()
-    wrote_to_b = s["others_between"].notna().to_numpy()
-    between = s["others_between"].to_numpy(dtype=float, na_value=np.nan)
-    observations = both & (s["n_sent_before"].to_numpy() >= calibration)
-    sources = s["n_other_sources"].to_numpy() + from_b
-    return {
-        "first_message_to_recipient": _share(
-            s["n_sent_to_recipient_before"].to_numpy() == 0
-        ),
-        "recipient_changed": _share(
-            s["recipient_changed"].fillna(False).to_numpy(dtype=bool),
-            has_previous,
-        ),
-        "at_least_two_sources": _share(sources >= 2),
-        "input_from_recipient_and_others": _share(both),
-        "latest_input_from_recipient": _share(
-            s["latest_input_from_recipient"]
-            .fillna(False)
-            .to_numpy(dtype=bool),
-            any_input,
-        ),
-        "direct_reply": _share(
-            s["direct_reply"].fillna(False).to_numpy(dtype=bool)
-        ),
-        "others_between_successive_messages": _share(
-            np.nan_to_num(between) > 0, wrote_to_b
-        )
-        | {"quantiles": _quantiles(between[wrote_to_b])},
-        "distance_from_recipient": _quantiles(
-            s.loc[both, "distance_from_recipient"]
-        ),
-        "distance_from_others": _quantiles(
-            s.loc[both, "distance_from_others"]
-        ),
-        "observations_by_calibration": {
-            k: int((both & (s["n_sent_before"].to_numpy() >= k)).sum())
-            for k in CALIBRATION_SIZES
-        },
-        "calibration": calibration,
-        "observations": int(observations.sum()),
-        "evidence_from_recipient": binned(
-            s.loc[observations, "n_from_recipient"],
-            EVIDENCE_BINS,
-            EVIDENCE_LABELS,
-        ),
-        "other_sources": s.loc[observations, "n_other_sources"]
-        .value_counts()
-        .sort_index()
-        .to_dict(),
-    }
-
-
 def binned(values, bins, labels) -> dict:
     counts = pd.cut(
         pd.Series(values, dtype=float), bins=bins, right=False, labels=labels
@@ -163,26 +52,132 @@ def binned(values, bins, labels) -> dict:
     return {label: int(counts.get(label, 0)) for label in labels}
 
 
+def corpus(data, rep) -> dict:
+    """规模、学习者、消息长度和遮盖标记。"""
+    m = data.messages
+    persons = data.persons()
+    lengths = token_lengths(m["text"])
+    observed = rep.observed
+    per_learner = pd.Series(rep.sender[observed]).value_counts()
+    # 遮盖引入的标记；原文里本来就有的（Enron 邮件中的 HTML 标签）不计
+    tokens = pd.Series(
+        [
+            set(_TOKEN.findall(after)) - set(_TOKEN.findall(before))
+            for before, after in zip(m["text"], m["masked"], strict=True)
+        ]
+    )
+    kinds = sorted(set().union(*tokens))
+    return {
+        "messages": int(len(m)),
+        "worlds": int(m["world"].nunique()),
+        "persons": int(len(persons)),
+        "learners": int(persons["learner"].sum()),
+        "clusters": int(persons["cluster"].max()) + 1,
+        "directed_pairs": int(
+            m.groupby(["world", "sender", "recipient"]).ngroups
+        ),
+        "observations": int(observed.sum()),
+        "inputs": int(len(rep.edge)),
+        "periods": int(m.groupby(["world", "period"]).ngroups),
+        "first": str(m["period"].min()),
+        "last": str(m["period"].max()),
+        "messages_per_learner": _quantiles(per_learner.to_numpy())
+        | {"min": int(per_learner.min())},
+        "length_tokens": _quantiles(lengths[observed]),
+        "at_most_7_tokens": _share(lengths <= 7, observed),
+        "masked": {
+            k: _share(tokens.map(lambda f, k=k: k in f).to_numpy())
+            for k in kinds
+        },
+        "masked_any": _share(tokens.map(bool).to_numpy()),
+    }
+
+
+def others_between(rep) -> np.ndarray:
+    """P 上次写给 B 之后收到的其他人的消息数；此前没写过为 NaN。"""
+    n = rep.n
+    chrono = np.lexsort((np.arange(n), rep.time))
+    previous = np.full(n, -1)
+    last = {}
+    for i in chrono:
+        previous[i] = last.get(rep.pair[i], -1)
+        last[rep.pair[i]] = i
+    out = np.full(n, np.nan)
+    has = previous >= 0
+    j = previous[has]
+    out[has] = (rep.received[has] - rep.received[j]) - (
+        rep.heard[has] - rep.heard[j]
+    )
+    return out
+
+
+def structure(rep) -> dict:
+    """每条观测发出之前的收发结构。"""
+    obs = rep.observed
+    rows = pd.Series(rep.row_obs).value_counts()
+    sources = np.zeros(rep.n, dtype=int)
+    sources[rows.index.to_numpy()] = rows.to_numpy()
+    from_b = rep.heard > 0
+    from_others = rep.received > rep.heard
+    # 最近一条输入来自 B：收件箱里最近一条的发信人是收信人
+    p = rep.sender
+    m = rep.received
+    latest = rep.inbox[np.maximum(rep.inbox_start[p] + m - 1, 0)]
+    latest_b = (m > 0) & (rep.sender[latest] == rep.recipient)
+    target_age = np.where(
+        rep.target >= 0, rep.row_age[np.maximum(rep.target, 0)], -1
+    )
+    other_age = (
+        pd.Series(rep.row_age[~rep.row_own])
+        .groupby(rep.row_obs[~rep.row_own])
+        .min()
+    )
+    nearest_other = np.full(rep.n, np.nan)
+    nearest_other[other_age.index.to_numpy()] = other_age.to_numpy()
+    both = obs & from_b & from_others
+    between = others_between(rep)
+    wrote = obs & np.isfinite(between)
+    return {
+        "first_message_to_recipient": _share(~rep.written, obs),
+        "input_from_recipient": _share(from_b, obs),
+        "input_from_others": _share(from_others, obs),
+        "input_from_both": _share(both, obs),
+        "at_least_two_sources": _share(sources >= 2, obs),
+        "sources": _quantiles(sources[obs]),
+        "latest_input_from_recipient": _share(latest_b, obs & (m > 0)),
+        "direct_reply": _share(rep.reply, obs),
+        # 最近一条来自 B 或来自其他人的输入之后又收到的条数 + 1
+        "distance_from_recipient": _quantiles(target_age[both] + 1),
+        "distance_from_others": _quantiles(nearest_other[both] + 1),
+        "heard": binned(rep.heard[obs], HEARD_BINS, HEARD_LABELS),
+        "others_between": binned(between[wrote], BETWEEN_BINS, BETWEEN_LABELS)
+        | {"quantiles": _quantiles(between[wrote])},
+        "stage": np.bincount(rep.stage[obs], minlength=4).tolist(),
+        "unprompted_inputs": _share(rep.edge_unprompted),
+        "unseen_found": _share(rep.edge_unseen >= 0),
+    }
+
+
 def feature_masking_effect(
     raw: tuple[np.ndarray, np.ndarray],
     masked: tuple[np.ndarray, np.ndarray],
-    players: pd.Series,
+    senders: pd.Series,
     ids,
 ) -> pd.DataFrame:
     """遮盖前后 18 项特征的变化。
 
     ``raw`` 和 ``masked`` 各是 (counts, opportunities)。每项报告
-    计数或机会有变化的消息比例、全语料合并比率，以及玩家平均比率
+    计数或机会有变化的消息比例、全语料合并比率，以及发信人平均比率
     （各自先合并 c 与 n）在遮盖前后的相关。
     """
     (c0, n0), (c1, n1) = raw, masked
     rows = []
     for j, fid in enumerate(ids):
         changed = (c0[:, j] != c1[:, j]) | (n0[:, j] != n1[:, j])
-        by_player = (
+        by_sender = (
             pd.DataFrame(
                 {
-                    "p": players.to_numpy(),
+                    "p": senders.to_numpy(),
                     "c0": c0[:, j],
                     "n0": n0[:, j],
                     "c1": c1[:, j],
@@ -192,9 +187,9 @@ def feature_masking_effect(
             .groupby("p")[["c0", "n0", "c1", "n1"]]
             .sum()
         )
-        usable = (by_player["n0"] > 0) & (by_player["n1"] > 0)
-        rate0 = by_player["c0"][usable] / by_player["n0"][usable]
-        rate1 = by_player["c1"][usable] / by_player["n1"][usable]
+        usable = (by_sender["n0"] > 0) & (by_sender["n1"] > 0)
+        rate0 = by_sender["c0"][usable] / by_sender["n0"][usable]
+        rate1 = by_sender["c1"][usable] / by_sender["n1"][usable]
         rows.append(
             {
                 "feature": fid,
@@ -205,24 +200,9 @@ def feature_masking_effect(
                 "opportunity_masked": int(n1[:, j].sum()),
                 "rate_raw": c0[:, j].sum() / n0[:, j].sum(),
                 "rate_masked": c1[:, j].sum() / n1[:, j].sum(),
-                "player_rate_correlation": float(
+                "sender_rate_correlation": float(
                     np.corrcoef(rate0, rate1)[0, 1]
                 ),
             }
         )
     return pd.DataFrame(rows)
-
-
-def annotations(messages: pd.DataFrame) -> dict:
-    """真诚标注的交叉表；认知模型不使用这些标签。"""
-    sender = messages["sender_labels"].map({True: "truth", False: "lie"})
-    receiver = (
-        messages["receiver_labels"]
-        .map({True: "truth", False: "lie"})
-        .fillna("missing")
-    )
-    table = pd.crosstab(sender, receiver)
-    return {
-        r: {c: int(table.loc[r, c]) for c in table.columns}
-        for r in table.index
-    }

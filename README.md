@@ -1,13 +1,15 @@
 # Beyond the Dyad: Linguistic Style Transfer Across Conversational Partners
 
-本项目研究跨伙伴的语言风格迁移：在 Diplomacy 语料中，玩家 P 收到伙伴 A 的消息之后，写给另一位伙伴 B 的消息是否向 A 的风格靠拢。每条消息在遮盖游戏内容之后转换成可解释的风格特征；一个层级贝叶斯学习者按局内顺序回放每位玩家收到的消息，同时形成对每位伙伴的预期和对同局所有人的共享预期，两层之间的先验相关 $c$ 表示 P 在多大程度上把对一位伙伴的了解推广到另一位。每种估计和负对照都在语料真实收发结构上生成的数据中检验。以前 10 条消息为基线的设计给出接近完全汇聚的估计（$\hat c=0.98$），但没有迁移的生成数据给出同样方向的结果；只用玩家之内的变异并吸收关系阶段截距之后，学习带来的改进与无学习的生成数据相当，排除了中等强度的伙伴特异学习，$c$ 不可识别。唯一的跨伙伴信号出现在首次接触：P 写给尚未来信的对象时，非正式的书写形式向此前读到的其他伙伴靠拢（系数 0.12 [0.05, 0.17]），B 来信后随即消失，以 CISR 主成分为观测时未检出；这一形状符合部分汇聚的预测，幅度超出在人类数据上校准的学习者所能产生的范围（[结论](docs/05-conclusions.zh.md)）。
+本项目研究跨伙伴的语言风格迁移：P 收到 A 的消息之后，写给另一位伙伴 B 的消息是否向 A 的风格靠拢，即使已经考虑了 P 此前的用法和 B 发给 P 的消息。主语料是 Enron 公司 138 名员工的邮箱（65,100 封双向的一对一邮件），第二份语料是 Diplomacy 游戏的 17,289 条私信。每条消息在遮盖内容之后转换成可解释的风格特征；一个层级贝叶斯学习者按时间回放每名学习者收到的消息，同时形成对每位来信人的预期和对来信人整体的共享预期，两层之间的先验相关 $c$ 表示 P 在多大程度上把对一位伙伴的了解推广到另一位。每种估计、对照和行为特征都在语料真实收发结构上生成的数据中检验。
+
+结论是提案的预测不成立：两份语料中，P 读过 A 的消息之后，写给 B 的消息并不更接近 A 的风格。作者按收信对象调整风格，Enron 中 P 写给不同对象的风格与这些对象的来信风格强烈相关，但这种相符按关系固定：在同一段关系里不随对方来信增多而加强，也不扩散到其他对象；P 已收到的消息不比随后才收到的消息更能预测 P 的写法，最近收到的一条别人的消息也没有作用。层级学习者假设的机制，即按每位伙伴的来信逐条积累预期、再经共享层推广到其他伙伴，被数据否定；风格适应是为每段关系选定、此后基本不变的语域（[结论](docs/05-conclusions.zh.md)）。
 
 ## 文档
 
 | 文档 | 内容 |
 | --- | --- |
 | [01 文献综述](docs/01-literature-review.zh.md) | 风格的对象与测量、认知适应模型、观察数据中社会影响的识别 |
-| [02 数据集与处理](docs/02-data.zh.md) | 语料与收发结构、内容遮盖、18 项风格特征与观测、风格编码器与向量结构 |
+| [02 数据集与处理](docs/02-data.zh.md) | 两份语料与收发结构、内容遮盖、18 项风格特征与观测、风格编码器与向量结构 |
 | [03 建模与方法](docs/03-methods.zh.md) | 层级学习者与产出方程、回放与输入流、估计与控制设置、行为特征与生成数据 |
 | [04 实验设计与实验](docs/04-experiments.zh.md) | 配对改写、生成数据上的检验、人类数据上的估计、行为特征 |
 | [05 结论](docs/05-conclusions.zh.md) | 研究结论与限制 |
@@ -16,13 +18,22 @@
 
 仓库的约束见 [AGENTS.md](AGENTS.md)，文档的撰写规范见 [WRITING.md](WRITING.md)。探索阶段的脚本、材料和记录保存在标签 [`exploration-2026-12`](https://github.com/HanesSue/beyond-the-dyad/tree/exploration-2026-12)。研究中阅读过的文献原文放在被 git 忽略的 `literature/`，文件名为第一作者姓氏、年份和题名关键词。
 
-## 环境
+## 环境与数据
 
 依赖由 uv 管理，Python 版本为 3.12，声明在 `pyproject.toml`，版本锁在 `uv.lock`。`uv sync` 把核心包以可编辑方式装进 `.venv`；第一次编码或运行 `embed` 测试会下载四个编码器（各约 300–500 MB），全部消息的向量按编码器和文本版本缓存在 `.cache/embeddings/`。配对改写第一次运行时下载 Qwen3-4B-Instruct-2507（约 8 GB）到 HuggingFace 的默认缓存。认知模型、模拟和改写在有 CUDA 时默认用 GPU（`--device` 可改）。
 
+Diplomacy 语料随仓库提供（`datasets/diplomacy/`）。Enron 归档约 440 MB，不随仓库提供，下载到 `datasets/enron/`：
+
+```sh
+mkdir datasets/enron
+curl -L -o datasets/enron/enron_mail_20150507.tar.gz https://www.cs.cmu.edu/~enron/enron_mail_20150507.tar.gz
+```
+
+`enron.Processor` 第一次读取归档约需一分钟，整理后的邮件表缓存在 `.cache/enron/`。
+
 ```sh
 uv sync
-uv run pytest                     # 加 -m "not embed" 可跳过需要编码器的测试
+uv run pytest                     # -m "not embed and not enron" 跳过需要编码器或 Enron 归档的测试
 uv run ruff format && uv run ruff check
 ```
 
@@ -37,60 +48,61 @@ pdflatex main
 
 ## 运行
 
-结果写到被 git 忽略的 `outputs/<名称>/`，图写到 `docs/assets/figures/`。每个脚本用命令行参数配置，`--help` 列出全部选项，`--name` 改结果目录名，`--no-figure` 不重新生成图。下面的命令依次完成数据分析、编码、向量分析、配对改写、人类数据上的认知模型和生成数据上的检验；最后一条用遮盖后 CISR 向量的前 8 个主成分代替风格特征作为学习者的观测。`simulation_study.py` 的图与人类数据比较，需要先运行 `cognitive_model.py`。
+结果写到被 git 忽略的 `outputs/<名称>/`，图写到 `docs/assets/figures/`。每个脚本用命令行参数配置，`--help` 列出全部选项，`--name` 改结果目录名，`--no-figure` 不重新生成图。`--corpus` 选择语料（`enron` 或 `diplomacy`，默认 `enron`），默认的结果目录名带语料名。下面的命令依次完成数据分析、编码与向量分析（只用于 Diplomacy）、配对改写、人类数据上的认知模型和生成数据上的检验，最后导出每条消息的风格观测。`simulation_study.py` 的图与人类数据比较，需要先运行同一语料的 `cognitive_model.py`。
 
 ```sh
 uv run python scripts/data_analysis.py
 uv run python scripts/embed.py                       # 四个编码器 × 原文与遮盖文本
 uv run python scripts/embedding_analysis.py
-uv run python scripts/rewrite_validation.py
-uv run python scripts/cognitive_model.py
-uv run python scripts/simulation_study.py
-uv run python scripts/cognitive_model.py --observations embedding \
-    --encoder cisr --components 8 --bootstrap 200 --no-figure \
-    --name cognitive_model_cisr
+uv run python scripts/rewrite_validation.py --corpus enron
+uv run python scripts/rewrite_validation.py --corpus diplomacy
+uv run python scripts/cognitive_model.py --corpus enron
+uv run python scripts/cognitive_model.py --corpus diplomacy
+uv run python scripts/simulation_study.py --corpus enron
+uv run python scripts/simulation_study.py --corpus diplomacy
+uv run python scripts/export_observations.py --corpus enron
+uv run python scripts/export_observations.py --corpus diplomacy
 ```
 
-`embed.py` 可以只编码部分编码器或文本版本（`--encoders cisr luar --text masked`）；`--export DIR` 把每组向量连同消息键和编码器版本写成 npz，再加 `--pca K` 另写一个 CSV，含消息键和前 K 个标准化主成分得分。`cognitive_model.py` 的 `--bootstrap` 改整局重抽样的次数，`--seed` 改重抽样的随机种子；`simulation_study.py` 的 `--worlds` 和 `--model-worlds` 改每个真值和模型恢复的世界数，`--human` 指定作图时比较的人类结果目录；`rewrite_validation.py` 的 `--per-game` 改每局抽取的消息数。
+`embed.py` 可以只编码部分编码器或文本版本（`--encoders cisr luar --text masked`）；`--export DIR` 把每组向量连同消息键和编码器版本写成 npz，再加 `--pca K` 另写一个 CSV，含消息键和前 K 个标准化主成分得分。`rewrite_validation.py` 的 `--messages` 改抽取的消息数；`cognitive_model.py` 的 `--bootstrap` 改重抽样的次数，`--chunk` 改每批同时计算的重抽样次数（受显存限制），`--seed` 改随机种子；`simulation_study.py` 的 `--worlds` 改每个真值生成的世界数，`--chunk` 改每批估计的世界数。
 
 | 脚本 | 输出 | 文档中的位置 |
 | --- | --- | --- |
-| `data_analysis.py` | `summary.json`：语料、遮盖和收发结构的描述统计；`structure.csv`：每条消息发出前的收发结构；图 `data-overview` | 02 第 1、2 节 |
+| `data_analysis.py` | `summary.json`：两份语料的规模、长度、遮盖、收发结构、Enron 的整理步骤和特征筛选；`features_<语料>.csv`：每项特征的命中率、分半信度、合并结果、尺度和观测噪声；`masking_<语料>.csv`：遮盖对特征的影响；图 `data-overview` | 02 第 1–3 节 |
 | `embedding_analysis.py` | `summary.json`：谱、平行分析、遮盖前后的余弦与子空间重合度、编码器间的典型相关；`eta2.csv`、`correlations.csv`、`probes.csv`、`cumulative_variance.csv`：主成分的方差来源、与特征的相关、探针 $R^2$ 和累积方差；`feature_masking.csv`：遮盖前后 18 项特征的变化；图 `embedding-structure`、`embedding-masking` | 02 第 2、4 节 |
 | `rewrite_validation.py` | `rewrites.csv`：抽取的消息及三种改写；`validation.csv`：逐特征的内容变化、语域变化和相关；`summary.json`：模型版本与编码器相似度 | 04 第 1 节 |
-| `cognitive_model.py` | `estimates.csv`：各设置和观测子集的估计、95% 区间、留一范围、对照模型和未见消息；`profile.csv`：$c$ 的剖面似然；`bootstrap.csv`：每次重抽样的估计；`predictive.csv`：留一局预测对数似然；`gamma.csv`：记忆衰减；`features.csv`：逐特征估计；`control.csv`：C01；`signatures.csv`：行为特征；`persistence.csv`：发信人自身的滞后协方差；`summary.json`：$V$、$c_{\text{env}}$ 与波动参数；图 `model-profile` | 04 第 3、4 节 |
-| `simulation_study.py` | `calibration.json`：生成参数；`estimates.csv`、`signatures.csv`：每个世界的估计和行为特征；`model_recovery.csv`：模型恢复的预测对数似然；图 `model-recovery`、`model-signatures` | 04 第 2、4 节 |
-| `cognitive_model.py --observations embedding` | 同上，写到 `outputs/cognitive_model_cisr/` | 04 第 3 节末段 |
+| `cognitive_model.py` | `fits.csv`：各设置下四个模型和三种输入流的估计；`profiles.csv`：$c$ 的剖面似然；`signatures.csv`：行为特征及对照之差的点估计与重抽样区间；`scores.csv`：留出一折的预测对数似然；`bootstrap.csv`：每次重抽样的估计；`per_feature.csv`：逐特征（Diplomacy 含 C01）的估计和行为特征；`gamma.csv`：记忆衰减；`summary.json`：区间与留出预测的合计 | 04 第 3、4 节 |
+| `simulation_study.py` | `calibration.json`：生成参数；`predictions.csv`：学习者对输入分配的预测；`worlds.csv`：每个世界的估计和行为特征；`summary.csv`：按真值和设置汇总的均值、标准差和 95% 范围；图 `model-predictions-<语料>`、`simulation-signatures-<语料>` | 03 第 1 节，04 第 2、4 节 |
+| `export_observations.py` | `messages.csv`：每条消息的收发信息、18 项特征和 C01 的命中次数（`c_`）与适用机会数（`n_`），以及保留各维的标准化风格（`x_`）和观测噪声（`r_`）；`learners.csv`：每名学习者的观测数、各维基线（`b_`）及其后验方差（`var_`）；`dimensions.csv`：各维的尺度、发信人内部方差、二项部分、有观测的消息数、观测噪声中位数和 $V$ | 02 第 3 节，03 第 3 节 |
 
 核心包也可以直接调用：
 
 ```python
 import torch
 
-from beyond_the_dyad import embeddings, features, masking
+from beyond_the_dyad import corpus
 from beyond_the_dyad.cognitive import estimation, observations, replay
-from beyond_the_dyad.diplomacy import Processor
 
-messages = Processor().load()  # 17,289 条消息，按局内顺序排列
-masked, content = masking.mask_many(messages["messages"])
-counts, opportunities = features.extract_many(masked)
-cisr = embeddings.load(messages, "cisr", "masked")  # 读缓存，没有时编码
-
-obs = observations.from_features(messages)  # 遮盖后的特征 → x、r
-rep = replay.replay(messages, unseen=True)  # 收发结构
-data = estimation.Data(rep, torch.as_tensor(obs.x), torch.as_tensor(obs.r))
-fit = estimation.estimate(data, estimation.SETTINGS["player"])
+data = corpus.load("enron")  # 或 "diplomacy"：统一的消息表与学习者
+obs = observations.from_features(data)  # 遮盖后的特征 → x、r
+rep = replay.replay(data)  # 每个观测之前的收发历史
+fit = estimation.estimate(
+    estimation.Data(rep, torch.as_tensor(obs.x), torch.as_tensor(obs.r)),
+    estimation.SETTINGS["pair"],
+)
 print(fit.row())  # c、ρ、η、φ 与对数似然
 ```
 
 ## 目录结构
 
 ```text
-datasets/diplomacy/        原始语料（Peskov 等，2020，CC BY 4.0），只读
+datasets/diplomacy/        Diplomacy 原始语料（Peskov 等，2020，CC BY 4.0），只读
+datasets/enron/            Enron 邮件归档（按上面的命令下载，被 git 忽略）
 src/beyond_the_dyad/       核心包
-  diplomacy.py             读取 JSONL，展开成一行一条消息的表
-  exposure.py              每条消息发出之前，发信人收到和发出过哪些消息
-  masking.py               遮盖游戏内容（国家、地名、部队指令等）
+  diplomacy.py             读取 Diplomacy 的 JSONL，展开成一行一条消息的表
+  enron.py                 读取 Enron 归档：去重、私信、正文清理、双向关系
+  corpus.py                两份语料的统一消息表与内容遮盖
+  masking.py               遮盖 Diplomacy 的游戏内容（国家、地名、部队指令等）
   features.py              18 项可解释风格特征（命中次数与适用机会）
   descriptives.py          数据分析的描述统计
   rewrites.py              配对改写的测量验证
