@@ -1,338 +1,309 @@
-"""按局内顺序回放全部消息，为每条可评分的发言建立预测输入。
+"""按局内顺序回放：每条消息发出之前，发信人收到过哪些消息。
 
-每个 (局, 国家) 是一个人，状态互不共享。每到一条 P → B 消息，依次：
+收发结构与风格值分开记录。结构只由语料决定（谁在何时发给谁）；风格
+值 x 可以是真实数据、生成数据或替换输入，观测精度 1/r 来自测量。
+对第 t 条消息（发信人 P、收信人 B），稀疏矩阵 E 的第 7t + j 行列出
+P 在 t 之前从来源 j 收到的消息，权重为 γ^a，a 是此后 P 又收到的
+消息条数。于是 P 在 t 时刻按来源累计的证据为
 
-1. 用 P 此前的收信、自己的发言和当前对象，算出本人近期变化、
-   即时回应信号和信念变化；
-2. P 已完成校准时，记下这一行的预测输入；
-3. 这时才读这条消息的真实风格，加入 P 的发言历史；
-4. 把它作为 B 收到的一条消息，更新 B 的收信统计。
+    W = E (1/r)，  S = E (x/r)，
 
-信念的输入由 ``belief_input`` 决定。``received``：P 收到的消息，
-P 收不到的私信不会改变 P 的状态。``unseen``（安慰剂）：同一局里
-P 既不是发信人也不是收信人的私信，P 收到的消息不进入信念。
-``both``：两条输入各自形成信念，各有一个系数（rho 与
-rho_unseen）。即时回应、本人历史和收信计数总是按收到的消息算。
+学习者的后验只依赖 (W, S)。每条消息都是一个观测：在发信人那里
+被解释，在收信人那里成为输入。
 
-真实数据和合成数据走同一套更新：给定 ``simulate_coefficients``
-时，校准之后的发言由模型生成，之后的历史也用生成值。
+``unseen=True`` 时另建替换输入 E_unseen：P 从 j 收到的每条消息，
+对每个可能的对象 B ≠ j，换成同一局里此前最近的一条收发双方都不是
+P、j、B 的消息；来自 B 本人的证据保持真实。
+
+``unprompted`` 标记发出时收信人还没有给发信人写过信的消息：这样
+的消息不可能是发信人对收信人风格的适应，只用它们作输入（流
+``unprompted``）可以排除伙伴向 P 靠拢造成的相关。``written`` 标记
+发信人此前给收信人写过信；它与是否收到过收信人的消息一起构成关系
+阶段 ``stage``。
+
+``pair`` 的第 7P + j 行是 P 整局从 j 收到的消息，``elsewhere`` 的
+第 7P + j 行是 j 整局发给 P 以外的人的消息，用于先验方差 V 和环境
+相关 c_env。
 """
 
 from __future__ import annotations
 
-from collections import deque
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import numpy as np
 import pandas as pd
+import scipy.sparse as sp
+import torch
 
-from .beliefs import readout
-
-TRACE_NAMES = (
-    "shared_mean",
-    "partner_mean",
-    "partner_variance",
-    "reference_readout",
-    "self_mean",
-    "partner_input_mean",
-    "others_input_mean",
+COUNTRIES = (
+    "austria",
+    "england",
+    "france",
+    "germany",
+    "italy",
+    "russia",
+    "turkey",
 )
-
-# 每种 belief_input 用到的输入流，第一条是主输入（内部状态的记录
-# 和方向检查都取自它）
-STREAMS = {
-    "received": ("received",),
-    "unseen": ("unseen",),
-    "both": ("received", "unseen"),
-}
-# 输入流对应的系数名和 v0 的名字；只有一条输入流时都用无后缀的名字
-_SUFFIX = {"received": "", "unseen": "_unseen"}
+SEARCH_LIMIT = 500
 
 
 @dataclass
-class Trials:
-    rows: np.ndarray  # (n,) 在消息表中的行号
-    X: np.ndarray  # (n, K, 系数数) phi、kappa、rho 各自的预测信号
-    Y: np.ndarray  # (n, K) 目标残差减去个人基线 b
-    baselines: np.ndarray  # (n, K) 个人基线 b
-    names: tuple[str, ...]  # X 最后一维对应的系数名
-    metadata: pd.DataFrame  # 每个目标的身份和发言前的历史计数
-    traces: dict[str, np.ndarray]  # 每个目标发言前的内部状态
-    # 合成数据：全部消息的残差（校准期为真实值）
-    generated_residuals: np.ndarray | None = None
+class Replay:
+    game: np.ndarray  # (N,) 局号
+    player: np.ndarray  # (N,) 发信人在 ``players`` 中的编号
+    recipient: np.ndarray  # (N,) 收信人编号
+    source: np.ndarray  # (N,) 收信人 B 在来源维上的位置
+    period: np.ndarray  # (N,) 局 × 阶段的编号
+    opening: np.ndarray  # (N,) 属于本局的第一个阶段（开局）
+    cell: np.ndarray  # (N,) 发信人 × 阶段的编号
+    rank: np.ndarray  # (N,) 这是发信人的第几条消息（从 0 起）
+    reply: np.ndarray  # (N,) 直接回复 B
+    last: np.ndarray  # (N,) 直接回复时 B 最近一条消息的行号，否则 −1
+    unprompted: np.ndarray  # (N,) 收信人此前没有给发信人写过信
+    written: np.ndarray  # (N,) 发信人此前给收信人写过信
+    counts: np.ndarray  # (N, 7) 此前从各来源收到的消息条数
+    players: pd.DataFrame  # 每个玩家：game_id、country
+    gammas: tuple[float, ...]
+    received: list[sp.csr_matrix]  # 每个 γ 一个 (7N, N)
+    unseen: list[sp.csr_matrix] | None
+    pair: sp.csr_matrix  # (7 × 玩家数, N)
+    elsewhere: sp.csr_matrix  # (7 × 玩家数, N)
+    _device_cache: dict = field(default_factory=dict, repr=False)
 
-    def subset(self, mask) -> Trials:
-        mask = np.asarray(mask, dtype=bool)
-        return Trials(
-            self.rows[mask],
-            self.X[mask],
-            self.Y[mask],
-            self.baselines[mask],
-            self.names,
-            self.metadata[mask].reset_index(drop=True),
-            {k: v[mask] for k, v in self.traces.items()},
-        )
+    @property
+    def n(self) -> int:
+        return len(self.player)
 
+    @property
+    def n_players(self) -> int:
+        return len(self.players)
 
-class Stream:
-    """一条信念输入：各来源的累计精度 W = Σ 1/r 与加权和 S = Σ x/r。"""
+    @property
+    def stage(self) -> np.ndarray:
+        """(N,) 关系阶段 0–3：2 × 收到过收信人的消息 + ``written``。"""
+        heard = self.counts[np.arange(self.n), self.source] > 0
+        return 2 * heard + self.written
 
-    def __init__(self, n_sources: int, k: int):
-        self.W = np.zeros(n_sources)
-        self.S = np.zeros((n_sources, k))
-        self.reference = None  # 校准结束时的 (W, S)
-
-    def add(self, source: int, x: np.ndarray, precision: float) -> None:
-        self.W[source] += precision
-        self.S[source] += x * precision
-
-    def snapshot(self) -> None:
-        self.reference = (self.W.copy(), self.S.copy())
-
-
-class Person:
-    """一局里一个人的状态。"""
-
-    def __init__(self, k: int, n_sources: int, config):
-        streams = STREAMS[config.belief_input]
-        self.streams = {name: Stream(n_sources, k) for name in streams}
-        self.calibration = []
-        self.b = None  # 个人基线：最早若干条有效发言的均值
-        self.own = deque(maxlen=config.self_history_window)
-        self.last_incoming = None  # (行号, 来源, 风格)
-        self.last_outgoing = -1
-        self.n_in = 0
-        self.n_out = 0
-        self.in_by_source = np.zeros(n_sources, int)
-
-
-def coefficient_names(config, model: str) -> tuple[str, ...]:
-    names = []
-    if config.include_self_history:
-        names.append("phi")
-    if config.include_echo:
-        names.append("kappa")
-    if model != "baseline":
-        for stream in STREAMS[config.belief_input]:
-            names.append("rho" + _stream_suffix(config, stream))
-    return tuple(names)
+    def matrix(self, name: str, gamma_index: int, device, dtype):
+        """稀疏矩阵转成指定设备上的 torch CSR，按需缓存。"""
+        key = (name, gamma_index, str(device), dtype)
+        if key not in self._device_cache:
+            if name == "received":
+                m = self.received[gamma_index]
+            elif name == "unseen":
+                m = self.unseen[gamma_index]
+            else:
+                m = getattr(self, name)
+            m = m.tocsr()
+            self._device_cache[key] = torch.sparse_csr_tensor(
+                torch.as_tensor(m.indptr, dtype=torch.int64),
+                torch.as_tensor(m.indices, dtype=torch.int64),
+                torch.as_tensor(m.data, dtype=dtype),
+                size=m.shape,
+            ).to(device)
+        return self._device_cache[key]
 
 
-def _stream_suffix(config, stream: str) -> str:
-    return "" if len(STREAMS[config.belief_input]) == 1 else _SUFFIX[stream]
+def _player_table(messages: pd.DataFrame) -> pd.DataFrame:
+    pairs = pd.concat(
+        [
+            messages[["game_id", "speakers"]].set_axis(
+                ["game_id", "country"], axis=1
+            ),
+            messages[["game_id", "receivers"]].set_axis(
+                ["game_id", "country"], axis=1
+            ),
+        ]
+    ).drop_duplicates()
+    return pairs.sort_values(["game_id", "country"]).reset_index(drop=True)
+
+
+def _ranges(lengths: np.ndarray) -> np.ndarray:
+    """把 [0, n_1), [0, n_2), ... 首尾相接。"""
+    starts = np.repeat(np.cumsum(lengths) - lengths, lengths)
+    return np.arange(lengths.sum()) - starts
+
+
+def _replacements(games, senders, recipients, sender_slot) -> np.ndarray:
+    """(N, 7)：消息 i 对每个对象 B 的替换消息行号，找不到为 −1。"""
+    n = len(games)
+    out = np.full((n, 7), -1)
+    for g in np.unique(games):
+        rows = np.flatnonzero(games == g)
+        for pos, i in enumerate(rows):
+            for b, country in enumerate(COUNTRIES):
+                if b == sender_slot[i]:
+                    continue
+                excluded = {senders[i], recipients[i], country}
+                for step in range(pos - 1, max(-1, pos - SEARCH_LIMIT), -1):
+                    j = rows[step]
+                    if senders[j] not in excluded and (
+                        recipients[j] not in excluded
+                    ):
+                        out[i, b] = j
+                        break
+    return out
 
 
 def replay(
     messages: pd.DataFrame,
-    residuals: np.ndarray,
-    config,
-    model: str = "hierarchical",
-    tau2: float = 1.0,
-    v0: float = 1.0,
-    v0_unseen: float = 1.0,
-    simulate_coefficients: dict | None = None,
-    simulation_noise_sd: float = 1.0,
-    seed: int | None = None,
-) -> Trials:
-    """回放一局或多局消息，返回每个评分目标的预测输入。
-
-    ``tau2``、``v0`` 是信念的超参数，以输入噪声 r 为单位；
-    ``belief_input`` 为 both 时，未见消息的信念用 ``v0_unseen``。
-    基线模型不读信念，这些超参数不起作用。
-    """
-    config.validate()
-    if len(messages) != len(residuals):
-        raise ValueError("消息表和残差的行数不一致")
-    k = residuals.shape[1]
+    gammas: tuple[float, ...] = (1.0,),
+    unseen: bool = False,
+) -> Replay:
+    """消息表须按局和局内序号排好（``Processor().load()`` 的顺序）。"""
+    n = len(messages)
+    players = _player_table(messages)
+    index = {
+        key: i
+        for i, key in enumerate(
+            zip(players["game_id"], players["country"], strict=True)
+        )
+    }
+    games = messages["game_id"].to_numpy()
     senders = messages["speakers"].to_numpy()
     recipients = messages["receivers"].to_numpy()
-    games = messages["game_id"].to_numpy()
-    countries = {
-        name: i
-        for i, name in enumerate(sorted(set(senders) | set(recipients)))
-    }
-    streams = STREAMS[config.belief_input]
-    beliefs = {
-        stream: (
-            model,
-            tau2,
-            v0_unseen if _stream_suffix(config, stream) else v0,
-            config.readout_partner_weight,
-        )
-        for stream in streams
-    }
-    precision = 1 / config.input_noise_variance
-    names = coefficient_names(config, model)
-    simulating = simulate_coefficients is not None
-    if simulating:
-        truth = np.array([simulate_coefficients[name] for name in names])
-        generated = np.array(residuals, copy=True)
-        rng = np.random.default_rng(seed)
+    slot = {c: i for i, c in enumerate(COUNTRIES)}
+    sender_id = np.array([index[k] for k in zip(games, senders, strict=True)])
+    recipient_id = np.array(
+        [index[k] for k in zip(games, recipients, strict=True)]
+    )
+    sender_slot = np.array([slot[s] for s in senders])
+    recipient_slot = np.array([slot[s] for s in recipients])
+    phase = (messages["years"].astype(str) + messages["seasons"]).to_numpy()
+    period = pd.factorize(pd.Series(games).astype(str) + "|" + phase)[0]
+    cell = pd.factorize(pd.Series(sender_id).astype(str) + "|" + phase)[0]
+    first = pd.Series(period).groupby(games).transform("first").to_numpy()
 
-    players = {}
-    for game, sender, recipient in zip(
-        games, senders, recipients, strict=True
-    ):
-        players.setdefault(game, set()).update((sender, recipient))
-    people = {}
+    # 每个观测 t：发信人此前收到的消息 i，以及 i 之后又收到的条数
+    received_by = pd.Series(np.arange(n)).groupby(recipient_id).apply(np.array)
+    obs_rows, msg_rows, ages = [], [], []
+    rank = np.zeros(n, dtype=int)
+    for p, sent in pd.Series(np.arange(n)).groupby(sender_id):
+        sent = sent.to_numpy()
+        rank[sent] = np.arange(len(sent))
+        inbox = received_by.get(p, np.array([], dtype=int))
+        m = np.searchsorted(inbox, sent)
+        pos = _ranges(m)
+        obs_rows.append(np.repeat(sent, m))
+        msg_rows.append(inbox[pos])
+        ages.append(np.repeat(m, m) - 1 - pos)
+    t = np.concatenate(obs_rows)
+    i = np.concatenate(msg_rows)
+    age = np.concatenate(ages)
+    rows = 7 * t + sender_slot[i]
 
-    def person(game, who) -> Person:
-        if (game, who) not in people:
-            people[(game, who)] = Person(k, len(countries), config)
-        return people[(game, who)]
-
-    xs, ys, bs, rows, history = [], [], [], [], []
-    trace = {name: [] for name in TRACE_NAMES}
-    for i, (game, sender, recipient, observed) in enumerate(
-        zip(games, senders, recipients, residuals, strict=True)
-    ):
-        p, receiver = person(game, sender), person(game, recipient)
-        partner, source = countries[recipient], countries[sender]
-        valid = bool(np.isfinite(observed).all())
-        actual = observed
-
-        if p.b is not None and valid:
-            h = np.mean(p.own, axis=0) if p.own else p.b.copy()
-            # 即时回应：最近一条收信来自当前对象，且收到后 P 还没
-            # 发过消息
-            echo = np.zeros(k)
-            active = False
-            if p.last_incoming is not None:
-                last_row, last_source, last_style = p.last_incoming
-                active = (
-                    last_source == partner
-                    and last_row > p.last_outgoing
-                    and last_style is not None
-                )
-                if active:
-                    echo = last_style - p.b
-            columns = []
-            if config.include_self_history:
-                columns.append(h - p.b)
-            if config.include_echo:
-                columns.append(echo)
-            states = []
-            for stream in streams:
-                states.append(
-                    _belief_change(p, stream, partner, beliefs, model, config)
-                )
-                if model != "baseline":
-                    columns.append(states[-1][0])
-            _, mg, mj, var, reference = states[0]
-            main = p.streams[streams[0]]
-            # 主输入里当前对象和其他来源各自的平均风格
-            partner_input = _input_mean(main.W[partner], main.S[partner], k)
-            others_input = _input_mean(
-                main.W.sum() - main.W[partner],
-                main.S.sum(0) - main.S[partner],
-                k,
+    def build(columns, keep):
+        return [
+            sp.csr_matrix(
+                (gamma ** age[keep], (rows[keep], columns[keep])),
+                shape=(7 * n, n),
             )
-            x = np.column_stack(columns) if columns else np.zeros((k, 0))
-            if simulating:
-                noise = rng.normal(0, simulation_noise_sd, k)
-                actual = p.b + x @ truth + noise
-                generated[i] = actual
-            xs.append(x)
-            ys.append(actual - p.b)
-            bs.append(p.b.copy())
-            rows.append(i)
-            history.append(
-                (
-                    p.n_in,
-                    p.n_out,
-                    int(p.in_by_source[partner]),
-                    int(p.n_in - p.in_by_source[partner]),
-                    bool(active),
-                )
-            )
-            state = (mg, mj, var, reference, h, partner_input, others_input)
-            for key, value in zip(TRACE_NAMES, state, strict=True):
-                trace[key].append(value.copy())
-
-        # 目标到这里才揭晓；以下更新只影响之后的行
-        p.last_outgoing = i
-        p.n_out += 1
-        if valid:
-            p.own.append(actual.copy())
-            if p.b is None:
-                p.calibration.append(actual.copy())
-                if len(p.calibration) == config.calibration_messages:
-                    p.b = np.mean(p.calibration, axis=0)
-                    for stream in p.streams.values():
-                        stream.snapshot()
-        receiver.last_incoming = (i, source, actual.copy() if valid else None)
-        receiver.n_in += 1
-        receiver.in_by_source[source] += 1
-        if valid:
-            if "received" in streams:
-                receiver.streams["received"].add(source, actual, precision)
-            if "unseen" in streams:
-                for q in players[game] - {sender, recipient}:
-                    person(game, q).streams["unseen"].add(
-                        source, actual, precision
-                    )
-
-    n = len(xs)
-    rows = np.array(rows, int)
-    metadata = messages.iloc[rows][
-        [
-            "game_id",
-            "absolute_message_index",
-            "speakers",
-            "receivers",
-            "years",
-            "seasons",
+            for gamma in gammas
         ]
-    ].reset_index(drop=True)
-    counts = pd.DataFrame(
-        history,
-        columns=[
-            "n_prior_incoming",
-            "n_prior_outgoing",
-            "n_prior_from_partner",
-            "n_prior_from_others",
-            "immediate_response",
-        ],
+
+    received = build(i, np.ones(len(i), dtype=bool))
+    counts = np.asarray(received[0].sum(1)).reshape(n, 7)
+    if gammas[0] != 1.0:
+        ones = sp.csr_matrix((np.ones(len(i)), (rows, i)), shape=(7 * n, n))
+        counts = np.asarray(ones.sum(1)).reshape(n, 7)
+
+    replaced = None
+    if unseen:
+        table = _replacements(games, senders, recipients, sender_slot)
+        own = sender_slot[i] == recipient_slot[t]
+        columns = np.where(own, i, table[i, recipient_slot[t]])
+        replaced = build(columns, columns >= 0)
+
+    # 直接回复：P 最近收到的一条来自 B，且 P 在那之后还没有发过信
+    reply = np.zeros(n, dtype=bool)
+    last = np.full(n, -1)
+    unprompted = np.zeros(n, dtype=bool)
+    written = np.zeros(n, dtype=bool)
+    last_in = np.full(len(players), -1)
+    last_out = np.full(len(players), -1)
+    pairs = set()
+    for k in range(n):
+        p, q = sender_id[k], recipient_id[k]
+        j = last_in[p]
+        if j >= 0 and sender_id[j] == q and j > last_out[p]:
+            reply[k], last[k] = True, j
+        unprompted[k] = (q, p) not in pairs
+        written[k] = (p, q) in pairs
+        pairs.add((p, q))
+        last_out[p] = k
+        last_in[q] = k
+
+    pair = sp.csr_matrix(
+        (np.ones(n), (7 * recipient_id + sender_slot, np.arange(n))),
+        shape=(7 * len(players), n),
     )
-    metadata = pd.concat(
-        [metadata, counts.astype({"immediate_response": bool})], axis=1
+    # j 发给 P 以外的人：同局其他每个玩家 P（不是 j，也不是收信人）
+    by_game = players.groupby("game_id").indices
+    e_rows, e_cols = [], []
+    for k in range(n):
+        for p in by_game[games[k]]:
+            if p != sender_id[k] and p != recipient_id[k]:
+                e_rows.append(7 * p + sender_slot[k])
+                e_cols.append(k)
+    elsewhere = sp.csr_matrix(
+        (np.ones(len(e_rows)), (e_rows, e_cols)),
+        shape=(7 * len(players), n),
     )
-    return Trials(
-        rows,
-        np.asarray(xs).reshape(n, k, len(names)),
-        np.asarray(ys).reshape(n, k),
-        np.asarray(bs).reshape(n, k),
-        names,
-        metadata,
-        {
-            key: np.asarray(values).reshape(n, k)
-            for key, values in trace.items()
-        },
-        generated if simulating else None,
+
+    return Replay(
+        game=games,
+        player=sender_id,
+        recipient=recipient_id,
+        source=recipient_slot,
+        period=period,
+        opening=period == first,
+        cell=cell,
+        rank=rank,
+        reply=reply,
+        last=last,
+        unprompted=unprompted,
+        written=written,
+        counts=counts,
+        players=players,
+        gammas=tuple(gammas),
+        received=received,
+        unseen=replaced,
+        pair=pair,
+        elsewhere=elsewhere,
     )
 
 
-def _belief_change(p: Person, stream: str, partner, beliefs, model, config):
-    """一条输入流上的信念变化 d，以及要记录的内部状态。
+def _precision(r: torch.Tensor) -> torch.Tensor:
+    return torch.where(torch.isfinite(r), 1 / r, torch.zeros_like(r))
 
-    返回 (d, 共享层均值, 伙伴均值, 伙伴方差, 参照)。基线模型不读
-    信念，d 为 0，状态都取个人基线。
+
+def _apply(matrix, values: torch.Tensor) -> torch.Tensor:
+    """稀疏矩阵 (7M, N) 乘以 (..., N, K)，得到 (..., M, 7, K)。"""
+    lead, (n, k) = values.shape[:-2], values.shape[-2:]
+    flat = values.reshape(-1, n, k).permute(1, 0, 2).reshape(n, -1)
+    out = (matrix @ flat).reshape(-1, 7, flat.shape[1] // k, k)
+    return out.permute(2, 0, 1, 3).reshape(*lead, -1, 7, k)
+
+
+def evidence(
+    rep: Replay,
+    x: torch.Tensor,
+    r: torch.Tensor,
+    gamma_index: int = 0,
+    stream: str = "received",
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """每个观测的 (W, S)：W 为 (N, 7, K)，S 为 (..., N, 7, K)。
+
+    ``stream`` 为 ``received``（实际收到的消息）、``unprompted``（只
+    取 ``rep.unprompted`` 的消息）、``unseen``（替换输入）、``pair``
+    或 ``elsewhere``（后两者按玩家而非观测，第一维是玩家数）。缺失
+    的特征（r 为 NaN）不提供证据。
     """
-    if model == "baseline":
-        zero = np.zeros_like(p.b)
-        return zero, p.b.copy(), p.b.copy(), zero, p.b.copy()
-    s = p.streams[stream]
-    current, mg, mj, var = readout(s.W, s.S, p.b, partner, *beliefs[stream])
-    if config.adaptation_reference == "calibration_posterior":
-        w, total = s.reference
-        reference = readout(w, total, p.b, partner, *beliefs[stream])[0]
-    else:
-        reference = p.b.copy()
-    return current - reference, mg, mj, var, reference
-
-
-def _input_mean(weight: float, total: np.ndarray, k: int) -> np.ndarray:
-    """按精度加权的平均输入风格；没有输入时为 NaN。"""
-    if weight <= 0:
-        return np.full(k, np.nan)
-    return total / weight
+    precision = _precision(r)
+    if stream == "unprompted":
+        keep = torch.as_tensor(rep.unprompted, device=x.device)
+        precision = precision * keep[:, None]
+        stream = "received"
+    values = torch.where(precision > 0, x, torch.zeros_like(x)) * precision
+    matrix = rep.matrix(stream, gamma_index, x.device, x.dtype)
+    return _apply(matrix, precision), _apply(matrix, values)

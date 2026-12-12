@@ -55,3 +55,14 @@ def write_csv(path: Path, rows) -> None:
     pd.DataFrame(rows).to_csv(
         path, index=False, encoding="utf-8", lineterminator="\n"
     )
+
+
+def read_csv(path: Path) -> pd.DataFrame:
+    """读回 ``write_csv`` 写出的表；只有空字段是缺失值。
+
+    pandas 默认把 ``null``、``None`` 等字符串读成缺失值，模拟真值的
+    类别 ``null`` 因此需要关掉这一默认。
+    """
+    return pd.read_csv(
+        path, encoding="utf-8", keep_default_na=False, na_values=[""]
+    )

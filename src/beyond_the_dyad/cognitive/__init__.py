@@ -1,19 +1,33 @@
-"""认知模型：四种机制下的顺序回放、参数拟合、留出比较与模型恢复。
+"""层级学习者：观测、回放、估计、行为特征与模拟。
 
-- ``config``：``ExperimentConfig``，全部设置和合法性检查。
-- ``data``：读取消息和风格向量；每一折只用训练局拟合投影、
-  坐标尺度和公共阶段映射。
-- ``beliefs``：共享层与伙伴层的高斯后验，以及发言时读哪一层。
-- ``replay``：按局内顺序回放，先用发言前的历史建立预测输入，
-  再揭晓目标、更新历史。
-- ``regression``：phi、kappa、rho 的解析高斯后验、训练边际
-  似然和后验预测。
-- ``fitting``：在 tau² × 输出噪声网格上按训练边际似然选参数，
-  比较留出预测。
-- ``recovery``：用已知机制生成数据，再拟合，检查能否找回。
-- ``diagnostics``：单条预测的逐项分解、比较图和轨迹图。
+- ``observations``：消息 → 标准化风格 x 与观测噪声 r；
+- ``learner``：以总先验方差 V 和先验相关 c 参数化的高斯后验与
+  迁移系数；
+- ``replay``：按局内顺序回放，把收发结构记成稀疏矩阵，任何风格值
+  都经一次稀疏乘法得到每个观测的证据；
+- ``estimation``：基线、V、c_env、四种控制设置下的产出方程、c 的
+  剖面、整局重抽样与留一局预测；
+- ``signatures``：行为特征的统计量；
+- ``simulation``：在真实收发结构上用已知参数生成数据，可加入发信人
+  自身的短程波动。
 
-入口脚本是 ``scripts/model_comparison.py`` 和
-``scripts/model_recovery.py``；模型的定义见
-``docs/03-cognitive-model.zh.md``。
+模型定义见 ``docs/03-methods.zh.md``。
 """
+
+from . import (
+    estimation,
+    learner,
+    observations,
+    replay,
+    signatures,
+    simulation,
+)
+
+__all__ = [
+    "estimation",
+    "learner",
+    "observations",
+    "replay",
+    "signatures",
+    "simulation",
+]

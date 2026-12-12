@@ -31,14 +31,6 @@ class Exposure:
     """
 
     def __init__(self, messages: pd.DataFrame) -> None:
-        if (
-            not isinstance(messages.index, pd.RangeIndex)
-            or messages.index.start != 0
-        ):
-            raise ValueError(
-                "消息表需要 0..N-1 的行号，"
-                "请直接使用 Processor().load() 的结果"
-            )
         self.messages = messages
         self._game = messages["game_id"].to_numpy()
         self._index = messages["absolute_message_index"].to_numpy()
@@ -71,8 +63,6 @@ class Exposure:
         if partner is not None:
             rows = rows[self._partner[view][rows] == partner]
         if last is not None:
-            if last <= 0:
-                raise ValueError("last 必须是正整数")
             rows = rows[-last:]
         return rows
 
@@ -86,3 +76,123 @@ class Exposure:
         rows = self.history(target, view)
         partners = self._partner[view][rows]
         return {p: rows[partners == p] for p in sorted(set(partners))}
+
+
+STRUCTURE_COLUMNS = (
+    "n_sent_before",
+    "n_sent_to_recipient_before",
+    "n_from_recipient",
+    "n_from_others",
+    "n_other_sources",
+    "distance_from_recipient",
+    "distance_from_others",
+    "latest_input_from_recipient",
+    "direct_reply",
+    "recipient_changed",
+    "others_between",
+)
+
+
+def structure(messages: pd.DataFrame) -> pd.DataFrame:
+    """每条消息 P → B 发出之前的经历结构，行与消息表一一对应。
+
+    - ``n_sent_before``、``n_sent_to_recipient_before``：P 此前发出
+      的消息数，及其中发给 B 的条数；
+    - ``n_from_recipient``、``n_from_others``、``n_other_sources``：
+      P 此前从 B、从其他伙伴收到的消息数，以及其他伙伴的人数；
+    - ``distance_from_recipient``、``distance_from_others``：到最近
+      一条来自 B、来自其他伙伴的收信的局内序号差，没有时为 NaN；
+    - ``latest_input_from_recipient``：P 最近一条收信来自 B（没有
+      收信时为缺失）；
+    - ``direct_reply``：最近一条收信来自 B，且之后 P 还没发过消息；
+    - ``recipient_changed``：P 的上一条消息发给了别人（第一条消息
+      为缺失）；
+    - ``others_between``：P 上一次写给 B 之后，从其他伙伴收到的
+      消息数（第一次写给 B 时为缺失）。
+
+    与 ``Exposure.history`` 的口径相同：只看局内序号更小的消息。
+    """
+    n = len(messages)
+    out = {c: np.full(n, np.nan) for c in STRUCTURE_COLUMNS}
+    games = messages["game_id"].to_numpy()
+    index = messages["absolute_message_index"].to_numpy()
+    senders = messages["speakers"].to_numpy()
+    recipients = messages["receivers"].to_numpy()
+    state: dict[tuple, dict] = {}
+
+    def person(game, who) -> dict:
+        key = (game, who)
+        if key not in state:
+            state[key] = {
+                "received": {},  # 来源 → 条数
+                "last_from": {},  # 来源 → 最近一条的局内序号
+                "last_in": None,  # (局内序号, 来源)
+                "n_in": 0,
+                "sent": {},  # 收信人 → 条数
+                "n_out": 0,
+                "last_out": None,  # (局内序号, 收信人)
+                "at_last_to": {},  # 收信人 → 上次写给他时的 (n_in, 来自他)
+            }
+        return state[key]
+
+    for i in range(n):
+        game, a = games[i], index[i]
+        sender, recipient = senders[i], recipients[i]
+        p = person(game, sender)
+        from_b = p["received"].get(recipient, 0)
+        others = {s: k for s, k in p["received"].items() if s != recipient}
+        out["n_sent_before"][i] = p["n_out"]
+        out["n_sent_to_recipient_before"][i] = p["sent"].get(recipient, 0)
+        out["n_from_recipient"][i] = from_b
+        out["n_from_others"][i] = sum(others.values())
+        out["n_other_sources"][i] = len(others)
+        if recipient in p["last_from"]:
+            out["distance_from_recipient"][i] = a - p["last_from"][recipient]
+        other_last = [t for s, t in p["last_from"].items() if s != recipient]
+        if other_last:
+            out["distance_from_others"][i] = a - max(other_last)
+        if p["last_in"] is not None:
+            last_index, last_source = p["last_in"]
+            from_recipient = last_source == recipient
+            out["latest_input_from_recipient"][i] = from_recipient
+            replied = p["last_out"] is not None and p["last_out"][0] > (
+                last_index
+            )
+            out["direct_reply"][i] = from_recipient and not replied
+        else:
+            out["direct_reply"][i] = False
+        if p["last_out"] is not None:
+            out["recipient_changed"][i] = p["last_out"][1] != recipient
+        if recipient in p["at_last_to"]:
+            n_in_then, from_b_then = p["at_last_to"][recipient]
+            out["others_between"][i] = (p["n_in"] - from_b) - (
+                n_in_then - from_b_then
+            )
+
+        p["n_out"] += 1
+        p["sent"][recipient] = p["sent"].get(recipient, 0) + 1
+        p["last_out"] = (a, recipient)
+        p["at_last_to"][recipient] = (p["n_in"], from_b)
+        q = person(game, recipient)
+        q["received"][sender] = q["received"].get(sender, 0) + 1
+        q["last_from"][sender] = a
+        q["last_in"] = (a, sender)
+        q["n_in"] += 1
+
+    table = pd.DataFrame(out)
+    for column in (
+        "latest_input_from_recipient",
+        "direct_reply",
+        "recipient_changed",
+    ):
+        table[column] = table[column].astype("boolean")
+    for column in (
+        "n_sent_before",
+        "n_sent_to_recipient_before",
+        "n_from_recipient",
+        "n_from_others",
+        "n_other_sources",
+    ):
+        table[column] = table[column].astype(int)
+    table["others_between"] = table["others_between"].astype("Int64")
+    return table

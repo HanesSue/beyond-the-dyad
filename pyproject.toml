@@ -9,7 +9,17 @@ dependencies = [
     "scikit-learn>=1.9.1",
     "scipy>=1.18.1",
     "sentence-transformers>=6.3.0",
+    "torch>=2.15.0",
 ]
+
+# Windows 和 Linux 用 CUDA 版 torch，macOS 用 PyPI 的默认版本
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu134", marker = "sys_platform != 'darwin'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu134"
+url = "https://download.pytorch.org/whl/cu134"
+explicit = true
 
 [dependency-groups]
 dev = [
@@ -36,3 +46,8 @@ select = ["E", "W", "F", "I", "N", "B", "UP"]
 
 [tool.ruff.lint.pycodestyle]
 max-doc-length = 72
+
+[tool.ruff.lint.per-file-ignores]
+# 认知模型的变量名沿用论文的数学记号（W、S、V、G、d_B）
+"src/beyond_the_dyad/cognitive/*" = ["N803", "N806", "N815"]
+"tests/test_cognitive.py" = ["N803", "N806"]

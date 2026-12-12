@@ -4,7 +4,7 @@ import json
 import numpy as np
 import pytest
 
-from beyond_the_dyad.exposure import Exposure
+from beyond_the_dyad.exposure import Exposure, structure
 
 
 @pytest.fixture(scope="module")
@@ -73,3 +73,37 @@ def test_corpus_histories_unchanged(messages, exposure):
         json.dumps(rows, sort_keys=True).encode()
     ).hexdigest()
     assert digest == EXPOSURE_SHA256
+
+
+@pytest.fixture(scope="module")
+def table(messages):
+    return structure(messages)
+
+
+def test_structure_agrees_with_history(messages, exposure, table):
+    rng = np.random.default_rng(1)
+    for t in rng.choice(len(messages), size=300, replace=False):
+        recipient = messages["receivers"].iloc[t]
+        incoming = exposure.by_partner(t, "incoming")
+        outgoing = exposure.by_partner(t, "outgoing")
+        from_b = len(incoming.get(recipient, []))
+        others = {p: r for p, r in incoming.items() if p != recipient}
+        row = table.iloc[t]
+        assert row["n_from_recipient"] == from_b
+        assert row["n_from_others"] == sum(len(r) for r in others.values())
+        assert row["n_other_sources"] == len(others)
+        assert row["n_sent_before"] == sum(len(r) for r in outgoing.values())
+        assert row["n_sent_to_recipient_before"] == len(
+            outgoing.get(recipient, [])
+        )
+
+
+def test_structure_corpus_counts(table):
+    both = (table["n_from_recipient"] > 0) & (table["n_from_others"] > 0)
+    assert both.sum() == 16905
+    assert table["recipient_changed"].sum() == 7286
+    assert table["latest_input_from_recipient"].sum() == 11457
+    assert (table["others_between"].dropna() > 0).sum() == 6328
+    assert (both & (table["n_sent_before"] >= 10)).sum() == 16354
+    assert table.loc[both, "distance_from_recipient"].median() == 3
+    assert table.loc[both, "distance_from_others"].median() == 12

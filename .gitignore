@@ -64,6 +64,9 @@ htmlcov/
 # ===== 脚本的运行结果（见 AGENTS.md）=====
 outputs/
 
+# ===== 文献原文（见 AGENTS.md）=====
+literature/
+
 # ===== R =====
 .Rhistory
 .RData

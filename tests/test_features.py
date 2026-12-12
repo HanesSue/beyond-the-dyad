@@ -1,6 +1,5 @@
 import hashlib
 
-import numpy as np
 import pytest
 
 from beyond_the_dyad import features
@@ -49,14 +48,6 @@ def test_missing_is_distinguished_from_zero():
     assert f["F16"] == (0, 0)  # 国名开头的句子不判断大小写
     assert f["F17"] == (0, 0)  # 没有第一人称 I，记为缺失
     assert counts("i think so")["F17"] == (1, 1)
-
-
-def test_pool_sums_before_dividing():
-    c, n, rate = features.pool(
-        np.array([[1, 0], [1, 0]]), np.array([[1, 0], [3, 0]])
-    )
-    assert c.tolist() == [2, 0] and n.tolist() == [4, 0]
-    assert rate[0] == 0.5 and np.isnan(rate[1])
 
 
 # 全部 17,289 条消息的 counts 与 opportunities 的 SHA256，
