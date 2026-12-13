@@ -4,7 +4,8 @@
 已知值。每个生成机制生成若干份数据：P 的目标消息由观察层依次生成，
 来信和收件日程保持真实。每份数据上，候选机制在按局分成的 4 折上
 拟合，用测试局的复合负对数似然（各局等权）选择机制，同时记录拟合
-的参数和生成数据上的跨对象斜率 β。
+的参数和生成数据上的跨对象斜率 β。人类数据以 ``human`` 为生成机制，
+经过同样的拟合与选择。
 """
 
 from __future__ import annotations
@@ -100,6 +101,29 @@ def main() -> None:
     real = data.values[t["row"]]
     rows, slopes = [], []
     human = ev.slopes(behavior, real)[0]
+    game = s.target_game[torch.as_tensor(scorable)].cpu()
+
+    def select(generator, alpha, replicate, streams_, data_) -> None:
+        for candidate in CANDIDATES:
+            nll, fits = fitting.heldout(
+                candidate, streams_, data_, folds, scorable
+            )
+            score = fitting.game_mean(torch.as_tensor(nll[scorable]), game)
+            rows.append(
+                {
+                    "generator": generator,
+                    "alpha": alpha,
+                    "replicate": replicate,
+                    "candidate": candidate,
+                    "nll": score.item(),
+                    **{
+                        f"fitted_{k}": np.mean([f.parameters[k] for f in fits])
+                        for k in fits[0].parameters
+                    },
+                }
+            )
+
+    select("human", None, 0, s, data)
     for model, alpha in GENERATORS:
         params = dict(fitted[model])
         if alpha is not None:
@@ -135,29 +159,7 @@ def main() -> None:
                             "human": human[c, j],
                         }
                     )
-            for candidate in CANDIDATES:
-                nll, fits = fitting.heldout(
-                    candidate, sim_s, sim, folds, scorable
-                )
-                score = fitting.game_mean(
-                    torch.as_tensor(nll[scorable]),
-                    s.target_game[torch.as_tensor(scorable)].cpu(),
-                ).item()
-                rows.append(
-                    {
-                        "generator": model,
-                        "alpha": alpha,
-                        "replicate": r,
-                        "candidate": candidate,
-                        "nll": score,
-                        **{
-                            f"fitted_{k}": np.mean(
-                                [f.parameters[k] for f in fits]
-                            )
-                            for k in fits[0].parameters
-                        },
-                    }
-                )
+            select(model, alpha, r, sim_s, sim)
             print(
                 f"{model} alpha={alpha} #{r}: {time.time() - start:.0f} s",
                 flush=True,

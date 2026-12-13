@@ -237,6 +237,41 @@ def test_slope_bootstrap_and_holm():
     )
 
 
+def test_gains_are_game_means_with_omit_one_range():
+    real = pd.DataFrame(
+        {
+            "game": [1, 1, 2, 3],
+            "to_source": False,
+            "brier7": [0.1, 0.3, 0.2, 0.3],
+        }
+    )
+    replaced = real.assign(brier7=[0.1, 0.3, 0.25, 0.28])
+    by_game = ev.gains(real, replaced, ["brier7"])
+    np.testing.assert_allclose(by_game["gain"], [0, 0.05, -0.02])
+    row = ev.gain_summary(by_game[["scope", "metric", *ev.GAME_COLUMNS]]).iloc[
+        0
+    ]
+    assert (row["messages"], row["better"], row["worse"]) == (4, 1, 1)
+    assert row["gain"] == pytest.approx(0.01)
+    assert (row["omit_min"], row["omit_max"]) == pytest.approx((-0.01, 0.025))
+
+
+def test_losses_drop_the_period_from_brier6():
+    q = np.array([[0.2, 0.5, 0.9]])
+    y = np.array([[1.0, 0.0, 1.0]])
+    out = ev.losses(
+        q,
+        y,
+        np.ones((1, 3), bool),
+        np.array([False, True, True]),
+        ["rate", "period", "laugh"],
+        1,
+    )
+    assert out["brier6"][0] == pytest.approx(0.01)
+    assert out["mae:rate"][0] == pytest.approx(0.8)
+    assert out["brier:period"][0] == pytest.approx(0.25)
+
+
 def test_windows_counts(messages):
     win = windows.windows(messages)
     t = win.targets

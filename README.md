@@ -1,8 +1,8 @@
 # Beyond the Dyad: Linguistic Style Transfer Across Conversational Partners
 
-本项目研究跨伙伴的语言风格迁移：P 收到 A 的消息之后，写给另一位伙伴 B 的消息是否向 A 的风格靠拢，即使已经考虑了 P 此前的用法和 B 发给 P 的消息。主语料是 Enron 公司 138 名员工的邮箱（65,100 封双向的一对一邮件），第二份语料是 Diplomacy 游戏的 17,289 条私信。每条消息在遮盖内容之后转换成可解释的风格特征；一个层级贝叶斯学习者按时间回放每名学习者收到的消息，同时形成对每位来信人的预期和对来信人整体的共享预期，两层之间的先验相关 $c$ 表示 P 在多大程度上把对一位伙伴的了解推广到另一位。每种估计、对照和行为特征都在语料真实收发结构上生成的数据中检验。
+本项目研究跨伙伴的语言风格迁移：P 收到 A 的消息之后，写给另一位伙伴 B 的消息是否向 A 的风格靠拢，即使已经考虑了 P 此前的用法和 B 发给 P 的消息。主语料是 Enron 公司 138 名员工的邮箱（65,100 封双向的一对一邮件），第二份语料是 Diplomacy 游戏的 17,289 条私信。每条消息在遮盖内容之后转换成可解释的风格特征；一个层级贝叶斯学习者按时间回放每名学习者收到的消息，同时形成对每位来信人的预期和对来信人整体的共享预期，两层之间的先验相关 $c$ 表示 P 在多大程度上把对一位伙伴的了解推广到另一位。Diplomacy 上另在同一组留出窗口里比较 13 个候选机制，并把 A 的风格或全部来信换成训练均值作消融。每种估计、对照和行为特征都在语料真实收发结构上生成的数据中检验。
 
-结论是提案的预测不成立：两份语料中，P 读过 A 的消息之后，写给 B 的消息并不更接近 A 的风格。作者按收信对象调整风格，Enron 中 P 写给不同对象的风格与这些对象的来信风格强烈相关，但这种相符按关系固定：在同一段关系里不随对方来信增多而加强，也不扩散到其他对象；P 已收到的消息不比随后才收到的消息更能预测 P 的写法，最近收到的一条别人的消息也没有作用。层级学习者假设的机制，即按每位伙伴的来信逐条积累预期、再经共享层推广到其他伙伴，被数据否定；风格适应是为每段关系选定、此后基本不变的语域（[结论](docs/05-conclusions.zh.md)）。
+结论是提案的预测不成立：两份语料中，P 读过 A 的消息之后，写给 B 的消息并不更接近 A 的风格。作者按收信对象调整风格，Enron 中 P 写给不同对象的风格与这些对象的来信风格强烈相关，但这种相符按关系固定：在同一段关系里不随对方来信增多而加强，也不扩散到其他对象；P 已收到的消息不比随后才收到的消息更能预测 P 的写法，最近收到的一条别人的消息也没有作用。层级学习者假设的机制，即按每位伙伴的来信逐条积累预期、再经共享层推广到其他伙伴，被数据否定；风格适应是为每段关系选定、此后基本不变的语域。Diplomacy 上不读任何来信、只用 P 自己发送历史的机制在每一局的留出预测中都最好，把来信换成训练均值几乎不改变读取来信的机制的预测（[结论](docs/05-conclusions.zh.md)）。
 
 ## 文档
 
@@ -84,7 +84,7 @@ uv run python scripts/mechanism_figures.py
 | `style_analysis.py` | `forms20.csv`：forms20 每一项的可用消息、合并比率、命中率、分半信度、5／10／20 条发送块的覆盖和与 18 项特征对应项的发信人层面相关；`components.csv`：两个编码器前 K 个主成分的方差比例、方差来源（$\eta^2$）和分半信度；`correlations.csv`：主成分与 forms20、C01、长度和内容计数的 Spearman 相关；`probes.csv`：探针 $R^2$；`summary.json`：谱、平行分析、个体识别、与遮盖文本向量的余弦和两个编码器的典型相关 | 02 第 3、4 节 |
 | `export_observations.py` | `messages.csv`：每条消息的收发信息、18 项特征和 C01 的命中次数（`c_`）与适用机会数（`n_`），以及保留各维的标准化风格（`x_`）和观测噪声（`r_`）；`learners.csv`：每名学习者的观测数、各维基线（`b_`）及其后验方差（`var_`）；`dimensions.csv`：各维的尺度、发信人内部方差、二项部分、有观测的消息数、观测噪声中位数和 $V$ | 02 第 3 节，03 第 2 节 |
 | `mechanism_comparison.py` | `design.json`：玩家、块和各类目标的计数；`targets.csv`：每个目标的消息行号与编号、玩家、块、是否主目标、是否写给 A、是否可评分；`fits.csv`、`fits.json`：每个机制、留出方式和折的各起点与重拟合的参数、损失、迭代次数、是否收敛和落在边界上的参数；`scores.csv`、`by_game.csv`：全部目标、写给其他伙伴和写给 A 的逐条指标（各局等权）与逐局值；`by_axis.csv`：forms20 逐项的 Brier 分或绝对误差；`human.csv`：人类数据的跨对象斜率 $\beta$、野自助 $t$、单侧 $p$ 与 Holm 校正；`behavior.csv`：模型均值轨迹和 32 次条件重放的 $\beta$；`source_ablation_by_game.csv`、`input_ablation_by_game.csv`：只替换 A 与替换全部来信的逐局预测增益 $\Delta$，`source_ablation.csv`、`input_ablation.csv` 为其汇总（各局均值、真实输入更好与更差的局数、逐次去掉一局的范围），`*_ablation_behavior.csv` 为行为增益 $D$；`checks.json`：替换前后预测的最大变化；`predictions/`：测试目标的预测均值 | 03 第 4 节，04 第 4 节 |
-| `mechanism_recovery.py` | `generators.json`：生成参数；`recovery.csv`：每份生成数据上各候选机制的留出负对数似然与拟合参数；`slopes.csv`：生成数据的 $\beta$；`confusion.csv`：每个生成机制下各候选机制被选中的比例 | 04 第 4 节 |
+| `mechanism_recovery.py` | `generators.json`：生成参数；`recovery.csv`：每份生成数据和人类数据（`generator` 为 `human`）上各候选机制的留出负对数似然与拟合参数；`slopes.csv`：生成数据的 $\beta$；`confusion.csv`：每个生成机制和人类数据下各候选机制被选中的比例 | 04 第 4 节 |
 | `mechanism_figures.py` | 图 `mechanism-scores`、`mechanism-behavior`、`mechanism-slopes`、`mechanism-human-slopes`、`mechanism-parameters`、`source-ablation`、`input-ablation`、`mechanism-recovery` | 04 第 4 节 |
 
 核心包也可以直接调用：

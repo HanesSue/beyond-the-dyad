@@ -19,7 +19,10 @@ from beyond_the_dyad.cognitive import mechanisms as mech
 
 MODELS = list(mech.NAMES)
 LABEL = {m: f"{m} {mech.NAMES[m]}" for m in MODELS}
-SCHEMES = {"leave_game_out": "Leave game out", "leave_future_out": "Future"}
+SCHEMES = {
+    "leave_game_out": "Leave game out",
+    "leave_future_out": "Leave future out",
+}
 SCOPES = {"to_others": "P to other partners", "to_source": "P to source A"}
 REPRESENTATIONS = {
     "forms20": "forms20",
@@ -76,9 +79,11 @@ def zero(ax) -> None:
     ax.axvline(0, color=plot.INK_SECONDARY, lw=0.6, ls="--", zorder=1)
 
 
-def below(fig, ax) -> None:
-    """``ax`` 的图例放在整张图下方，一行排开。"""
-    handles, labels = ax.get_legend_handles_labels()
+def below(fig, *axes) -> None:
+    """各 ``axes`` 的图例合并放在整张图下方，一行排开。"""
+    pairs = [ax.get_legend_handles_labels() for ax in axes]
+    handles = [h for hs, _ in pairs for h in hs]
+    labels = [lab for _, ls in pairs for lab in ls]
     fig.legend(handles, labels, loc="outside lower center", ncol=len(labels))
 
 
@@ -122,7 +127,7 @@ def scores(dirs) -> None:
                 )
         zero(ax)
         ax.set_title(REPRESENTATIONS[rep])
-        ax.set_xlabel("sCRPS − M1 (×10⁻³; lower is better)")
+        ax.set_xlabel("sCRPS − M1 (×10⁻³)")
     below(fig, axes[0])
     plot.save(fig, "mechanism-scores")
 
@@ -417,6 +422,8 @@ def recovery(folder) -> None:
     slopes_ = read_csv(folder / "slopes.csv").query("scope == 'to_others'")
 
     def name(row):
+        if row["generator"] == "human":
+            return "Human data"
         a = row["alpha"]
         return row["generator"] + ("" if np.isnan(a) else f" α={a:g}")
 
@@ -460,14 +467,27 @@ def recovery(folder) -> None:
     ax = axs[1]
     part = table[table["candidate"] == table["generator"]]
     part = part[part["generator"].isin(list(mech.TRANSFER))]
-    rows(ax, list(dict.fromkeys(part["label"])))
-    order = {lab: i for i, lab in enumerate(dict.fromkeys(part["label"]))}
+    people = table[
+        (table["generator"] == "human")
+        & table["candidate"].isin(list(mech.TRANSFER))
+    ]
+    labels = ["Human data", *dict.fromkeys(part["label"])]
+    rows(ax, labels)
+    order = {lab: i for i, lab in enumerate(labels)}
+    ax.scatter(
+        people["fitted_alpha"],
+        [order["Human data"]] * len(people),
+        s=16,
+        marker="D",
+        color=plot.ORANGE,
+        label="Human data",
+    )
     ax.scatter(
         part["fitted_alpha"],
         part["label"].map(order),
         s=12,
         color=plot.BLUE,
-        label="Fitted α",
+        label="Generated data",
     )
     truth = part.drop_duplicates("label")
     ax.scatter(
@@ -479,20 +499,32 @@ def recovery(folder) -> None:
         label="True α",
     )
     ax.set_xscale("log")
-    ax.set_xlabel("α (own candidate)")
+    ticks = [0.0005, 0.005, 0.05]
+    ax.set_xticks(ticks, [f"{v:g}" for v in ticks])
+    ax.minorticks_off()
+    ax.set_xlabel("Fitted α (own candidate)")
     ax.set_title("Parameter recovery")
-    ax.legend(loc="lower right", fontsize=6)
     ax = axs[2]
     lab = slopes_[slopes_["axis"] == "laughter_message"]
     rows(ax, generators)
     order = {g: i for i, g in enumerate(generators)}
-    ax.scatter(lab["beta"], lab["label"].map(order), s=12, color=plot.BLUE)
-    ax.axvline(
-        lab["human"].iloc[0], color=plot.INK, lw=0.8, ls="--", label="Human"
+    ax.scatter(
+        lab["beta"],
+        lab["label"].map(order),
+        s=12,
+        color=plot.BLUE,
     )
-    ax.set_xlabel("Laughter β in generated data")
-    ax.set_title("Generated cross-partner slope")
-    ax.legend(loc="lower right", fontsize=6)
+    ax.scatter(
+        lab["human"].iloc[0],
+        order["Human data"],
+        s=16,
+        marker="D",
+        color=plot.ORANGE,
+    )
+    ax.axvline(lab["human"].iloc[0], color=plot.INK, lw=0.6, ls="--")
+    ax.set_xlabel("Laughter β")
+    ax.set_title("Cross-partner slope")
+    below(fig, axs[1])
     plot.save(fig, "mechanism-recovery")
 
 
