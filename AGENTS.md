@@ -20,7 +20,7 @@
 
 ## 不重复造轮子
 
-- 两份语料统一为 `corpus.Corpus`（`corpus.load("diplomacy")`、`corpus.load("enron")`），原始读取分别在 `diplomacy.Processor` 和 `enron.Processor`；每条消息之前的收发历史用 `cognitive.replay`，内容遮盖用 `corpus.mask`（Diplomacy 的规则在 `masking`，Enron 的在 `enron.mask`），18 项特征用 `features`，Diplomacy 的 forms20（作者文本、20 项词形与形式、编码器的输入文本）用 `forms`，风格向量用 `embeddings`（每个编码器一个组件，模型版本已固定），认知模型用 `cognitive`。不要另写一套读取、遮盖、特征、历史、编码或模型。
+- 两份语料统一为 `corpus.Corpus`（`corpus.load("diplomacy")`、`corpus.load("enron")`），原始读取分别在 `diplomacy.Processor` 和 `enron.Processor`；每条消息之前的收发历史用 `cognitive.replay`，内容遮盖用 `corpus.mask`（Diplomacy 的规则在 `masking`，Enron 的在 `enron.mask`），18 项特征用 `features`，Diplomacy 的 forms20（作者文本、20 项词形与形式、编码器的输入文本）用 `forms`，风格向量用 `embeddings`（每个编码器一个组件，模型版本已固定），认知模型用 `cognitive`（Diplomacy 上的 W/R/T 窗口、13 个候选机制及其拟合和评分在 `cognitive.windows`、`mechanisms`、`fitting` 和 `evaluation`）。不要另写一套读取、遮盖、特征、历史、编码或模型。
 - 新增工具之前，先看核心包里有没有现成的；能用成熟的库就不要手写。
 - 18 项特征和 forms20 的规则定义见 `docs/02-data.zh.md`，认知模型的定义和设置见 `docs/03-methods.zh.md`。
 

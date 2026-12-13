@@ -10,8 +10,8 @@
 | --- | --- |
 | [01 文献综述](docs/01-literature-review.zh.md) | 风格的对象与测量、认知适应模型、观察数据中社会影响的识别 |
 | [02 数据集与处理](docs/02-data.zh.md) | 两份语料与收发结构、内容遮盖、18 项风格特征与观测、Diplomacy 的 forms20、风格编码器与向量结构 |
-| [03 建模与方法](docs/03-methods.zh.md) | 层级学习者与产出方程、回放与输入流、估计与控制设置、行为特征与生成数据 |
-| [04 实验设计与实验](docs/04-experiments.zh.md) | 配对改写、生成数据上的检验、人类数据上的估计、行为特征 |
+| [03 建模与方法](docs/03-methods.zh.md) | 层级学习者与产出方程，回放、输入流与估计，行为特征与生成数据，Diplomacy 上的 13 个候选机制与留出评估 |
+| [04 实验设计与实验](docs/04-experiments.zh.md) | 配对改写、生成数据上的检验、人类数据上的估计与行为特征、候选机制的比较与输入替换 |
 | [05 结论](docs/05-conclusions.zh.md) | 研究结论与限制 |
 | [论文](docs/paper/main.tex) | 英文，ACM sigconf |
 | [课程提案](docs/proposal/proposal.tex) | 研究问题与预测的最初表述 |
@@ -20,7 +20,7 @@
 
 ## 环境与数据
 
-依赖由 uv 管理，Python 版本为 3.12，声明在 `pyproject.toml`，版本锁在 `uv.lock`。`uv sync` 把核心包以可编辑方式装进 `.venv`；第一次编码或运行 `embed` 测试会下载四个编码器（各约 300–500 MB），全部消息的向量按编码器和文本版本缓存在 `.cache/embeddings/`。配对改写第一次运行时下载 Qwen3-4B-Instruct-2507（约 8 GB）到 HuggingFace 的默认缓存。认知模型、模拟和改写在有 CUDA 时默认用 GPU（`--device` 可改）。
+依赖由 uv 管理，Python 版本为 3.12，声明在 `pyproject.toml`，版本锁在 `uv.lock`。`uv sync` 把核心包以可编辑方式装进 `.venv`；第一次编码或运行 `embed` 测试会下载四个编码器（各约 300–500 MB），全部消息的向量按编码器和文本版本缓存在 `.cache/embeddings/`。配对改写第一次运行时下载 Qwen3-4B-Instruct-2507（约 8 GB）到 HuggingFace 的默认缓存。认知模型、候选机制、模拟和改写在有 CUDA 时默认用 GPU（`--device` 可改）。
 
 Diplomacy 语料随仓库提供（`datasets/diplomacy/`）。Enron 归档约 440 MB，不随仓库提供，下载到 `datasets/enron/`：
 
@@ -48,7 +48,7 @@ pdflatex main
 
 ## 运行
 
-结果写到被 git 忽略的 `outputs/<名称>/`，图写到 `docs/assets/figures/`。每个脚本用命令行参数配置，`--help` 列出全部选项，`--name` 改结果目录名，`--no-figure` 不重新生成图。`--corpus` 选择语料（`enron` 或 `diplomacy`，默认 `enron`），默认的结果目录名带语料名。下面的命令依次完成数据分析、编码与向量分析和 forms20 风格观测（只用于 Diplomacy）、配对改写、人类数据上的认知模型和生成数据上的检验，最后导出每条消息的风格观测。`simulation_study.py` 的图与人类数据比较，需要先运行同一语料的 `cognitive_model.py`。
+结果写到被 git 忽略的 `outputs/<名称>/`，图写到 `docs/assets/figures/`。每个脚本用命令行参数配置，`--help` 列出全部选项，`--name` 改结果目录名，`--no-figure` 不重新生成图。`--corpus` 选择语料（`enron` 或 `diplomacy`，默认 `enron`），默认的结果目录名带语料名。下面的命令依次完成数据分析、编码与向量分析和 forms20 风格观测（只用于 Diplomacy）、配对改写、人类数据上的认知模型和生成数据上的检验、导出每条消息的风格观测，最后在 Diplomacy 上比较候选机制。`simulation_study.py` 的图与人类数据比较，需要先运行同一语料的 `cognitive_model.py`。
 
 ```sh
 uv run python scripts/data_analysis.py
@@ -64,20 +64,28 @@ uv run python scripts/simulation_study.py --corpus enron
 uv run python scripts/simulation_study.py --corpus diplomacy
 uv run python scripts/export_observations.py --corpus enron
 uv run python scripts/export_observations.py --corpus diplomacy
+uv run python scripts/mechanism_comparison.py --representation forms20
+uv run python scripts/mechanism_comparison.py --representation cisr
+uv run python scripts/mechanism_comparison.py --representation styledistance
+uv run python scripts/mechanism_recovery.py
+uv run python scripts/mechanism_figures.py
 ```
 
-`embed.py` 可以只编码部分编码器或文本版本（`--encoders cisr luar --text masked`，`author` 是 forms20 的作者文本）；`style_vectors.py` 的 `--encoders` 不给名称时只计算 forms20；`--export DIR` 把每组向量连同消息键和编码器版本写成 npz，再加 `--pca K` 另写一个 CSV，含消息键和前 K 个标准化主成分得分。`rewrite_validation.py` 的 `--messages` 改抽取的消息数；`cognitive_model.py` 的 `--bootstrap` 改重抽样的次数，`--chunk` 改每批同时计算的重抽样次数（受显存限制），`--seed` 改随机种子；`simulation_study.py` 的 `--worlds` 改每个真值生成的世界数，`--chunk` 改每批估计的世界数。
+`embed.py` 可以只编码部分编码器或文本版本（`--encoders cisr luar --text masked`，`author` 是 forms20 的作者文本）；`style_vectors.py` 的 `--encoders` 不给名称时只计算 forms20；`--export DIR` 把每组向量连同消息键和编码器版本写成 npz，再加 `--pca K` 另写一个 CSV，含消息键和前 K 个标准化主成分得分。`rewrite_validation.py` 的 `--messages` 改抽取的消息数；`cognitive_model.py` 的 `--bootstrap` 改重抽样的次数，`--chunk` 改每批同时计算的重抽样次数（受显存限制），`--seed` 改随机种子；`simulation_study.py` 的 `--worlds` 改每个真值生成的世界数，`--chunk` 改每批估计的世界数。三个 `mechanism_*` 脚本只用于 Diplomacy，没有 `--corpus` 和 `--no-figure`：`mechanism_comparison.py` 的 `--representation` 选择风格表示，CISR 和 StyleDistance 的作者文本向量取自 `.cache/embeddings/`，`--models` 和 `--schemes` 只运行部分机制或留出方式，结果目录默认为 `mechanisms_<表示>`；`mechanism_recovery.py` 的 `--replicates` 改每个生成机制的数据份数；`mechanism_figures.py` 读取前两个脚本的默认结果目录，作出全部图。
 
 | 脚本 | 输出 | 文档中的位置 |
 | --- | --- | --- |
 | `data_analysis.py` | `summary.json`：两份语料的规模、长度、遮盖、收发结构、Enron 的整理步骤和特征筛选；`features_<语料>.csv`：每项特征的命中率、分半信度、合并结果、尺度和观测噪声；`masking_<语料>.csv`：遮盖对特征的影响；图 `data-overview` | 02 第 1–3 节 |
 | `embedding_analysis.py` | `summary.json`：谱、平行分析、遮盖前后的余弦与子空间重合度、编码器间的典型相关；`eta2.csv`、`correlations.csv`、`probes.csv`、`cumulative_variance.csv`：主成分的方差来源、与特征的相关、探针 $R^2$ 和累积方差；`feature_masking.csv`：遮盖前后 18 项特征的变化；图 `embedding-structure`、`embedding-masking` | 02 第 2、4 节 |
 | `rewrite_validation.py` | `rewrites.csv`：抽取的消息及三种改写；`validation.csv`：逐特征的内容变化、语域变化和相关；`summary.json`：模型版本与编码器相似度 | 04 第 1 节 |
-| `cognitive_model.py` | `fits.csv`：各设置下四个模型和三种输入流的估计；`profiles.csv`：$c$ 的剖面似然；`signatures.csv`：行为特征及对照之差的点估计与重抽样区间；`scores.csv`：留出一折的预测对数似然；`bootstrap.csv`：每次重抽样的估计；`per_feature.csv`：逐特征（Diplomacy 含 C01）的估计和行为特征；`gamma.csv`：记忆衰减；`summary.json`：区间与留出预测的合计 | 04 第 3、4 节 |
-| `simulation_study.py` | `calibration.json`：生成参数；`predictions.csv`：学习者对输入分配的预测；`worlds.csv`：每个世界的估计和行为特征；`summary.csv`：按真值和设置汇总的均值、标准差和 95% 范围；图 `model-predictions-<语料>`、`simulation-signatures-<语料>` | 03 第 1 节，04 第 2、4 节 |
+| `cognitive_model.py` | `fits.csv`：各设置下四个模型和三种输入流的估计；`profiles.csv`：$c$ 的剖面似然；`signatures.csv`：行为特征及对照之差的点估计与重抽样区间；`scores.csv`：留出一折的预测对数似然；`bootstrap.csv`：每次重抽样的估计；`per_feature.csv`：逐特征（Diplomacy 含 C01）的估计和行为特征；`gamma.csv`：记忆衰减；`summary.json`：区间与留出预测的合计 | 04 第 3 节 |
+| `simulation_study.py` | `calibration.json`：生成参数；`predictions.csv`：学习者对输入分配的预测；`worlds.csv`：每个世界的估计和行为特征；`summary.csv`：按真值和设置汇总的均值、标准差和 95% 范围；图 `model-predictions-<语料>`、`simulation-signatures-<语料>` | 03 第 1 节，04 第 2、3 节 |
 | `style_vectors.py` | `messages.csv.gz`：行号 `row`、消息编号 `message_id`（`g{局}-m{局内序号}`）、收发人、序号、阶段和原文；`author-text.jsonl.gz`：作者文本、转述与未解决引用、句段歧义和不计入选择的缩约，以及词数和句段数；`forms20-definitions.json`：20 项的编号、名称、机会单位、最少机会数和词表；`forms20/message-vectors.npz`：17,289 × 20 的 `values`（$c/n$）、`counts`、`opportunities`、`count_valid`、`value_valid`，以及 `message_ids`、`row_indices`、`axes`；`<编码器>/<编码器>-message-vectors.npz`：17,289 × 768 的 `vectors` 与 `valid_rows`；`<编码器>/token-diagnostics.npz`：每条输入的 token 数；`summary.json`：作者文本的标记计数、各项的可用消息与合计、编码器版本与可用行数 | 02 第 3、4 节 |
 | `style_analysis.py` | `forms20.csv`：forms20 每一项的可用消息、合并比率、命中率、分半信度、5／10／20 条发送块的覆盖和与 18 项特征对应项的发信人层面相关；`components.csv`：两个编码器前 K 个主成分的方差比例、方差来源（$\eta^2$）和分半信度；`correlations.csv`：主成分与 forms20、C01、长度和内容计数的 Spearman 相关；`probes.csv`：探针 $R^2$；`summary.json`：谱、平行分析、个体识别、与遮盖文本向量的余弦和两个编码器的典型相关 | 02 第 3、4 节 |
-| `export_observations.py` | `messages.csv`：每条消息的收发信息、18 项特征和 C01 的命中次数（`c_`）与适用机会数（`n_`），以及保留各维的标准化风格（`x_`）和观测噪声（`r_`）；`learners.csv`：每名学习者的观测数、各维基线（`b_`）及其后验方差（`var_`）；`dimensions.csv`：各维的尺度、发信人内部方差、二项部分、有观测的消息数、观测噪声中位数和 $V$ | 02 第 3 节，03 第 3 节 |
+| `export_observations.py` | `messages.csv`：每条消息的收发信息、18 项特征和 C01 的命中次数（`c_`）与适用机会数（`n_`），以及保留各维的标准化风格（`x_`）和观测噪声（`r_`）；`learners.csv`：每名学习者的观测数、各维基线（`b_`）及其后验方差（`var_`）；`dimensions.csv`：各维的尺度、发信人内部方差、二项部分、有观测的消息数、观测噪声中位数和 $V$ | 02 第 3 节，03 第 2 节 |
+| `mechanism_comparison.py` | `design.json`：玩家、块和各类目标的计数；`targets.csv`：每个目标的消息行号与编号、玩家、块、是否主目标、是否写给 A、是否可评分；`fits.csv`、`fits.json`：每个机制、留出方式和折的各起点与重拟合的参数、损失、迭代次数、是否收敛和落在边界上的参数；`scores.csv`、`by_game.csv`：全部目标、写给其他伙伴和写给 A 的逐条指标（各局等权）与逐局值；`by_axis.csv`：forms20 逐项的 Brier 分或绝对误差；`human.csv`：人类数据的跨对象斜率 $\beta$、野自助 $t$、单侧 $p$ 与 Holm 校正；`behavior.csv`：模型均值轨迹和 32 次条件重放的 $\beta$；`source_ablation_by_game.csv`、`input_ablation_by_game.csv`：只替换 A 与替换全部来信的逐局预测增益 $\Delta$，`source_ablation.csv`、`input_ablation.csv` 为其汇总（各局均值、真实输入更好与更差的局数、逐次去掉一局的范围），`*_ablation_behavior.csv` 为行为增益 $D$；`checks.json`：替换前后预测的最大变化；`predictions/`：测试目标的预测均值 | 03 第 4 节，04 第 4 节 |
+| `mechanism_recovery.py` | `generators.json`：生成参数；`recovery.csv`：每份生成数据上各候选机制的留出负对数似然与拟合参数；`slopes.csv`：生成数据的 $\beta$；`confusion.csv`：每个生成机制下各候选机制被选中的比例 | 04 第 4 节 |
+| `mechanism_figures.py` | 图 `mechanism-scores`、`mechanism-behavior`、`mechanism-slopes`、`mechanism-human-slopes`、`mechanism-parameters`、`source-ablation`、`input-ablation`、`mechanism-recovery` | 04 第 4 节 |
 
 核心包也可以直接调用：
 
@@ -113,7 +121,7 @@ src/beyond_the_dyad/       核心包
   descriptives.py          数据分析的描述统计
   rewrites.py              配对改写的测量验证
   embeddings/              编码器组件、向量缓存、主成分分析与向量分析
-  cognitive/               层级学习者：观测、回放、估计、行为特征与生成数据
+  cognitive/               层级学习者（观测、回放、估计、行为特征与生成数据）与 13 个候选机制（W/R/T 窗口、事件流、拟合与评分）
 scripts/                   命令行入口（参数用 argparse 配置）
 tests/                     测试
 docs/                      文档、论文与课程提案
