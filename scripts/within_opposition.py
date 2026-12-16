@@ -8,7 +8,7 @@ audit 核对共同样本、人类斜率、实验 B 的逐条预测与 λ，以�
 ``audit.json``；结果目录里已有 ``audit.json`` 时拒绝写入，需要换
 ``--name``。run 只运行核对状态为 verified 的分析，写 ``within.csv``、
 ``opposition.csv``、``by_game.csv`` 和图 ``diagnostic``（与论文附录图
-S3 相同，只运行 C 时只有左图），并把运行记录加入 ``audit.json``。
+S2 相同，只运行 C 时只有左图），并把运行记录加入 ``audit.json``。
 """
 
 from __future__ import annotations

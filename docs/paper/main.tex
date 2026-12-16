@@ -1,136 +1,162 @@
-\documentclass[sigconf,nonacm]{acmart}
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[anonymize=false]{cogsci}
+
+\usepackage[
+  style=apa,
+  natbib=true,
+  annotation=false,
+]{biblatex}
+\addbibresource{references.bib}
+
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
 
 \hypersetup{
+  pdftitle={Cross-Partner Linguistic Convergence Reflects Personal History
+    and Population Norms: Evidence from Multiparty Conversation in
+    Diplomacy},
+  pdfauthor={Eric Wu, Hao Su, Luis Zhang},
   pdfsubject={Computational Cognitive Modeling final project},
 }
 
-\usepackage{amsmath}
-
 \newcommand{\na}{\textendash}
 
-\begin{document}
-
-\title{Cross-Partner Linguistic Convergence Reflects Personal History and Population Norms}
-\subtitle{Evidence from Multiparty Conversation in \emph{Diplomacy}}
+\title{Cross-Partner Linguistic Convergence Reflects\\
+  Personal History and Population Norms:\\
+  Evidence from Multiparty Conversation in \emph{Diplomacy}}
 
 \author{Eric Wu}
 \author{Hao Su}
 \author{Luis Zhang}
-\affiliation{%
-  \institution{New York University}
-  \city{New York}
-  \state{NY}
-  \country{USA}}
+\affil{New York University}
 
-\begin{abstract}
-When a speaker's messages to one partner move toward the style of another partner, the pattern is commonly read as interpersonal learning. In 17,289 private messages from 12 seven-player games of \emph{Diplomacy}, we show that this cross-partner convergence reflects stable differences between players and a pull toward the population's typical usage. Differences between players held 95.3\na 98.7\% of the variance in the gap between the primary correspondent and the player, and each of the seven marker slopes was within 0.02 of its between-player slope. A model that never reads incoming messages and shrinks each player's estimate toward the population mean generated a laughter slope of 0.371 against an observed 0.312. Among 13 models, a running estimate of the player's own usage gave the best forecasts in all 18 comparisons, and while observing the player's messages it matched the sign of all seven observed marker slopes in held-out games. Continuing to observe the player's own messages reduced Brier loss on seven markers by 4.9\%. Adding the primary correspondent's usage to this personal history reduced loss by 0.056\% in held-out games and 0.170\% on later messages, no more than shrinkage toward the population mean, and the primary correspondent beat a matched other correspondent in 6 of 12 games in each evaluation. Personal history and population norms account for cross-partner convergence without partner-specific learning.
-\end{abstract}
-
-\begin{teaserfigure}
-  \centering
-  \includegraphics[width=\textwidth]{../assets/figures/study-design.pdf}
-  \caption{Roles and observation windows. (a) Selected events in game 4; arrows show message direction, event numbers give order, and labels give the laughter forms and emoji coded in each message. (b) A is the most frequent sender to P during warm-up W. The source gap $X$ uses A's prior messages to P and the even-numbered sends of R; the change $Y$ uses the odd-numbered sends of R and P's messages to other recipients B within a target block. Tick positions are schematic.}
-  \Description{Panel a shows five messages among England, France and Russia in game 4 on an event axis, with the coded laughter forms and emoji above each arrow. Panel b shows P's sends and receipts across the warm-up, reference and target windows, colored by whether they enter the source gap or the change.}
-  \label{fig:design}
-\end{teaserfigure}
+\begin{document}
 
 \maketitle
 
-% ============================================================
+\begin{abstract}
+When a speaker's messages to one partner begin to resemble the style of another partner, the shift is often read as interpersonal learning. Across 17,289 private messages from 12 games of \emph{Diplomacy}, we test this interpretation by combining variance decomposition, generative replay, and sequential prediction across 13 candidate models. Almost all variance in the speaker--partner gap (95.3\na 98.7\%) lay between players rather than within them, and the pooled laughter slope of 0.312 turned negative within players. A partner-blind model that shrinks each player toward the population mean reproduced a laughter slope of 0.371 on its own. In next-message prediction, a running estimate of a player's own history outperformed all 12 rival models across all 18 representation, split, and recipient comparisons. Once personal history was held fixed, adding the primary correspondent improved forecasts no more than shrinking toward the population mean or substituting a matched correspondent, and failed to win where partner and population disagreed. Together, these findings show how personal stylistic momentum and shared community norms can produce cross-partner convergence without partner-specific transfer.
+
+\textbf{Keywords:} linguistic convergence; interpersonal learning; audience design; model comparison; multiparty conversation
+\end{abstract}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../assets/figures/study-design.pdf}
+  \caption{Roles and observation windows. (a) Selected events in game 4; arrows show message direction, event numbers give order, and labels give the laughter forms and emoji coded in each message. (b) A is the most frequent sender to P during warm-up W. The source gap $X$ uses A's prior messages to P and the even-numbered sends of R; the change $Y$ uses the odd-numbered sends of R and P's messages to other recipients B within a target block. Tick positions are schematic.}
+  \label{fig:design}
+\end{figure*}
+
 \section{Introduction}
 
-In one game of our corpus, the player representing France sent 174 messages without written laughter. England had already written ``lmao'' and ``Lol'' to France, and France's 175th message, addressed to Russia, contained ``Haha'' (Fig.~\ref{fig:design}a). The sequence looks like a habit carried from one conversation into another. Three accounts fit it: France picked up the habit from England, responded to Russia's tone, or moved on its own toward the informal style common in the game. All three predict that France would start to laugh in writing, so only a comparison across many players and partners can separate them.
+In one game of our corpus, the player representing France sent 174 private messages without a single instance of written laughter. Throughout those exchanges, England had already been writing ``lmao'' and ``Lol'' to France. On message 175---addressed not to England, but to Russia---France suddenly wrote ``Haha'' (Figure~\ref{fig:design}a). Everyday conversation is full of moments like this, where a stylistic habit seems to hop from one relationship into another. They invite a natural cognitive question: when a speaker adopts a form seen from one partner while talking to someone else, has that partner genuinely reshaped the speaker's linguistic expectations? Even in this single episode, three distinct accounts fit the surface pattern: France may have picked up written laughter from England, matched Russia's informal tone, or simply drifted along its own trajectory toward the casual register common in the game. Because all three predict that France will eventually laugh in writing, separating them requires looking across many players, partners, and messages.
 
-Theories of dialogue supply mechanisms for the first two accounts. Interactive alignment holds that processing a partner's utterance makes similar forms easier to produce~\cite{Pickering2004}, and audience design holds that speakers tailor their style to the current addressee~\cite{Bell1984}. Transfer across partners follows if what a speaker learns from one partner shapes expectations for others: in a production experiment, speakers' syntactic choices followed the experience pooled across partners even when the partners differed in their preferences~\cite{Ostrand2019}, and a hierarchical Bayesian account explains how expectations formed with particular partners generalize to new ones~\cite{Hawkins2023}. The third account rests on persistence within the speaker, which in natural conversation can be separated from repetition across speakers~\cite{Li2023}.
+Cognitive theories of dialogue offer clear mechanisms for the first two accounts. Interactive alignment proposes that processing a partner's utterances primes similar forms in subsequent production \citep{Pickering2004}, whereas audience design holds that speakers actively tailor their style to the current addressee \citep{Bell1984}. Cross-partner transfer follows whenever experience with one interlocutor updates expectations that generalize to others: in controlled production experiments, syntactic choices track experience pooled across partners even when those partners hold conflicting preferences \citep{Ostrand2019}, and hierarchical Bayesian models formalize how partner-specific conventions generalize to novel partners through a shared community prior \citep{Hawkins2023}. Yet natural conversation is also governed by strong internal continuity. Speakers repeat their own habits independently of who they talk to \citep{Li2023}, and participants in a shared setting often gravitate toward the same community norms on their own.
 
-Studies of natural conversation measure convergence with statistics that relate a partner's earlier language to a speaker's later language. How such a statistic should be read depends on the unit of analysis, the baseline and the comparison group~\cite{Litterer2025}, and change scores computed against a speaker's own baseline carry that baseline into both terms~\cite{CohenPriva2019}, so differences between speakers can produce convergence without any change caused by a partner. A good fit to the statistic supports a mechanism only if rival mechanisms cannot produce the same fit~\cite{Roberts2000,Palminteri2017}. We therefore score each candidate mechanism twice: by \emph{prediction}, the accuracy of its forecast of a speaker's next message, and by \emph{reproduction}, whether it generates the observed convergence slope when it runs on its own outputs.
+Distinguishing interpersonal learning from personal continuity and shared norms is notoriously difficult in observational dialogue. Summary statistics that correlate a partner's earlier language with a speaker's later output depend heavily on the unit of analysis, baseline, and comparison group \citep{Litterer2025}. In particular, change scores anchored to a speaker's own baseline carry that baseline into both terms \citep{CohenPriva2019}, allowing stable differences between speakers to look like partner-driven convergence. More broadly, fitting an aggregate pattern supports a cognitive mechanism only if rival accounts cannot generate the same pattern \citep{Roberts2000,Palminteri2017}. Evaluating candidate mechanisms therefore calls for two complementary lenses: \emph{prediction}, testing how accurately a model forecasts each upcoming message, and \emph{reproduction}, testing whether a model generates the observed convergence slopes when it runs on its own outputs.
 
-Multiparty conversation makes the accounts separable. In \emph{Diplomacy}, several partners write to a player between two of the player's messages, and the player writes to several recipients. A predictor can keep the player's personal history fixed and vary only whose messages it reads: the primary correspondent's, the population's, or those of a matched other correspondent. With this design we establish four results. The convergence slope is a between-player statistic. Shrinkage toward the population mean generates the laughter slope without reading any partner. A player's own history predicts each message best and, while observing the player, reproduces which markers converge. And the primary correspondent improves forecasts no more than the population mean or a matched correspondent does. Cross-partner convergence in these games therefore reflects personal history and population norms rather than learning from a particular partner.
+Multiparty conversation provides a natural laboratory for pulling these accounts apart. In \emph{Diplomacy}, players conduct interleaved private negotiations with several partners at once, so a focal player receives messages from multiple correspondents between consecutive sends. This structure lets us pursue a sequence of targeted questions. First, do cross-partner convergence slopes track a player changing alongside a partner over time, or merely stable differences between players? Second, can a mechanism generate those slopes without reading any partner's messages? Third, when competing cognitive models are pitted against one another on next-message prediction, what information actually forecasts a player's style? Finally, once a player's own history is held constant, does a specific correspondent still contribute anything beyond the group norm?
 
-% ============================================================
-\section{Methods}
+\section{Methods and Models}
 
 \subsection{Corpus and Observation Windows}
 
-The \emph{Diplomacy} corpus~\cite{Peskov2020} contains 17,289 private messages from 12 seven-player games, in which players representing countries negotiate alliances in interleaved private conversations. We treated each country within a game as a player and used message indices as event order. A focal player P could see only the messages P sent or received.
+We analyzed the \emph{Diplomacy} corpus \citep{Peskov2020}, which comprises 17,289 private messages across 12 seven-player games where participants representing countries negotiate alliances in parallel private threads. Treating each country within a game as a player and message indices as event order, a focal player P observes only messages P sends or receives. Code and results are available at \url{https://github.com/HanesSue/beyond-the-dyad}.
 
-Before each of P's messages we checked whether P had sent at least 20 messages and received at least 20, including at least five from each of two or more partners. The warm-up window W ended just before the first message that met these conditions, and the most frequent sender to P during W became the primary correspondent A (ties broken alphabetically). P's next 20 sends formed the reference window R, and each later complete run of ten sends formed a target block (Fig.~\ref{fig:design}b). Within a block we separated messages to A from messages to all other recipients, B. Sixty-seven players met these criteria.
+To separate prior social exposure from later linguistic change, we partitioned each player's timeline into three non-overlapping stages (Figure~\ref{fig:design}b). The warm-up window W ended just before the first message by which P had sent at least 20 messages and received at least 20, including at least five each from two or more partners; the most frequent sender to P during W served as the primary correspondent A. P's next 20 sends formed the reference window R, and each subsequent block of 10 complete sends formed a target block, split between messages addressed to A and messages addressed to all other recipients B. Across the corpus, 67 players contributed 1,352 target blocks containing 13,338 scorable messages (3,568 to A and 9,770 to B).
 
 \subsection{Style Measures}
 
-Forms20 codes 20 visible forms in each message: ten function-word rates (four classes of pronouns, articles, prepositions, coordinating conjunctions, auxiliaries, quantifiers and negation), three choice rates (lowercase sentence starts, lowercase ``i'' and contractions), and seven binary markers (written laughter, emoji or emoticons, question marks, exclamation marks, repeated or mixed ``!?'', ellipses and a single sentence-final period). Written laughter required a stand-alone form such as ``lol'', ``lmao'', ``rofl'' or repeated ``ha'' or ``he''. A rate was treated as missing when a message offered no opportunity for the choice. Each message was also embedded with two 768-dimensional style encoders designed to discount topic, CISR~\cite{Wegmann2022} and StyleDistance~\cite{Patel2025}, and the model comparison was repeated on both representations.
+We represented each message in two complementary ways so that our findings would not hinge on a single style definition. First, Forms20 captures 20 interpretable surface forms: ten function-word rates (four pronoun classes, articles, prepositions, coordinating conjunctions, auxiliaries, quantifiers, and negation), three orthographic choice rates (lowercase sentence starts, lowercase ``i'', and contractions), and seven binary markers (written laughter such as stand-alone ``lol'', ``lmao'', ``rofl'', or repeated ``ha''/``he''; emoji or emoticons; question marks; exclamation marks; repeated or mixed ``!?''; ellipses; and a single sentence-final period). Second, to capture broader stylistic shifts while discounting topic, we embedded every message with two 768-dimensional content-independent style encoders, CISR \citep{Wegmann2022} and StyleDistance \citep{Patel2025}, and repeated our model comparison across all three representations.
 
 \subsection{Directional Convergence}
 
-For a feature, let $a_t$ be A's cumulative rate in messages to P before block $t$, $y_t$ P's rate in messages to B within the block, and $r_e$ and $r_o$ P's rates in the even- and odd-numbered sends of R. We fitted
+To test whether P's style shifts toward A when writing to other partners B, let $a_{it}$ be A's cumulative rate in messages to P before target block $t$, $y_{it}$ be P's rate in messages to B during block $t$, and $r_{ie}$ and $r_{io}$ be P's rates in the even- and odd-numbered sends of R. For each feature, we pooled blocks across players and fitted
 \begin{equation}
-  Y_t = \beta_0 + \beta X_t + \varepsilon_t,\qquad X_t = a_t - r_e,\quad Y_t = y_t - r_o,
+  Y_{it} = \beta_0 + \beta X_{it} + \varepsilon_{it},\quad X_{it} = a_{it} - r_{ie},\quad Y_{it} = y_{it} - r_{io},
   \label{eq:slope}
 \end{equation}
-pooling eligible blocks across players, separately for each feature. A positive $\beta$ means that P's change points in the direction of the earlier gap between A and P. Splitting R keeps the same measurement noise out of the two differences, but both still contain P's stable tendency~\cite{CohenPriva2019}: when A writes like the population, a player below the population mean has a positive $X$ and, on moving toward typical usage, a positive $Y$. We therefore split each slope as $\beta = w_\mathrm{W}\beta_\mathrm{W} + (1-w_\mathrm{W})\beta_\mathrm{B}$, where $\beta_\mathrm{W}$ is the slope within players, $\beta_\mathrm{B}$ the block-weighted slope between player means and $w_\mathrm{W}$ the within-player share of the variance of $X$~\cite{Curran2011}.
+requiring at least two valid messages per rate, which yielded 1,276 scorable blocks per marker. A positive $\beta$ indicates that P's shift points toward the earlier gap between A and P. Returning to France's thirteenth target block, England had laughed in 2 of 42 prior messages to France while France had laughed in neither half of R ($X = 2/42 = 0.048$); France then laughed in 1 of 8 messages to Russia ($Y = 0.125$).
+
+Splitting R into even and odd halves prevents shared measurement noise from correlating $X$ and $Y$, yet both terms still embed P's stable personal baseline \citep{CohenPriva2019}: if A writes near the population average, a player below that average starts with a positive $X$ and, simply by drifting toward typical usage, also produces a positive $Y$. To separate genuine within-player tracking from between-player differences, we decomposed each pooled slope following \citet{Curran2011}:
+\begin{equation}
+  \beta = w_\mathrm{W}\beta_\mathrm{W} + (1-w_\mathrm{W})\beta_\mathrm{B},\quad
+  w_\mathrm{W} = \frac{\sum_{it}(X_{it}-\bar X_i)^2}{\sum_{it}(X_{it}-\bar X)^2},
+  \label{eq:parts}
+\end{equation}
+where $\beta_\mathrm{W}$ is the within-player slope of player-centered $Y$ on player-centered $X$, $\beta_\mathrm{B}$ is the block-weighted slope between player means, and $w_\mathrm{W}$ is the share of variance in $X$ occurring within players. Because both halves of R are fixed per player, $X$ varies within a player solely through changes in A's cumulative rate.
 
 \subsection{Candidate Models}
 
-We compared 13 models of how P's usage changes (Table~\ref{tab:models}). M1 keeps a smoothed running average of P's own sends and ignores incoming messages. M2 adds autonomous drift with experience and game phase. M3\na M8 update on incoming messages through shared or partner-specific states, hierarchical expectations, fast and slow habits, episodic retrieval, or the addressee's position relative to other partners. M9\na M13 start from a smoothed estimate of P's first 20 sends. M9 shrinks it toward the training mean and then holds it fixed; M10 moves toward the mean whenever P receives a message, whatever its content. In M11\na M13 a message with value $x$ from sender $i$ updates the state used for a later recipient $j$,
+To compare competing cognitive mechanisms directly, we implemented 13 models of stylistic change (Table~\ref{tab:models}). For a feature with training mean $\mu$ and a set $H$ of $n_H$ valid past values $x_k$, we define the smoothed rate
 \begin{equation}
-  h_j \leftarrow h_j + \alpha\, q_{ij}\,(x - h_j),
+  h(H) = \frac{\kappa\mu + \sum_{k\in H} x_k}{\kappa + n_H},\qquad \kappa = 5.
+  \label{eq:history}
 \end{equation}
-with $q_{ii}=1$ and, for $i\neq j$, $q_{ij}=1$ (global uptake, M11), 0 (partner uptake, M12) or 0.5 (partial transfer, M13). Free parameters were fitted by minimizing the composite negative log likelihood of the observed features (Bernoulli for markers, beta with point masses at 0 and 1 for rates, Gaussian for embedding coordinates), averaged over messages with games weighted equally.
+M1 (\emph{personal history}) forecasts $h$ from all of P's prior sends regardless of recipient and ignores incoming messages; after $n$ sends, a new send $x$ shifts its forecast by $(x-h)/(n+6)$. M2 adds autonomous drift over game phase and experience. M3\na M8 instantiate social-learning accounts that update on incoming messages via shared or partner-specific states, hierarchical expectations, fast and slow habits, episodic retrieval, or relative audience positioning. Finally, M9\na M13 form a controlled family initialized at $b$, the value of $h$ over P's first 20 sends: M9 (\emph{static shrinkage}) forecasts $(1-s)b + s\mu$ throughout; M10 reverts toward $\mu$ upon each incoming message regardless of content; and M11\na M13 update the state used for recipient $j$ whenever sender $i$ sends a message with value $x$,
+\begin{equation}
+  z_j \leftarrow z_j + \alpha\, q_{ij}\,(x - z_j),
+\end{equation}
+with $q_{ii}=1$ and, for $i\neq j$, $q_{ij}=1$ (global uptake, M11), $0$ (partner uptake, M12), or $0.5$ (partial transfer, M13); setting $\alpha=0$ reduces M11 to M9. Free parameters were fitted by minimizing game-balanced composite negative log likelihood (Bernoulli for markers, zero-and-one-inflated beta for rates, Gaussian for embeddings).
 
 \subsection{Prediction and Reproduction}
 
-We evaluated prediction in two ways: holding out one game at a time and fitting on the other eleven (held-out games), and holding out the last 20\% of events in every game (held-out future). In sequential prediction a model forecast P's next message, was scored, and then observed the actual message. We scored forecast distributions with the continuous ranked probability score standardized by the training-set scale (sCRPS)~\cite{Gneiting2007}; lower is better.
+We evaluated each model under two generalization regimes: leaving out one game at a time (\emph{held-out games}) and holding out the final 20\% of events in every game (\emph{held-out future}). In sequential prediction, a model forecasts P's next message, is scored by the continuous ranked probability score standardized by training scale (sCRPS, lower is better; \citealp{Gneiting2007}), and then observes the actual message.
 
-We evaluated reproduction by computing $\beta$ in three ways: from the human messages; from a model's sequential mean forecasts while it observed P's actual messages; and from 32 conditional replays, in which recipients, incoming messages and R were held fixed and the model's own simulated sends entered its history. The second asks whether a model follows a person's change, the third whether it generates that change.
+To test reproduction, we computed $\beta$ in three ways: from the observed human messages, from a model's sequential mean forecasts while observing P's real messages, and from 32 conditional replays in which recipients, incoming messages, and R were held fixed while the model's own simulated outputs fed back into its history. Sequential forecasts test whether a model tracks human change; replays test whether it generates that change on its own.
 
 \subsection{Personal History and Source Substitution}
 
-Two further analyses hold the personal history fixed and locate the predictive information. They use the seven binary markers, so that every forecast is the probability of an observable event. For a marker and a set $H$ of P's past sends, the personal estimate is
+Full model comparisons can still conflate social input with differences in how models initialize and update personal baselines. We therefore designed two targeted follow-up analyses on the seven binary markers, holding personal history fixed so every forecast is a directly interpretable event probability. In the \emph{history analysis}, we froze $h$ at the start of each target block and compared four slices of P's own past across all recipients: all prior sends, history frozen at the end of R, the 20 most recent sends, and the 20 sends preceding those.
+
+In the \emph{source analysis}, $h$ updated after every send, and forecasts for messages to B blended $h$ with either A's smoothed rate $a$ or the population mean $\mu$:
 \begin{equation}
-  h(H) = \frac{\kappa\mu + \sum_{i\in H} x_i}{\kappa + n_H},
+  p_A = h + \lambda_A(a - h),\qquad p_\mu = h + \lambda_\mu(\mu - h),
+  \label{eq:source}
 \end{equation}
-where $x_i$ marks presence, $n_H$ counts valid sends, $\mu$ is the training mean and $\kappa=5$. In the \emph{history analysis}, forecasts were fixed at the start of each target block and scored on all recipients. We compared all prior sends with a history frozen at the end of R, with the 20 most recent sends, and with the 20 sends before those, balancing valid observations between the two windows.
+with shared weights selected by grid search on game-balanced training loss. To test whether A carries partner-specific information rather than generic group style, we compared $p_A$ against $h$ alone, against $p_\mu$, and against a matched actual correspondent C of P (excluding A and the current recipient, matched on incoming volume, message length, game year, and valid observation count using the same $\lambda_A$).
 
-In the \emph{source analysis}, $h$ was updated after every send, and the forecast for a message to B was
+Finally, to pit partner uptake directly against population shrinkage, we isolated the marker coordinates where $p_A - h$ and $p_\mu - h$ point in opposite directions. Rescoring both predictors there with fitted weights and with both moves equalized to the smaller step $d$, letting $u = \operatorname{sign}(p_A - h)$, the loss of the population forecast minus that of the A forecast simplifies to
 \begin{equation}
-  p = h + \lambda\,(a - h),
+  (x-h+ud)^2-(x-h-ud)^2 = 4du\,(x-h),
+  \label{eq:residual}
 \end{equation}
-where $a$ is A's rate in messages to P so far, smoothed in the same way. The weight $\lambda$, shared across markers and recipients, was chosen from a grid between 0 and 1 by game-balanced training loss. We compared this predictor (personal + A) with $h$ alone, with a predictor that replaces $a$ by $\mu$ and fits its own weight (personal + population), and with a matched alternative. For the latter, each block and recipient was paired with another actual correspondent C of P, excluding A and the current recipient, matched on incoming volume, message length and game year, with equal counts of valid observations and the same $\lambda$; this comparison asks whether A carries information that C does not. Finally, we rescored the predictors on the marker coordinates where adding A and shrinking toward $\mu$ moved $h$ in opposite directions, the direct test between uptake and shrinkage, both with the fitted weights and with both moves shortened to the smaller step.
+which is positive precisely when A points toward the residual left by personal history. Losses are reported as game-balanced Brier scores averaged across the seven markers (Brier7), with paired differences in units of $10^{-4}$ (positive values favoring the second predictor) and 95\% bootstrap intervals from 5,000 game resamples.
 
-Losses are Brier scores averaged over the seven markers (Brier7), then over messages within a game, then over games with equal weights. Loss differences are reported in units of $10^{-4}$, positive values favoring the second predictor named, with 2.5th and 97.5th percentiles from 5,000 resamples of the 12 games.
-
-% ============================================================
 \section{Results}
 
-\subsection{Convergence Between and Within Players}
+\subsection{Between- and Within-Player Convergence}
 
-For messages to recipients other than A, 14 of the 20 slopes were positive in held-out games and 16 in held-out future (Appendix, Fig.~\ref{fig:markers}). Written laughter had the largest slope among the seven markers and the smallest one-sided $P$ value ($\beta=0.312$, 1,276 blocks, $P=0.0062$); after Holm correction within each family of 20 features~\cite{Holm1979} ($P=0.124$ for laughter), no feature reached 0.05 in either evaluation or recipient group.
+We begin with the most basic question: does cross-partner convergence appear in \emph{Diplomacy}, and if so, does it reflect players tracking their primary correspondent over time? For messages to recipients other than A, 14 of the 20 Forms20 slopes were positive in held-out games and 16 in held-out future (Figure~\ref{fig:markers}). Written laughter showed the largest slope among the seven binary markers ($\beta=0.312$ [0.187, 0.503], one-sided $p=.0062$), though after 20-feature Holm correction \citep{Holm1979} no feature reached .05 ($p=.124$ for laughter).
 
-The slopes are a property of differences between players. For the seven markers, only 1.3\na 4.7\% of the variance of $X$ lay within players, and each pooled slope was within 0.02 of its between-player slope. Within players, five of the seven marker slopes were negative, among them those of the two markers with the largest pooled slopes, laughter ($-0.147$ [$-0.238$, 0.050]) and emoji ($-0.317$ [$-0.695$, 0.009]). Only the final period had a within-player interval above zero (0.331 [0.064, 0.611]), and it contributed 0.004 to a pooled slope of 0.015 (Appendix, Fig.~\ref{fig:within}a). The pooled slopes are therefore contrasts between players, not traces of players following their correspondents over time.
+Decomposing these pooled slopes via Eq.~\ref{eq:parts} immediately clarifies where they come from (Figure~\ref{fig:within}a). Across the seven markers, only 1.3\na 4.7\% of the variance in the source gap $X$ lay within players, leaving every pooled slope within 0.02 of its between-player component. For written laughter, between-player differences contributed 0.318 to the pooled slope while within-player variation contributed $-0.006$; among the 30 players in 10 games who experienced any within-player shift in the laughter gap, the within-player slope was actually negative ($-0.147$ [$-0.238$, 0.050]). Emoji followed the same reversal (pooled 0.186, within $-0.317$ [$-0.695$, 0.009]), and five of the seven within-player slopes were negative. Only the single final period had a reliably positive within-player slope (0.331 [0.064, 0.611] across 58 players), yet because $w_\mathrm{W}=0.013$, it contributed just 0.004 to a near-zero pooled slope of 0.015. The pooled slopes therefore reflect contrasts between players rather than players following a correspondent over time.
 
-\subsection{Slopes Generated Without Reading Partners}
+\subsection{Generative Replays of Convergence Slopes}
 
-Differences between players turn into a positive slope under a common pull toward the population mean. Suppose a speaker has baseline $b$, the source's rate equals the population mean $\mu$, and the speaker's forecast moves a fraction $s$ toward $\mu$. If both halves of R measure $b$ exactly, then $X=\mu-b$ and $Y=s(\mu-b)=sX$: the slope is $s$, although no message from the source is read. If the source rate $a$ instead varies independently of $b$, the slope is $s\,\mathrm{Var}(b)/[\mathrm{Var}(a)+\mathrm{Var}(b)]$, which is still positive.
+If the pooled slope is overwhelmingly a between-player statistic, does generating it require reading partners at all? A simple calculation shows why it need not. Suppose a speaker starts at baseline $b$, the correspondent writes at the population mean $\mu$, and the speaker shifts a fraction $s$ toward $\mu$. When R measures $b$ accurately, $X=\mu-b$ and $Y=s(\mu-b)=sX$, yielding slope $s$ without ever reading the correspondent. Even when the correspondent's rate $a$ varies independently of $b$, the expected slope remains positive: $s\,\mathrm{Var}(b)/[\mathrm{Var}(a)+\mathrm{Var}(b)]$.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\columnwidth]{../assets/figures/replay-slopes.pdf}
   \caption{Observed and replayed convergence slopes for (a) written laughter and (b) the single final period; messages to others, held-out games, 1,276 blocks per marker. Dashed lines: observed slopes. Crosses: slopes of sequential mean forecasts, which observe P's actual messages. Diamonds: means of 32 conditional replays; shaded bands span the 2.5th to 97.5th percentiles of the replayed slopes.}
-  \Description{Two panels of replay intervals and sequential-forecast slopes for M1, M9 and M11 against the observed slope. For laughter, M9 and M11 lie slightly above the observed 0.312, while M1's replay lies near 0.07 and its sequential forecasts near 0.22. For the final period, M9 and M11 lie near 0.37 while the observed slope is near zero.}
   \label{fig:replay}
 \end{figure}
 
-M9 applies this rule to the real message schedule. In replay its mean laughter slope was 0.371, and the observed 0.312 lay just below its replay range of 0.319\na 0.434 (Fig.~\ref{fig:replay}a). Global uptake (M11), which reads every partner, generated nearly the same slopes as M9, which reads none: 0.376 against 0.371 for laughter, and 0.379 against 0.366 for the single final period, whose observed slope was 0.015 (Fig.~\ref{fig:replay}b). Players therefore moved toward typical usage in laughter, about as far as shrinkage predicts, but not in sentence-final periods.
+Conditional replays confirm this mechanism on the actual message schedule (Figure~\ref{fig:replay}). Static shrinkage (M9), which reads no incoming messages, generated a mean laughter slope of 0.371 (replay interval 0.319\na 0.434), sitting right above the observed 0.312. Crucially, global uptake (M11), which reads every partner, produced almost identical slopes: 0.376 for laughter and 0.379 for the single final period (vs.\ 0.371 and 0.366 for M9). Both rules, however, missed a striking feature of the human data: players converged toward typical usage in laughter (0.312) but held completely steady in sentence-final periods (0.015), a 0.297 gap that both M9 (0.005) and M11 ($-0.003$) erased.
 
-\subsection{Prediction by Personal History}
+\subsection{Model Comparison on Next-Message Prediction}
 
-M1 had the lowest sCRPS among the available models in all 18 combinations of three representations, two evaluations and three recipient sets (all recipients, A, and others; Table~\ref{tab:models}). On Forms20 in held-out games, M1 scored 0.38208 and the other models 0.38983\na 0.40671. Models with partner-specific expectations, partner updating (M4), hierarchical updating (M5) and partner uptake (M12), all predicted worse. On the human data, held-out likelihood also selected M1 over M9\na M13, and this selection is informative~\cite{Wilson2019}: on data simulated from M1 and M9\na M13 on the observed message schedule, with uptake rates of 0.005 and 0.05 for M11 and 0.05 for M12 and M13, held-out likelihood selected the generating model in every condition but one (Appendix, Fig.~\ref{fig:recovery}a). In that condition, data from static shrinkage (M9) were assigned to global uptake (M11), whose mean held-out loss was lower by 0.000031, because global uptake with a rate near zero is a static forecast.
+Because aggregate slopes neither separate partner-blind shrinkage from global uptake nor explain why only certain markers converge, we turn to message-level prediction across all 13 candidate models (Table~\ref{tab:models}). Personal history alone (M1) achieved the lowest sCRPS in every single one of the 18 combinations of representations (Forms20, CISR, StyleDistance), evaluation splits, and recipient sets (all, A, and B). On Forms20 in held-out games, M1 scored 0.38208 compared with 0.38983\na 0.40671 for all other models, and every partner-specific model---partner updating (M4), hierarchical updating (M5), and partner uptake (M12)---predicted worse. Model recovery on synthetic data simulated over the observed message schedule confirmed that held-out likelihood reliably identifies the true generating mechanism whenever uptake is nonzero (Figure~\ref{fig:recovery}a; \citealp{Wilson2019}).
 
 \begin{table}[t]
+  \centering
   \caption{Sequential prediction in held-out games: sCRPS over all recipients, lower is better. M5 was fitted on Forms20 only.}
   \label{tab:models}
   \small
-  \begin{tabular}{lrrr}
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
     \toprule
     Model & Forms20 & CISR & StyleDistance \\
     \midrule
@@ -148,107 +174,88 @@ M1 had the lowest sCRPS among the available models in all 18 combinations of thr
     M12 Partner uptake & 0.38983 & 0.54372 & 0.54884 \\
     M13 Partial transfer & 0.38984 & 0.54381 & 0.54899 \\
     \bottomrule
-  \end{tabular}
+  \end{tabular*}
 \end{table}
 
-Personal history follows a player's change rather than generating it. While observing the player's actual messages, M1's sequential mean forecasts gave slopes with the sign of the observed slope for all seven markers in held-out games and for five in held-out future, among them 0.222 for laughter and 0.011 for the final period (observed 0.312 and 0.015). When its own simulated sends replaced those messages, the laughter slope fell to 0.067 (Fig.~\ref{fig:replay}a). The change is present in the player's own messages, and observing them yields the best forecasts of the player's messages to others.
-
-Replacing A's marker values with training means, while keeping the timing of every receipt, raised M11's Brier7 on other recipients by 0.22 in held-out games and 1.19 in held-out future. M11 uses A's messages and still predicts worse than M1, which reads none. Because M1 and M11 also differ in their starting state and personal updating, the next two analyses hold the personal history fixed and vary only the social input.
+Examining M1's slopes reveals a sharp distinction between tracking change and generating it. While observing a player's real messages, M1's sequential forecasts matched the sign of the observed slope for all seven markers in held-out games (and five in held-out future), reproducing both laughter (0.222 vs.\ 0.312) and the flat final period (0.011 vs.\ 0.015). When M1's own simulated messages replaced the player's real sends in replay, however, its laughter slope fell to 0.067 (Figure~\ref{fig:replay}a). The stylistic shift is already carried in the player's own outputs, and observing those outputs is what yields the strongest forecasts. Yet because M1 differs from social-learning models like M11 in both initialization and updating, this comparison leaves two questions open: what inside personal history drives M1's advantage, and once personal history is held fixed, does partner A still add predictive signal?
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{../assets/figures/history-source-contrasts.pdf}
   \caption{Paired reductions in Brier7 ($\times10^{-4}$); positive values favor the predictor to the right of each arrow. Diamonds: held-out games; circles: held-out future; gray dots: single games in held-out games. (a) History analysis: forecasts fixed for each block, all recipients; the last row restricts the comparison above it to windows after R. (b) Source analysis: forecasts updated after each send, messages to recipients other than A; ``+ A'' and ``+ population'' add that rate to the personal predictor, and the last two rows swap the added rate. Shaded bands span the 2.5th to 97.5th percentiles over 5,000 resamples of the 12 games.}
-  \Description{Two forest plots with game-level dots. Panel a shows large positive reductions for the full history over the frozen history and smaller ones for the recent window, with the recent window's advantage near zero once both windows follow R. Panel b shows reductions within about two units of zero for adding A, shrinking toward the population, and A versus population and versus a matched partner.}
   \label{fig:contrasts}
 \end{figure*}
 
-\subsection{Continued Self-Observation}
+\subsection{What Drives Personal-History Prediction?}
 
-Using all prior sends rather than freezing the history at the end of R reduced held-out-game Brier7 from 0.07635 to 0.07262, a 4.9\% reduction, and all 12 games improved (Fig.~\ref{fig:contrasts}a). The paired reduction was 37.31 [26.95, 47.69] over 13,338 messages from 67 players, and 59.72 [40.71, 77.13] over 2,902 messages in held-out future. The full history also beat the 20 most recent sends, by 8.42 [0.74, 15.26].
+To find out whether M1 wins by tracking rapid short-term momentum or by steadily accumulating a player's stable habits, we compared four slices of P's own sends (Figure~\ref{fig:contrasts}a). Using all prior sends rather than freezing history at the end of R lowered held-out-game Brier7 from 0.07635 to 0.07262---a 4.9\% reduction that improved all 12 games (paired gain 37.31 [26.95, 47.69] over 13,338 messages, and 59.72 [40.71, 77.13] over 2,902 messages in held-out future). Full history also beat the 20 most recent sends by 8.42 [0.74, 15.26].
 
-The gain came from continued observation rather than recency. Of two windows of equal size, the 20 most recent sends beat the preceding 20 by 10.60 [5.05, 17.09], but only in blocks whose earlier window still overlapped W or R (20.16 [7.31, 34.08]). When both windows followed R the advantage was 0.61 [$-$12.55, 9.64], and in held-out future, where 2,872 of 2,902 messages fell in this later subset, it was 2.56 [$-$6.35, 10.90].
+Crucially, this gain reflects continued observation rather than short-term recency. Between two equal-sized windows, the 20 most recent sends outperformed the preceding 20 by 10.60 [5.05, 17.09] overall, but that edge appeared solely in blocks whose earlier window still overlapped the opening stages W or R (20.16 [7.31, 34.08]). Once both windows fell after R, the advantage vanished: 0.61 [$-$12.55, 9.64] in held-out games (10,860 messages) and 2.56 [$-$6.35, 10.90] in held-out future (2,872 messages). Personal history alone also tracked the 20-feature convergence slopes closely, with mean absolute errors of 0.032 for the recent 20 sends, 0.036 for the preceding 20, and 0.057 for full history, versus 0.137 when frozen at R.
 
-Forecasts from personal history alone also reproduced the convergence slopes. Across the 20 features, the slopes predicted for messages to others had a mean absolute error of 0.032 with the 20 most recent sends, 0.036 with the earlier 20, 0.057 with the full history and 0.137 with the history frozen at R. An estimate that keeps moving with the player reproduces the convergence pattern, and the shorter windows, which move fastest, came closest.
+\subsection{Does the Primary Correspondent Add Partner-Specific Signal?}
 
-\subsection{The Primary Correspondent and the Population Mean}
+With continued self-observation established as the dominant baseline, we next ask whether adding the primary correspondent A improves predictions for other recipients B, and whether any gain belongs specifically to A (Figure~\ref{fig:contrasts}b). Grid search selected a small weight of $\lambda_A = 0.05$ in 11 of 12 held-out-game folds (0.10 in one) and in held-out future, alongside $\lambda_\mu = 0.10$ throughout---a pull that shifts a 5\% laughter forecast to 6\% when A laughs in 25\% of messages. Across the 9,770 held-out-game messages to B, Brier7 moved from 0.072963 for $h$ alone to 0.072922 for personal + A and 0.072873 for personal + population. Adding A thus reduced loss by just 0.41 [$-$0.65, 1.26] (0.056\%; 9 of 12 games) in held-out games and 1.20 [0.15, 2.28] (0.170\%; 8 of 12 games) in held-out future---roughly one hundredth of the gain from continued self-observation. Signal-recovery simulations confirm that our test readily detects a 0.05\na 0.10 pull (Figure~\ref{fig:recovery}b): a true weight of 0.05 yields an average held-out-game gain of 0.35 ($-$0.06 to 0.82), matching our observed 0.41, while even a zero weight produces a positive gain in 41\% of runs.
 
-With $h$ updated after every send, the selected weight $\lambda$ was 0.05 in 11 of 12 held-out-game folds (0.10 in one) and in held-out future. A weight of 0.05 moves a 5\% laughter forecast to 6\% when A laughs in 25\% of messages. Adding A reduced Brier7 on messages to others by 0.41 [$-$0.65, 1.26] in held-out games (9,770 messages; 9 of 12 games improved) and by 1.20 [0.15, 2.28] in held-out future (2,549 messages; 8 of 12), relative reductions of 0.056\% and 0.170\% (Fig.~\ref{fig:contrasts}b).
+More importantly, this faint pull is not specific to A. Shrinking $h$ toward the population mean $\mu$ performed just as well: A trailed the population predictor by 0.49 [$-$0.37, 1.48] in held-out games and led by 0.54 [$-$1.23, 2.08] in held-out future. Excluding the final period (Brier6) sharpened the contrast, lifting the gain from A to 0.85 [0.37, 1.42] and the gain from the population mean to 1.79 [0.97, 2.64], leaving A behind by 0.94 [0.19, 1.90]. Replacing A with a matched other correspondent C produced virtually no difference (0.16 [$-$0.81, 1.02] in held-out games and $-$0.04 [$-$1.57, 1.32] in held-out future, with A winning 6 of 12 games in each).
 
-These gains are what a weak pull produces. We simulated binary outcomes on the recorded histories with known source weights and reselected $\lambda$, 100 times per weight. Adding A gave a positive gain in 41, 62, 94 and 100 repetitions for weights of 0, 0.02, 0.05 and 0.10 in held-out games, and in 13, 57, 83 and 97 in held-out future (Appendix, Fig.~\ref{fig:recovery}b), so a positive gain arose in 41\% of held-out-game repetitions without any source weight. In held-out games the simulated gains averaged 1.50 for a weight of 0.10 (middle 95\% of repetitions, 0.61\na 2.42) and 0.35 for a weight of 0.05 ($-$0.06 to 0.82); the observed 0.41 matches the weight of 0.05 selected in the data.
+The sharpest test isolates the 19,055 message--marker pairs (27.9\%, across 8,593 messages) where A and the population mean pull the personal forecast in opposite directions. There, A's direction failed to win. With fitted weights, the population forecast beat A by 2.21 [$-$0.68, 5.83] (A led in only 2 of 12 games); with equalized step sizes (Eq.~\ref{eq:residual}), the population still led by 0.46 [$-$0.93, 2.14] (A won 5 games). Splitting by direction reveals why (Figure~\ref{fig:within}b): the winner tracked forecast level rather than source. Where A pulled upward (4,878 pairs), the lower population forecast won by 5.91 [1.90, 11.76]; where A pulled downward (14,177 pairs), the lower A forecast led by 0.46 [$-$0.41, 1.47].
 
-The pull is not specific to A. Shrinking $h$ toward the population mean did as well: the A predictor trailed the population predictor by 0.49 [$-$0.37, 1.48] in held-out games and led it by 0.54 [$-$1.23, 2.08] in held-out future. Without the final period (Brier6), the gain from A rose to 0.85 [0.37, 1.42] and the gain from the population mean to 1.79 [0.97, 2.64], so that A trailed by 0.94 [0.19, 1.90]. On matched targets (9,721 and 2,543 messages), A's advantage over C was 0.16 [$-$0.81, 1.02] and $-$0.04 [$-$1.57, 1.32], and A won in 6 of 12 games in each evaluation. A separate weight for messages addressed to A raised Brier7 on all recipients by 0.16 in held-out games and 0.33 in held-out future relative to one shared weight. Where adding A and shrinking toward $\mu$ moved $h$ in opposite directions (19,055 coordinates, 28\%), A's direction did not win: personal + A trailed personal + population by 2.21 [$-$0.68, 5.83] in conflict-subset Brier and led in 2 of 12 games, and with equal steps it trailed by 0.46 [$-$0.93, 2.14] (Appendix, Fig.~\ref{fig:within}b).
+\subsection{Common Shift vs.\ Marker-Specific Profile}
 
-\subsection{Common Bias and Marker Profile}
+One last clue completes the picture: adding A did bring predicted convergence slopes closer to observed values overall, raising the question of whether A helps identify which specific forms a player adopts. Computed from sequential forecasts, personal history underestimated all seven marker slopes in both evaluations, and adding A lifted all seven uniformly (Figure~\ref{fig:profile}). Laughter rose from 0.222 to 0.252 (observed 0.312), while the final period rose from 0.011 to 0.057, moving \emph{away} from the observed 0.015---almost identical to population shrinkage (0.248 and 0.058). Decomposing slope error $e_j$ (predicted minus observed) into common bias and marker-profile error, $\overline{e^2} = \bar{e}^{\,2} + \overline{(e-\bar e)^2}$, makes the effect explicit: adding A lowered total RMSE from 0.0750 to 0.0548 in held-out games (and 0.1220 to 0.0995 in held-out future), yet \emph{increased} centered RMSE in both (0.0356 to 0.0419; 0.0546 to 0.0569). Adding A corrects a uniform level underestimate while making the predictor worse at telling which markers actually converge.
 
-Adding A changed the predicted slopes the way the population mean did. Computed from sequential mean forecasts, the personal predictor underestimated all seven marker slopes in both evaluations, and adding A raised all seven (Fig.~\ref{fig:profile}). Laughter rose from 0.222 to 0.252 (observed 0.312), and the final period from 0.011 to 0.057, away from the observed 0.015; shrinkage toward the population mean gave 0.248 and 0.058.
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\columnwidth]{../assets/figures/slope-profile.pdf}
-  \caption{Signed errors of predicted convergence slopes (predicted minus observed $\beta$) for the seven markers, messages to others, from sequential mean forecasts. Diamonds: held-out games; circles: held-out future. Arrows run from the personal predictor (open symbols) to personal + A (filled symbols); the mean weights markers equally.}
-  \Description{Arrow plot of slope errors for seven markers in two evaluations. Personal-history errors are all negative; adding A shifts every marker to the right, past zero for ellipses and the final period in held-out games.}
-  \label{fig:profile}
-\end{figure}
-
-To separate a better overall level from a better profile across markers, we decomposed the slope errors $e_j$ (predicted minus observed, for marker $j$) as
-\begin{equation}
-  \overline{e^2} = \bar{e}^{\,2} + \overline{(e-\bar e)^2}.
-\end{equation}
-The first term is the squared common bias, the second the error in the differences between markers. In held-out games, adding A reduced the total root mean squared error (RMSE) from 0.0750 to 0.0548, but the centered RMSE rose from 0.0356 to 0.0419. In held-out future, total RMSE fell from 0.1220 to 0.0995 while centered RMSE rose from 0.0546 to 0.0569. Both directions held when each marker was omitted in turn. Adding A corrected a common underestimate and made the predictor worse at telling which markers converge more: it acts as a uniform pull, not as information about which forms the partner uses.
-
-% ============================================================
 \section{Discussion}
 
-At event 665, Russia sent France a laughing emoji, and three events later France replied to Russia with ``lol'' and the same emoji (Fig.~\ref{fig:design}a). France had seen ``Lol'' from England and had already written ``Haha'' to Russia. Once a predictor has seen France's earlier ``Haha'', England's messages add little to the forecast. Across 67 players the same structure holds, and of the three accounts of the opening example the data favor the third: players' laughter followed their own course toward the style common in the game.
+Returning to the opening episode in game 4 brings the full chain of evidence into focus. At event 665, Russia sent France a laughing emoji, and three events later France replied with ``lol'' and the same emoji (Figure~\ref{fig:design}a). By then, France had seen ``Lol'' from England and had already written ``Haha'' to Russia at event 175. Once a predictor observes France's own earlier ``Haha'', England's prior messages barely alter its forecast. Across all 67 players, our experiments point to the same underlying structure: the aggregate convergence slope is almost entirely a between-player contrast (95\na 99\% of the variance in $X$), a partner-blind pull toward the population mean reproduces the observed laughter slope in replay, and continued observation of a player's own history dominates next-message prediction while capturing the 0.297 divergence between laughter and final periods that uniform shrinkage erases. Adding the primary correspondent on top of personal history acts simply as a weak, uniform pull toward typical game usage, indistinguishable from the population mean or a matched correspondent.
 
-\paragraph{Two components of convergence.} The convergence slope measures how players differ from their correspondents, since 95\na 99\% of the variance in the source gap lies between players. A common pull toward the population mean turns these differences into a positive slope, and it generated the laughter slope in a model that reads no partner. Personal history supplies what the pull misses. After observing $x$, M1 moves its estimate $h$ for a binary marker to $h' = h + (x-h)/(n+1)$, where $n$ is the effective number of earlier observations, including the prior. If $x$ is drawn from the model's own forecast, the expected change is zero, so M1 registers only the changes that the player's messages show. It registered that players converged in laughter and did not in sentence-final periods, the contrast that shrinkage alone misses. The two components divide the work: the population pull generates convergence where players move toward typical usage, and personal history records where they hold their own habits.
+These results connect directly to two lines of research on dialogue. First, the commanding role of continued self-observation echoes \citet{Li2023}, who showed that within-speaker persistence accounts for much of the repetition observed in natural conversation. Second, the ease with which stable baselines and norm-ward drift manufacture positive convergence slopes reinforces the methodological insights of \citet{CohenPriva2019} and \citet{Litterer2025}: without separating within- and between-speaker variance \citep{Curran2011} and testing whether rival mechanisms generate the same aggregate signature \citep{Roberts2000,Palminteri2017}, population-level regression toward typical usage can easily be mistaken for interpersonal learning.
 
-\paragraph{What the primary correspondent contributes.} The evidence most favorable to social information came from later messages, where adding A improved forecasts across the whole resampling interval. The same improvement came from the population mean, A's direction did not win where the two disagreed, and the gain matched a pull of 0.05, the weight selected in the data. What the primary correspondent contributes is therefore a pull toward the typical usage of the game, which any typical writer supplies. This is also why global uptake, which reads every partner, and static shrinkage, which reads none, generated nearly the same slopes, and why the partner-specific models M4, M5 and M12 predicted worse than personal history alone.
+At the same time, two nuances in our findings merit closer comparison with prior experimental work. First, adding the primary correspondent did yield a small positive gain in held-out future ($1.20\times 10^{-4}$ Brier7), and even in held-out games the data were consistent with a faint pull near 0.05 rather than a strictly zero effect. Why is any partner-level trace here so much weaker than the cross-partner generalization reported in laboratory studies such as \citet{Hawkins2023}? In controlled reference games, partners are paired around novel, arbitrary conventions where adapting to a specific interlocutor directly reduces communicative effort; similarly, structured syntactic priming tasks expose speakers to starkly contrasting partner distributions \citep{Pickering2004,Ostrand2019}. In natural \emph{Diplomacy} chats, by contrast, players arrive with established everyday texting habits, negotiate under strategic pressure where surface markers carry low referential cost, and interact with partners whose styles cluster closely around a shared informal norm. Much as \citet{Ostrand2019} found partner-specific alignment elusive once speakers pooled experience across partners, partner-specific style transfer is naturally faint when individual correspondents differ little from the surrounding community. Second, the single final period stood out as the one marker with a positive within-player slope ($\beta_\mathrm{W}=0.331$), yet adding A helped least on it (omitting it doubled A's gain from 0.41 to 0.85). Because punctuation habits like dropping a final period are highly idiosyncratic and sensitive to message length or urgency, shared game-phase shifts can make a player and correspondent covary over time while the player's own recent messages already carry that shift.
 
-\paragraph{Reading convergence statistics.} Because the source gap varies almost only between players, a pooled convergence slope ranks players by how far they sit from their correspondents and how strongly they move toward the game's norm. It becomes evidence of interpersonal learning only when the partner predicts a player's change beyond the population mean. In these games the partner did not: it improved forecasts no more than the population mean or a matched correspondent, and its direction did not win where partner and population pointed in opposite directions.
+Viewed objectively, our strongest findings---that continued personal history drives next-message prediction and preserves marker-specific convergence profiles, while population-level shrinkage alone can generate aggregate convergence slopes---point toward a constructive direction for future work on multiparty communication. Rather than treating linguistic convergence as a uniform phenomenon, dialogue models can focus on mapping the conditions under which partner-specific updating rises above personal momentum and community norms. Pairing predictive model comparison with multiparty settings that introduce genuinely novel lexical conventions, clearer stylistic separation across partners, or longer relational histories offers a promising path for identifying where interpersonal learning truly takes hold.
 
-% ============================================================
 \section{Conclusion}
 
-Cross-partner linguistic convergence in \emph{Diplomacy} reflects personal history and population norms. The convergence slope is a between-player statistic; shrinkage toward the population mean generates it without reading partners; a player's own history predicts each message best and records which markers converge; and the primary correspondent improved forecasts no more than the population mean or a matched correspondent did. Speakers in these games carried a stable personal style and moved toward the community's typical usage, and partner-specific learning is not needed to account for their cross-partner convergence.
+Across 12 multiparty games of \emph{Diplomacy}, apparent cross-partner linguistic convergence is driven by personal stylistic history and a shared pull toward population norms. Aggregate convergence slopes primarily reflect differences between players and can be generated without reading partners, whereas observing a player's own ongoing messages yields the strongest forecasts and captures which specific markers converge. When personal history is held constant, a player's primary correspondent contributes no more partner-specific information than the population average or a matched correspondent, highlighting the value of separating individual continuity, community norms, and partner-specific learning in future studies of natural dialogue.
 
-\section*{Data and Use of Generative AI}
+\section{Declaration of Generative AI Use}
 
-The human data are the \emph{Diplomacy} corpus released by \citet{Peskov2020}. Generative AI assisted with proposing candidate learning rules, writing analysis code, preparing figures and drafting the text.
+We used OpenAI ChatGPT, OpenAI Codex and Anthropic Claude Code with the Claude Opus 5.5 model to collect literature, write analysis scripts and draw figures.
 
-\bibliographystyle{ACM-Reference-Format}
-\bibliography{references}
+\printbibliography
 
-\onecolumn
 \appendix
 \renewcommand{\thefigure}{S\arabic{figure}}
 \setcounter{figure}{0}
 
-\section{Supplementary Figures}
+\section{Appendix: Supplementary Figures}
 
-\noindent
-\begin{minipage}[t]{0.48\textwidth}
+\begin{figure}[!ht]
   \centering
-  \includegraphics[width=\linewidth]{../assets/figures/human-slopes.pdf}
-  \captionof{figure}{Observed slopes for all 20 Forms20 features, messages to others; diamonds: held-out games, circles: held-out future. Positive values indicate change in the direction of the source gap. Brackets on the left mark the three feature groups. The right column lists one-sided $P$ values for held-out games after Holm adjustment across the 20 features, with values below 1 in bold.}
-  \Description{Dot plot of 20 slopes in two evaluations with Holm-adjusted P values; the smallest is 0.124 for written laughter.}
+  \includegraphics[width=\columnwidth]{../assets/figures/human-slopes.pdf}
+  \caption{Observed slopes for all 20 Forms20 features, messages to others; diamonds: held-out games, circles: held-out future. Positive values indicate change in the direction of the source gap. Brackets on the left mark the three feature groups. The right column lists one-sided $p$ values for held-out games after Holm adjustment across the 20 features, with values below 1 in bold.}
   \label{fig:markers}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.48\textwidth}
-  \centering
-  \includegraphics[width=\linewidth]{../assets/figures/recovery-checks.pdf}
-  \captionof{figure}{(a) Model recovery: share of simulated data sets assigned to each model, by generating model; unlabeled cells are zero. Data from M9 were assigned to M11 (outlined cell). (b) Fixed-history signal recovery: percentage of 100 simulations per source weight in which adding A reduced Brier7 on other recipients.}
-  \Description{Panel a is a selection matrix with all mass on the diagonal except the M9 row, which falls on M11. Panel b shows positive-gain percentages rising with the injected source weight in both evaluations.}
-  \label{fig:recovery}
-\end{minipage}
+\end{figure}
 
-\begin{figure}[!h]
+\begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{../assets/figures/within-opposition.pdf}
   \caption{Held-out games, messages to others. (a) Pooled convergence slopes (Eq.~\ref{eq:slope}; diamonds) and within-player slopes $\beta_\mathrm{W}$ (squares) for the seven markers, 1,276 blocks each. (b) Conflict-subset Brier loss of personal + population minus that of personal + A ($\times10^{-4}$) on the 19,055 coordinates where the two moved the personal forecast in opposite directions; positive values favor A. Fitted steps use the selected weights; equal steps shorten both moves to the smaller one. Black diamonds: means over games; gray dots: single games. Bands span the 2.5th to 97.5th percentiles over 5,000 resamples of the 12 games.}
-  \Description{Two panels. Panel a shows, for seven markers, a pooled slope and a within-player slope with intervals; the pooled slopes for laughter and emoji are positive while their within-player slopes are negative, and the final period has a positive within-player slope. Panel b shows game-level loss differences around a mean below zero for fitted steps and near zero for equal steps.}
   \label{fig:within}
+\end{figure*}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=\columnwidth]{../assets/figures/recovery-checks.pdf}
+  \caption{(a) Model recovery: share of simulated data sets assigned to each model, by generating model; unlabeled cells are zero. Data from M9 were assigned to M11 (outlined cell). (b) Fixed-history signal recovery: percentage of 100 simulations per source weight in which adding A reduced Brier7 on other recipients.}
+  \label{fig:recovery}
+\end{figure}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=\columnwidth]{../assets/figures/slope-profile.pdf}
+  \caption{Signed errors of predicted convergence slopes (predicted minus observed $\beta$) for the seven markers, messages to others, from sequential mean forecasts. Diamonds: held-out games; circles: held-out future. Arrows run from the personal predictor (open symbols) to personal + A (filled symbols); the mean weights markers equally.}
+  \label{fig:profile}
 \end{figure}
 
 \end{document}

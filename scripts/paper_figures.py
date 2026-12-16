@@ -6,10 +6,9 @@
 ``history_social.py`` 和 ``within_opposition.py`` 的结果目录，图 1 的
 消息和角色取自 Diplomacy 原始语料与 ``cognitive.windows``；图写到
 ``docs/assets/figures/``，中文版的文件名加 ``-zh``。颜色沿用
-``_plotting``，字体换成论文版面的 Linux Biolinum 与 Inconsolata，汉字
-用 FandolHei（均经 ``kpsewhich`` 取自 TeX Live），图中文字沿用论文的
-术语。两种留出方式在各图中的编码
-相同：蓝色菱形是整局留出，橙色圆点是留未来。
+``_plotting``，字体换成 Linux Biolinum 与 Inconsolata，汉字用 FandolHei
+（均经 ``kpsewhich`` 取自 TeX Live），图中文字沿用论文的术语。两种留出
+方式在各图中的编码相同：蓝色菱形是整局留出，橙色圆点是留未来。
 """
 
 from __future__ import annotations
@@ -44,7 +43,7 @@ TINT = {plot.BLUE: "#e3eefc", plot.ORANGE: "#fde8dd"}
 
 SCHEMES = ("leave_game_out", "leave_future_out")
 SHAPES = {"leave_game_out": "D", "leave_future_out": "o"}
-# 论文第 2.2 节的顺序：十项功能词、三项选择率、七个二元标记
+# 论文“风格测量”一节的顺序：十项功能词、三项选择率、七个二元标记
 FEATURES = (
     "first_person_singular",
     "first_person_plural",
@@ -90,6 +89,8 @@ SOURCE = (
     ("Bmu", "B1", "all"),
     ("C_matched", "A_matched", "matched"),
 )
+# 方向相反的预测：(子集, 比较)，拟合步幅与等距步幅
+CONFLICTS = (("conflict", "main"), ("conflict", "equal_step"))
 
 # 图中文字，各元组与上面的常量逐项对应。含数学式的标签由 mathtext
 # 排版，不走字体回退，中文版以 FandolHei 为其基础字体（mixed）
@@ -1027,17 +1028,18 @@ def decomposition(ax, slopes, lang) -> None:
     ax.set_xlabel(lang["others"])
 
 
-def conflicts(ax, opposition, games, lang) -> None:
-    """冲突坐标上 L(Bμ) − L(B1) 的逐局值与各局平均，拟合步幅与等距
-    步幅各一行。"""
-    table = opposition[opposition["subset"] == "conflict"]
-    games = games[(games["analysis"] == "D") & (games["subset"] == "conflict")]
-    roles = ("main", "equal_step")
-    y = rows(ax, lang["steps"])
+def conflicts(ax, opposition, games, cases, labels, lang) -> None:
+    """冲突坐标上 L(Bμ) − L(B1) 的逐局值与各局平均；``cases`` 的每个
+    (子集, 比较) 占一行，``labels`` 是各行的名称。"""
+    games = games[games["analysis"] == "D"]
+    y = rows(ax, labels)
     stripes(ax, len(y))
-    for i, role in enumerate(roles):
-        r = table[table["role"] == role].iloc[0]
-        g = 1e4 * np.sort(games[f"d_{role}"].to_numpy())
+    for i, (subset, role) in enumerate(cases):
+        r = opposition[
+            (opposition["subset"] == subset) & (opposition["role"] == role)
+        ].iloc[0]
+        g = games.loc[games["subset"] == subset, f"d_{role}"].to_numpy()
+        g = 1e4 * np.sort(g)
         jitter = 0.07 * (np.arange(len(g)) % 3 - 1)
         ax.scatter(
             g,
@@ -1059,7 +1061,7 @@ def conflicts(ax, opposition, games, lang) -> None:
             size=32,
             label=lang["over_games"] if i == 0 else None,
         )
-    ax.set_ylim(len(roles) - 0.4, -0.95)
+    ax.set_ylim(len(cases) - 0.4, -0.95)
     zero(ax)
     hint(ax, lang["favors"])
     ax.set_xlabel(lang["conflict"])
@@ -1083,7 +1085,7 @@ def opposed(slopes, opposition, games, lang):
     handles, labels = left.get_legend_handles_labels()
     if opposition is not None:
         right = axes[0, 1]
-        conflicts(right, opposition, games, lang)
+        conflicts(right, opposition, games, CONFLICTS, lang["steps"], lang)
         title(right, "b", lang["conflicts"])
         more = right.get_legend_handles_labels()
         handles, labels = handles + more[0], labels + more[1]
