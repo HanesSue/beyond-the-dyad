@@ -6,6 +6,8 @@
 % 中文字体之前清空这一默认值
 \defaultfontfeatures{}
 \usepackage[UTF8,scheme=plain]{ctex}
+% 段落末行不留单个汉字
+\xeCJKsetup{CheckSingle}
 \usepackage{etoolbox}
 \ExplSyntaxOn
 \patchcmd{\abstract}{Abstract}{摘要}{}{\PatchFailed}
@@ -25,7 +27,15 @@
 \usepackage{amsmath}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{needspace}
 \usepackage{hyperref}
+
+% 避免栏底出现孤立标题，抑制单行寡行与孤行；惩罚设为无穷大时，
+% \flushbottom 下的栏会排不满
+\clubpenalty=5000
+\widowpenalty=5000
+\preto\section{\Needspace{5\baselineskip}}
+\preto\subsection{\Needspace{4\baselineskip}}
 
 \hypersetup{
   pdftitle={跨伙伴语言趋同反映个人历史与总体规范：来自 Diplomacy
@@ -71,6 +81,7 @@
 
 多方对话为拆解这些机制提供了天然场景。在 \emph{Diplomacy} 中，每位玩家同时与多位伙伴交错开展私密谈判，两条连续发送之间往往夹杂着多方来信。借助这一结构，我们可以循着一连串递进的问题展开检验：首先，跨伙伴趋同斜率反映的是玩家随时间追随来信人的变化，还是玩家之间原本存在的稳定差异？其次，生成这些斜率究竟是否需要读取伙伴的消息？再次，当多种认知模型在逐条预测中同台竞技时，究竟是哪类信息在预报玩家的下一次表达？最后，一旦固定玩家自身的表达历史，主要来源是否仍在群体规范之外提供了伙伴特异的信息？
 
+\Needspace{7\baselineskip}
 \section{方法与模型}
 
 \subsection{语料与观测窗口}
@@ -137,6 +148,7 @@ M1（\emph{个人历史}）仅基于 P 不分收信人的全部既往发送计�
 \end{equation}
 当且仅当 A 指向个人历史留下的残差时为正。损失报告为七个标记上各局等权的平均 Brier 分数（Brier7），配对差值以 $10^{-4}$ 为单位（正值有利于后者），并给出 12 局 5,000 次重抽样的 95\% 区间。
 
+\Needspace{7\baselineskip}
 \section{结果}
 
 \subsection{玩家间与玩家内的趋同分解}
@@ -241,6 +253,8 @@ M1（\emph{个人历史}）仅基于 P 不分收信人的全部既往发送计�
 
 \section{附录：补充图}
 
+图~\ref{fig:markers}\na \ref{fig:profile} 给出全部 20 项特征的观测斜率、玩家内与冲突子集分解、模型与信号恢复检验及各标记的斜率剖面误差。
+
 \begin{figure}[!ht]
   \centering
   \includegraphics[width=\columnwidth]{../assets/figures/human-slopes-zh.pdf}
@@ -265,7 +279,7 @@ M1（\emph{个人历史}）仅基于 P 不分收信人的全部既往发送计�
 \begin{figure}[!ht]
   \centering
   \includegraphics[width=\columnwidth]{../assets/figures/slope-profile-zh.pdf}
-  \caption{七个标记的预测趋同斜率的有符号误差（预测 $\beta$ 减观测 $\beta$），写给其他伙伴的消息，按预测均值轨迹计算。菱形：整局留出；圆点：留未来。箭头从个人预测器（空心符号）指向个人 + A（实心符号）；平均值对各标记等权。}
+  \caption{七个标记的预测趋同斜率的有符号误差（预测 $\beta$ 减观测 $\beta$），写给其他伙伴的消息，按预测均值轨迹计算。菱形：整局留出；圆点：留未来。箭头从个人预测器（空心符号）指向个人 + A（实心符号）；平均值对各标记\mbox{等权。}}
   \label{fig:profile}
 \end{figure}
 

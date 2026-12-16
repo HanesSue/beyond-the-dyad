@@ -12,7 +12,16 @@
 \usepackage{amsmath}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{etoolbox}
+\usepackage{needspace}
 \usepackage{hyperref}
+
+% Keep headings off column bottoms and discourage single-line widows and
+% orphans; infinite penalties leave columns short under \flushbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\preto\section{\Needspace{5\baselineskip}}
+\preto\subsection{\Needspace{4\baselineskip}}
 
 \hypersetup{
   pdftitle={Cross-Partner Linguistic Convergence Reflects Personal History
@@ -60,6 +69,7 @@ Distinguishing interpersonal learning from personal continuity and shared norms 
 
 Multiparty conversation provides a natural laboratory for pulling these accounts apart. In \emph{Diplomacy}, players conduct interleaved private negotiations with several partners at once, so a focal player receives messages from multiple correspondents between consecutive sends. This structure lets us pursue a sequence of targeted questions. First, do cross-partner convergence slopes track a player changing alongside a partner over time, or merely stable differences between players? Second, can a mechanism generate those slopes without reading any partner's messages? Third, when competing cognitive models are pitted against one another on next-message prediction, what information actually forecasts a player's style? Finally, once a player's own history is held constant, does a specific correspondent still contribute anything beyond the group norm?
 
+\Needspace{7\baselineskip}
 \section{Methods and Models}
 
 \subsection{Corpus and Observation Windows}
@@ -126,11 +136,12 @@ Finally, to pit partner uptake directly against population shrinkage, we isolate
 \end{equation}
 which is positive precisely when A points toward the residual left by personal history. Losses are reported as game-balanced Brier scores averaged across the seven markers (Brier7), with paired differences in units of $10^{-4}$ (positive values favoring the second predictor) and 95\% bootstrap intervals from 5,000 game resamples.
 
+\Needspace{7\baselineskip}
 \section{Results}
 
 \subsection{Between- and Within-Player Convergence}
 
-We begin with the most basic question: does cross-partner convergence appear in \emph{Diplomacy}, and if so, does it reflect players tracking their primary correspondent over time? For messages to recipients other than A, 14 of the 20 Forms20 slopes were positive in held-out games and 16 in held-out future (Figure~\ref{fig:markers}). Written laughter showed the largest slope among the seven binary markers ($\beta=0.312$ [0.187, 0.503], one-sided $p=.0062$), though after 20-feature Holm correction \citep{Holm1979} no feature reached .05 ($p=.124$ for laughter).
+We begin with the most basic question: does cross-partner convergence appear in \emph{Diplomacy}, and if so, does it reflect players tracking their primary correspondent over time? For messages to recipients other than A, 14 of the 20 Forms20 slopes were positive in held-out games and 16 in held-out future (Figure~\ref{fig:markers}). Written laughter showed the largest slope among the seven binary markers ($\beta=0.312$ [0.187, 0.503], one-sided $p=.0062$), though after 20-feature Holm correction \citep{Holm1979} no feature reached .05 ($p=.124$ for~\mbox{laughter}).
 
 Decomposing these pooled slopes via Eq.~\ref{eq:parts} immediately clarifies where they come from (Figure~\ref{fig:within}a). Across the seven markers, only 1.3\na 4.7\% of the variance in the source gap $X$ lay within players, leaving every pooled slope within 0.02 of its between-player component. For written laughter, between-player differences contributed 0.318 to the pooled slope while within-player variation contributed $-0.006$; among the 30 players in 10 games who experienced any within-player shift in the laughter gap, the within-player slope was actually negative ($-0.147$ [$-0.238$, 0.050]). Emoji followed the same reversal (pooled 0.186, within $-0.317$ [$-0.695$, 0.009]), and five of the seven within-player slopes were negative. Only the single final period had a reliably positive within-player slope (0.331 [0.064, 0.611] across 58 players), yet because $w_\mathrm{W}=0.013$, it contributed just 0.004 to a near-zero pooled slope of 0.015. The pooled slopes therefore reflect contrasts between players rather than players following a correspondent over time.
 
@@ -229,6 +240,8 @@ We used OpenAI ChatGPT, OpenAI Codex and Anthropic Claude Code with the Claude O
 \setcounter{figure}{0}
 
 \section{Appendix: Supplementary Figures}
+
+Figures~\ref{fig:markers}--\ref{fig:profile} report the full 20-feature convergence slopes, within-player and conflict-subset decompositions, model and signal recovery checks, and marker-level slope-profile errors.
 
 \begin{figure}[!ht]
   \centering
