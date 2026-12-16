@@ -1,0 +1,468 @@
+\documentclass[final]{beamer}
+\usepackage[orientation=landscape,size=custom,width=91.44,height=60.96,
+  scale=0.85]{beamerposter}
+
+\usepackage[T1]{fontenc}
+\usepackage{libertine}
+\usepackage[libertine]{newtxmath}
+\usepackage{array}
+\usepackage{qrcode}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+
+\usefonttheme{professionalfonts}
+\graphicspath{{../assets/figures/}{../assets/logos/}}
+
+% NYU Violet (PMS 2597); ink and the role colors follow scripts/_plotting.py
+\definecolor{nyu}{HTML}{57068C}
+\definecolor{ink}{HTML}{191919}
+\definecolor{muted}{HTML}{666666}
+\definecolor{source}{HTML}{257DE0}
+\definecolor{recipient}{HTML}{F47230}
+\definecolor{population}{HTML}{9A9A9A}
+
+\setbeamersize{text margin left=1.8cm,text margin right=1.8cm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=nyu}
+\setbeamercolor{alerted text}{fg=nyu}
+\setbeamercolor{block title}{fg=white,bg=nyu}
+\setbeamerfont{block title}{size=\large,series=\bfseries}
+
+% The title is a separate rounded rectangle so its lower corners stay
+% visible above the white body. Keep the number and title aligned on
+% every panel, including the two-digit numbers and the longest titles.
+\newsavebox{\paneltext}
+\newsavebox{\conclusion}
+\newlength{\titlewidth}
+\newenvironment{panel}[2]{%
+  \par\nointerlineskip
+  \begingroup
+  \usebeamerfont{block title}%
+  \setlength{\titlewidth}{\dimexpr\linewidth-1.94cm\relax}%
+  \sbox{\paneltext}{\color{white}#2}%
+  \noindent\makebox[\linewidth][c]{%
+    \begin{tikzpicture}[inner sep=0pt,outer sep=0pt,text=white]
+      \fill[nyu,rounded corners=3.4mm] (-0.14cm,0)
+        rectangle (\dimexpr\linewidth+0.14cm\relax,1.16cm);
+      \node at (0.55cm,0.58cm) {\strut #1};
+      \node[anchor=west] at (1.42cm,0.58cm)
+        {\strut\ifdim\wd\paneltext>\titlewidth
+          \resizebox{\titlewidth}{!}{\usebox{\paneltext}}%
+        \else\usebox{\paneltext}\fi};
+    \end{tikzpicture}}\par
+  \endgroup
+  \nointerlineskip\vskip0.31cm\raggedright
+}{\par}
+
+\newcommand{\A}{\textcolor{source}{\textbf{A}}}
+\newcommand{\B}{\textcolor{recipient}{\textbf{B}}}
+% Numbered account markers, shared by the question and the conclusion
+\newcommand{\account}[2]{\tikz[baseline=(n.base)]\node[circle,fill=#1,
+  text=white,inner sep=0pt,minimum size=1.25em,font=\bfseries\small](n)
+  {#2};}
+% Every column has the same fixed height, so that all columns end level;
+% the space between blocks stretches
+\newlength{\stackheight}
+\setlength{\stackheight}{49.05cm}
+\newenvironment{stack}{\begin{minipage}[t][\stackheight][t]{\linewidth}}
+  {\end{minipage}}
+\newcommand{\gap}{\vskip0.43cm plus 1fill}
+% Theme label above each column
+\newcommand{\theme}[1]{\nointerlineskip{\usebeamercolor[fg]{structure}\bfseries
+  \MakeUppercase{#1}\par}\vskip0.45cm}
+% Data and scatter plot from scripts/poster_story.py (Diplomacy, game 4).
+\input{../assets/figures/poster-story-data.tex}
+\definecolor{deepblue}{HTML}{12599F}
+\definecolor{gold}{HTML}{FFCC36}
+\definecolor{tear}{HTML}{2496DB}
+\definecolor{mouth}{HTML}{512D28}
+\definecolor{berry}{HTML}{F65C65}
+
+% A vector rendering of U+1F602 for both the transcripts and the coding key.
+\newcommand{\joy}{%
+  \tikz[sharp corners,baseline=-0.33em,x=0.58em,y=0.58em,line cap=round]{
+    \fill[gold!80!orange] (0,-0.05) circle (0.99);
+    \fill[gold] (0,0.04) ellipse (0.96 and 0.92);
+    \fill[mouth] (-0.68,0.00) .. controls (-0.43,-1.14) and
+      (0.43,-1.14) .. (0.68,0.00) .. controls (0.27,-0.11) and
+      (-0.27,-0.11) .. cycle;
+    \fill[white] (-0.59,-0.06) .. controls (-0.28,-0.14) and
+      (0.28,-0.14) .. (0.59,-0.06) -- (0.47,-0.29)
+      .. controls (0.16,-0.36) and (-0.16,-0.36) .. (-0.47,-0.29) -- cycle;
+    \fill[berry] (-0.32,-0.63) .. controls (-0.14,-0.46) and
+      (0.14,-0.46) .. (0.32,-0.63) .. controls (0.12,-0.85) and
+      (-0.12,-0.85) .. cycle;
+    \foreach \side in {-1,1}{
+      \begin{scope}[xscale=\side]
+        \draw[mouth,line width=0.067em] (0.21,0.58)
+          .. controls (0.34,0.72) and (0.52,0.70) .. (0.63,0.56);
+        \draw[mouth,line width=0.095em] (0.16,0.16)
+          .. controls (0.34,0.41) and (0.51,0.39) .. (0.71,0.14);
+        \fill[tear] (0.68,0.20) .. controls (0.62,-0.05) and
+          (0.75,-0.65) .. (1.05,-0.50) .. controls (1.34,-0.33) and
+          (0.93,0.05) .. cycle;
+        \draw[white,line width=0.034em] (1.04,-0.34) -- (0.95,-0.17);
+      \end{scope}
+    }
+  }}
+
+% Each swatch encodes one signed component, with a shared scale across rows.
+\newcommand{\vectorrow}[3]{%
+  \node[anchor=west,font=\small\bfseries] at (0,#1) {#2};
+  \foreach \coordinatevalue [count=\k from 0] in #3 {
+    \pgfmathsetmacro{\tone}{abs(\coordinatevalue)*900}
+    \ifdim\coordinatevalue pt>0pt \def\hue{source}\else\def\hue{nyu}\fi
+    \fill[\hue!\tone!white] ({4.7+0.48*\k},#1-0.29)
+      rectangle ++(0.455,0.58);
+  }}
+\title{How Much Does Linguistic Convergence Reveal About Interpersonal Learning?}
+\author{Eric Wu, Hao Su, Luis Zhang}
+
+\setbeamertemplate{headline}{%
+  \begin{tikzpicture}
+    \fill[nyu] (0,0) rectangle (\paperwidth,9cm);
+    \node[anchor=west,inner sep=0] at (1.8cm,4.6cm)
+      {\includegraphics[height=2cm]{nyu-long-white}};
+    \node[anchor=west,inner sep=0,text width=58cm,align=flush left,
+      text=white] at (16.2cm,4.6cm) {%
+      {\Huge\bfseries How Much Does Linguistic Convergence\\
+        Reveal About Interpersonal Learning?\par}
+      \vskip0.5cm
+      {\Large\color{nyu!25!white}Evidence from Multiparty Conversation in
+        \emph{Diplomacy}\par}
+      \vskip0.5cm
+      {\large Eric Wu\qquad Hao Su\qquad Luis Zhang\qquad
+        \color{nyu!25!white}Computational Cognitive Modeling\enspace
+        |\enspace December 2026\par}};
+    \node[anchor=east,fill=white,rounded corners=3mm,inner sep=3mm]
+      (qr) at ([xshift=-1.8cm]\paperwidth,5.1cm)
+      {\qrcode[height=5cm]{https://github.com/HanesSue/beyond-the-dyad}};
+    \node[below=2mm of qr,text=nyu!25!white,font=\footnotesize]
+      {Paper, code and figures};
+  \end{tikzpicture}}
+
+\begin{document}
+
+\begin{frame}[t]
+\vskip0.05cm
+\begin{columns}[T,totalwidth=\textwidth]
+
+% ------------------------------------------------------------------
+\begin{column}{16.5cm}
+\begin{stack}
+\theme{I\enspace Study design}
+
+\begin{panel}{1}{Four accounts of convergence}
+  % Vector artwork from figure1-aligned.svg, excluding its own title bar.
+  \centering
+  \vskip-0.31cm
+  \makebox[\linewidth][c]{%
+    \includegraphics[width=\dimexpr\linewidth+0.28cm\relax]{figure1-aligned-body}}
+\end{panel}
+
+\gap
+\begin{panel}{2}{Style measures in \emph{Diplomacy}}
+  {\small 12 games, 17,289 messages, 67 eligible player--game pairs.\par}
+  \vskip0.34cm
+  \begin{tikzpicture}
+    \node[fill=nyu!6,rounded corners=2.7mm,inner sep=3mm,
+      text width=\dimexpr\linewidth-0.65cm\relax,align=flush left]
+      {{\small\bfseries\color{nyu}Game 4\enspace\textbullet\enspace
+        France (P) to Russia (\B)\hfill\#\ReplyID}\\[1mm]
+       \ReplyText};
+  \end{tikzpicture}
+  \par\vskip0.32cm
+  \textbf{Forms20} tracks 10 function-word rates, 3 writing
+  choices and 7 markers. Two appear in \#\ReplyID.
+  \par\vskip0.28cm
+  \centering
+  \begin{tikzpicture}
+    \foreach \bit [count=\i from 0] in \MarkerBits {
+      \ifnum\bit=1
+        \def\inkcolor{nyu}
+        \filldraw[fill=nyu!10,draw=nyu,line width=1.6pt]
+          ({2.34*\i},0) circle (0.69);
+      \else
+        \def\inkcolor{muted}
+        \draw[black!15,line width=1pt] ({2.34*\i},0) circle (0.69);
+      \fi
+      \node[text=\inkcolor,font=\large\bfseries] at ({2.34*\i},0)
+        {\ifcase\i lol\or\joy{}\or?\or!\or!?\or\dots\or.\fi};
+      \node[text=\inkcolor,font=\footnotesize] at ({2.34*\i},-1.04)
+        {\ifcase\i Laughter\or Emoji\or Question\or Exclam.\or Mixed\or
+         Ellipsis\or Period\fi};
+    }
+  \end{tikzpicture}
+  \par\vskip0.25cm
+  \raggedright
+  With names masked, each \textbf{style encoder} produces
+  a 768-dimensional unit vector per message.
+  \par\vskip0.25cm
+  \centering
+  \begin{tikzpicture}
+    \vectorrow{0.82}{CISR}{\CisrValues}
+    \vectorrow{0}{StyleDistance}{\StyleValues}
+    \node[anchor=west,font=\footnotesize,text=muted] at (0,-0.83)
+      {First 24 values for \#\ReplyID};
+    \node[anchor=east,font=\footnotesize] at (16.25,-0.83)
+      {\textcolor{nyu}{\textbf{negative}}\quad
+       \textcolor{deepblue}{\textbf{positive}}};
+  \end{tikzpicture}
+\end{panel}
+
+\gap
+\begin{panel}{3}{The convergence slope}
+  England (\A) sent France the most warm-up messages
+  (\WarmSource{} of \WarmTotal). France used no laughter in its next
+  20 sends (R). Of 10 sends in block~\BlockNumber, five went to players
+  other than England. Only \#\ReplyID{} contained laughter.
+  \par\vskip0.32cm
+  \centering
+  \begin{tikzpicture}[
+      rate/.style={rounded corners=2.5mm,inner sep=2.6mm,
+        text width=7.42cm,align=flush center,font=\small}]
+    \node[rate,fill=source!9] at (0,0)
+      {\textbf{Source gap $X$}\\[-0.2mm]
+        {\footnotesize A to P before block vs.\ even R}\\
+        $\SourceRate-\EvenRate=\SourceGap$};
+    \node[rate,fill=recipient!13] at (8.26,0)
+      {\textbf{Change $Y$}\\[-0.2mm]
+        {\footnotesize P to others in block vs.\ odd R}\\
+        $\TargetRate-\OddRate=\TargetChange$};
+  \end{tikzpicture}
+  \par\vskip0.25cm
+  \includegraphics[width=\linewidth]{poster-story-slope}
+  \par\vskip0.12cm
+  {\small Across \BlockCount{} blocks\qquad $Y=\alpha+\beta X+\varepsilon$\hfill (1)\par}
+\end{panel}
+
+\end{stack}
+\end{column}
+
+% ------------------------------------------------------------------
+\begin{column}{16.5cm}
+\begin{stack}
+\theme{II\enspace Human behavior}
+
+\begin{panel}{4}{Selected cases of convergence}
+  For each marker, we selected the player whose gap with \A{}
+  narrowed most. Does this pattern hold across the full sample?
+  \vskip0.4cm
+  \centering
+  \includegraphics[width=\linewidth]{poster-examples}
+\end{panel}
+
+\gap
+\begin{panel}{5}{Pooling can hide or amplify a pattern}
+  From pooled to within-player slopes, laughter shifts from .312 to
+  $-.147$ (interval includes zero). Final periods go from .015 to .331.
+  Only 1.3\textendash4.7\% of gap variance lies within players.
+  \vskip0.4cm
+  \centering
+  \includegraphics[width=\linewidth]{slides-within}
+\end{panel}
+
+\end{stack}
+\end{column}
+
+% ------------------------------------------------------------------
+\begin{column}{16.5cm}
+\begin{stack}
+\theme{III\enspace Model replay}
+
+\begin{panel}{6}{Three rules among 13 models}
+  M1 tracks P's past sends. M9 shifts an early estimate toward the
+  population mean $\mu$ and holds it fixed. M11 learns from all incoming
+  messages and uses one state for all recipients.
+  \vskip0.5cm
+  \centering
+  \begin{tikzpicture}[
+      band/.style={rounded corners=4mm,minimum width=14.2cm,
+        anchor=south west,inner sep=0},
+      layer/.style={anchor=north west,font=\small\bfseries\scshape},
+      state/.style={circle,minimum size=1.5cm,text=white,
+        font=\large\bfseries,inner sep=0},
+      note/.style={text=muted,font=\footnotesize,align=flush center},
+      msg/.style={rounded corners=1.5mm,fill=white,draw=source,
+        line width=0.5mm,font=\footnotesize,inner sep=1.5mm},
+      sends/.style={minimum width=0.42cm,minimum height=0.8cm,inner sep=0},
+      feed/.style={-{Stealth[length=5mm,width=4.5mm]}},
+      box/.style={rounded corners=3mm,align=flush center,inner sep=3mm,
+        font=\small}]
+    % Bands
+    \node[band,fill=population!16,minimum height=3cm] at (0,20.4cm) {};
+    \node[band,fill=source!9,minimum height=8.6cm] at (0,11.2cm) {};
+    \node[band,fill=nyu!9,minimum height=5.6cm] at (0,5cm) {};
+    \node[layer,text=population!70!black] at (0.35cm,23.2cm)
+      {Population};
+    \node[layer,text=source] at (0.35cm,19.6cm) {Partners};
+    \node[layer,text=nyu] at (0.35cm,10.4cm) {Speaker P};
+    % Population layer
+    \node[state,fill=population] (mu) at (7.1cm,21.7cm) {$\mu$};
+    \node[note,anchor=east] at (6.1cm,21.7cm)
+      {typical usage\\(training mean)};
+    % Partner layer: a shared expectation and one state per partner
+    \node[state,fill=source!55] (g) at (7.1cm,17.9cm) {$g$};
+    \node[note,anchor=west] at (8.1cm,17.9cm)
+      {shared expectation (M5)};
+    \node[state,fill=source!45] (tc) at (2.2cm,14.9cm) {$h_{C}$};
+    \node[state,fill=recipient] (tb) at (7.1cm,14.9cm) {$h_{B}$};
+    \node[state,fill=source] (ta) at (11cm,14.9cm) {$h_{\!A}$};
+    \foreach \t in {tc,tb,ta} \draw[source!60,line width=0.6mm] (g) -- (\t);
+    \node[msg] (xc) at (2.2cm,12.3cm) {C $\to$ P};
+    \node[msg,draw=recipient] (xb) at (7.1cm,12.3cm) {B $\to$ P};
+    \node[msg] (xa) at (11cm,12.3cm) {A $\to$ P};
+    \foreach \x/\t in {xc/tc,xb/tb,xa/ta}
+      \draw[feed,source,line width=0.6mm] (\x) -- node[right,
+        font=\footnotesize] {$\alpha$} (\t);
+    \draw[feed,source,line width=0.6mm,dashed]
+      (xa.west) to[out=180,in=-60] node[pos=0.45,below,
+        font=\footnotesize] {$\alpha q$} (tb.south east);
+    % Speaker layer: P's own sends
+    \foreach \k in {0,...,19}
+      \node[sends,fill=nyu!\fpeval{\k<5 ? 40 : 85}] at
+        ({(4.6+\k*0.48)*1cm},9.4cm) {};
+    \node[state,fill=nyu!50] (b) at (2cm,6.9cm) {$b$};
+    \node[state,fill=nyu] (h) at (9cm,6.9cm) {$h$};
+    \draw[feed,nyu!50,line width=0.6mm] (5.1cm,8.95cm) -- (b.north east);
+    \draw[feed,nyu,line width=0.6mm] (9cm,8.95cm) -- (h);
+    \node[note,anchor=west] at (2.9cm,6.9cm)
+      {baseline from the\\first 20 sends};
+    \node[note,anchor=west] at (9.9cm,6.9cm)
+      {$h \leftarrow h + \frac{x-h}{n+6}$\\after every send};
+    % Forecast and observation
+    \node[box,anchor=west,draw=nyu,line width=0.8mm,fill=white,
+      text width=15cm] (f) at (0,2.2cm)
+      {\textbf{Forecast} for P $\to$ \B:\enspace
+      $p = h + \lambda\,(\mathit{input} - h)$};
+    \node[box,anchor=west,fill=recipient!15,text width=15cm]
+      (y) at (0,0)
+      {P's next message to \B: Bernoulli, beta or Gaussian};
+    \draw[feed,ink,line width=0.8mm] (f) -- (y);
+    \draw[feed,nyu,line width=2mm] (h.south) -- (h.south |- f.north);
+    \node[anchor=west,text=nyu,font=\footnotesize\bfseries]
+      at (9.4cm,4.1cm) {M1: best in 18 of 18};
+    \draw[feed,population!80!black,line width=1.2mm]
+      (mu.east) -| ([xshift=-0.4cm]f.north east);
+    \node[anchor=south,font=\footnotesize,text=population!70!black]
+      at (11.5cm,21.8cm) {$s = 0.65$,\ $\lambda_\mu = 0.10$};
+    \draw[feed,source,line width=1mm,dashed]
+      (ta.east) -| ([xshift=-1cm]f.north east);
+    \node[anchor=south west,font=\footnotesize,text=source]
+      at (11.9cm,15cm) {$\lambda_A{=}0.05$};
+  \end{tikzpicture}
+\end{panel}
+
+\gap
+\begin{panel}{7}{A positive slope without partner input}
+  Forecasts track P's actual sends. In replay, simulated messages
+  replace those sends. M9 reads no incoming messages yet produces a
+  laughter slope of .371 (observed .312). Both M9 and M11 give nearly
+  identical slopes for laughter and final periods. In the data, those
+  slopes differ by .297.
+  \vskip0.4cm
+  \centering
+  \includegraphics[width=\linewidth]{replay-slopes}
+\end{panel}
+
+\end{stack}
+\end{column}
+
+% ------------------------------------------------------------------
+\begin{column}{34.3cm}
+\begin{stack}
+\begin{minipage}[t]{16.5cm}
+\theme{IV\enspace Predictive value}
+
+\begin{panel}{8}{The value of personal history}
+  Updating P's history at each block reduced mean Brier loss across
+  seven markers by 4.9\% versus freezing it after R. All 12 games
+  improved. When both windows followed R, the advantage of the most
+  recent 20 sends was uncertain.
+  \vskip0.4cm
+  \centering
+  \includegraphics[width=\linewidth]{slides-history}
+\end{panel}
+
+\gap
+\begin{panel}{9}{The added value of A}
+  Adding \A{} to P's history improved forecasts of future messages to
+  \B. Across both tests, \A{} had no consistent advantage over the
+  population mean $\mu$ or a matched correspondent C.
+  \vskip0.4cm
+  \centering
+  \includegraphics[width=\linewidth]{slides-source}
+\end{panel}
+
+\end{minipage}\hfill
+\begin{minipage}[t]{16.5cm}
+\theme{V\enspace Source identity}
+
+\begin{panel}{10}{Better overall fit, weaker marker profile}
+  Adding \A{} raised all seven predicted slopes. In held-out games,
+  overall error (RMSE) fell from .0750 to .0548. After centering
+  each profile on its mean, error rose from .0356 to .0419.
+  \vskip0.4cm
+  \centering
+  \includegraphics[width=\linewidth]{slope-profile}
+\end{panel}
+
+\gap
+\begin{panel}{11}{When A and the population disagree}
+  \A{} and $\mu$ pointed in opposite directions on 19,055
+  message\textendash marker pairs. \A{} won 2 of 12 games, or 5 with
+  equal steps. Both intervals for the mean loss difference included
+  zero.
+  \vskip0.4cm
+  \centering
+  \includegraphics[width=\linewidth]{slides-opposition}
+\end{panel}
+
+\end{minipage}
+
+\vfill
+\begin{lrbox}{\conclusion}%
+  \begin{minipage}{\dimexpr\linewidth-1.2cm\relax}
+  \color{white}
+  \renewcommand{\A}{\textcolor{source!35!white}{\textbf{A}}}
+  \renewcommand{\B}{\textcolor{recipient!45!white}{\textbf{B}}}
+  {\LARGE\bfseries\raggedright Convergence alone cannot identify who learned\\
+  from whom. Personal history improved forecasts.\\
+  A had no consistent edge over the population mean.\par}
+  \vskip0.7cm
+  \begin{tabular}{@{}l@{\enspace}>{\raggedright\arraybackslash}p{14cm}
+      @{\qquad}l@{\enspace}>{\raggedright\arraybackslash}p{14cm}@{}}
+    \account{source}{1} & Learning from \A{} may already be reflected
+      in P's prior messages. &
+    \account{recipient}{2} & Extra weight on \B's own messages was zero
+      in 11 of 12 folds. \\[5mm]
+    \account{nyu!45!white}{3} & P's history tracked changes that the
+      model struggled to generate in replay. &
+    \account{population}{4} & Population shrinkage produced a positive
+      laughter slope without partner input.
+  \end{tabular}
+  \end{minipage}
+\end{lrbox}%
+\noindent\makebox[\linewidth][c]{%
+  \begin{tikzpicture}
+    \node[fill=nyu,rounded corners=7mm,inner xsep=0.74cm,
+      inner ysep=0.7cm,outer sep=0pt,text=white] {\usebox{\conclusion}};
+  \end{tikzpicture}}\par
+
+\vfill
+{\scriptsize\color{muted}
+Bell 1984, \emph{Lang.\ Soc.} \textbullet{} Pickering \& Garrod 2004,
+\emph{BBS} \textbullet{} Hawkins et al.\ 2023, \emph{Psychol.\ Rev.}
+\textbullet{} Peskov et al.\ 2020, \emph{ACL} (corpus, CC BY 4.0)
+\textbullet{} Cohen Priva \& Sanker 2019, \emph{Lab.\ Phonol.}
+\textbullet{} Curran \& Bauer 2011, \emph{Annu.\ Rev.\ Psychol.}
+\textbullet{} Wegmann et al.\ 2022, \emph{RepL4NLP} \textbullet{} Patel et
+al.\ 2025, \emph{NAACL}\par}
+\end{stack}
+
+\end{column}
+\end{columns}
+\end{frame}
+
+\end{document}

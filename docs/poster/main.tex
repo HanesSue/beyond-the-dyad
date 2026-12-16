@@ -38,6 +38,16 @@
 \newcommand{\account}[2]{\tikz[baseline=(n.base)]\node[circle,fill=#1,
   text=white,inner sep=0pt,minimum size=1.25em,font=\bfseries\small](n)
   {#2};}
+% Every column has the same fixed height, so that all columns end level;
+% the space between blocks stretches
+\newlength{\stackheight}
+\setlength{\stackheight}{48.7cm}
+\newenvironment{stack}{\begin{minipage}[t][\stackheight][t]{\linewidth}}
+  {\end{minipage}}
+\newcommand{\gap}{\vskip0.8cm plus 1fill}
+% Theme label above each column
+\newcommand{\theme}[1]{\nointerlineskip{\usebeamercolor[fg]{structure}\bfseries
+  \MakeUppercase{#1}\par}\vskip0.45cm}
 % Style forms and content words in the measurement example
 \newcommand{\form}[1]{\textcolor{nyu}{\textbf{#1}}}
 \newcommand{\content}[1]{\textcolor{population}{#1}}
@@ -74,144 +84,88 @@
 
 % ------------------------------------------------------------------
 \begin{column}{16.5cm}
+\begin{stack}
+\theme{I\enspace Study design}
 
 \begin{block}{1\quad Four accounts of convergence}
-  In \emph{Diplomacy}, P writes to several partners at once. When P's
-  messages to \B{} move toward the style of the primary correspondent
-  \A, four mechanisms can produce the pattern.
-  \vskip0.5cm
+  In game 4, France (P) wrote 174 messages without laughter while its
+  primary correspondent England (\A) wrote ``lmao'' and ``Lol''; its
+  175th, to Russia (\B), says ``Haha''. Four accounts fit:
+  \account{source}{1}~learning from \A, \account{recipient}{2}~audience
+  design, \account{nyu}{3}~personal history,
+  \account{population}{4}~population norm.
+  \vskip0.4cm
   \centering
-  \begin{tikzpicture}[
-      role/.style={circle,minimum size=2.2cm,text=white,
-        font=\LARGE\bfseries},
-      bubble/.style={rounded corners=3mm,inner sep=2.5mm},
-      flow/.style={-{Stealth[length=5mm,width=4.5mm]},line width=1.6mm},
-      link/.style={-{Stealth[length=4.5mm]},line width=0.9mm},
-      lab/.style={font=\small}]
-    \node[role,fill=source] (a) at (1.3cm,3.4cm) {A};
-    \node[role,fill=nyu] (p) at (8cm,3.4cm) {P};
-    \node[role,fill=recipient] (b) at (14.7cm,3.4cm) {B};
-    \draw[flow,source] (a) -- (p);
-    \draw[flow,recipient] (p) -- (b);
-    \node[bubble,fill=source!12] (ma) at (3.9cm,5.1cm) {lol :)};
-    \node[bubble,fill=recipient!14] (mb) at (12.1cm,5.1cm) {haha :)};
-    \node[below=2mm of a,text=muted,align=flush center,font=\footnotesize]
-      {primary\\correspondent};
-    \node[below=2mm of b,text=muted,align=flush center,font=\footnotesize]
-      {any other\\recipient};
-    % (1) learning from A: A's style carried over to B
-    \draw[link,source,dashed]
-      (ma.north) .. controls (4.4cm,10cm) and (11.6cm,10cm) .. (mb.north);
-    \node[lab,text=source] at (8cm,9.5cm)
-      {\account{source}{1}\ learning from A};
-    % (2) audience design: P adapts to B
-    \draw[link,recipient,dashed]
-      ([yshift=-0.75cm]b.west) to[bend left=12] ([yshift=-0.75cm]p.east);
-    \node[lab,text=recipient,anchor=north] at (10.4cm,1.75cm)
-      {\account{recipient}{2}\ audience design};
-    % (3) personal history: P's own messages shape the next one
-    \draw[link,nyu] (p.north west) .. controls (6.4cm,6.6cm)
-      and (9.6cm,6.6cm) .. (p.north east);
-    \node[lab,text=nyu] at (8cm,6.6cm)
-      {\account{nyu}{3}\ personal history};
-    % (4) population norm: typical usage of all players
-    \node[ellipse,fill=population!22,inner sep=1mm,lab,
-      text=population!60!black] (mu) at (4.6cm,-0.3cm)
-      {\account{population}{4}\ population norm $\mu$};
-    \draw[link,population!80!black] (mu.north east) -- (p.south west);
-  \end{tikzpicture}
+  \includegraphics[width=\linewidth]{poster-episode}
 \end{block}
 
-\vskip0.8cm
+\gap
 \begin{block}{2\quad Two style measures}
-  17,289 private messages from 12 seven-player games, 67 players. Each
-  message is measured twice.
+  17,289 private messages from 12 seven-player games, 67 players.
+  Forms20 scores 20 visible forms; CISR and StyleDistance embed each
+  message, names masked, as a 768-number unit vector.
   \vskip0.5cm
   \centering
   \begin{tikzpicture}[
       box/.style={rounded corners=3mm,inner sep=3mm,align=flush left},
-      pipe/.style={-{Stealth[length=4.5mm]},line width=0.8mm,muted},
       cell/.style={minimum width=0.36cm,minimum height=0.8cm,inner sep=0,
         draw=nyu!35,line width=0.4mm},
       vec/.style={minimum width=0.36cm,minimum height=0.8cm,inner sep=0,
         fill=source!25,draw=source!60,line width=0.4mm},
-      token/.style={rounded corners=1mm,draw=source,line width=0.4mm,
-        fill=white,font=\footnotesize,inner sep=1.2mm,
-        minimum height=0.8cm},
       group/.style={text=muted,font=\scriptsize,anchor=north}]
     \node[box,fill=nyu!6,text width=15.2cm] (msg) at (8cm,0)
       {\textcolor{muted}{\footnotesize Message from P to \B{} (invented
       example)}\\[1mm]
-      \form{lol} ok fine\form{...} \form{I’ll} move \form{my}
+      \form{lol} ok fine\form{...} \form{I'll} move \form{my}
       \content{army} \form{to} \content{Burgundy} if \form{you} support
       \form{me} \form{from} \content{Munich} \form{:D} deal\form{?}};
-    % Forms20: counts of visible forms
-    \node[box,fill=nyu!6,text width=7cm,anchor=north west,font=\small]
-      (forms) at ([yshift=-0.8cm]msg.south west)
-      {\textbf{Forms20}: 20 visible forms, as rates of function words and
-      choices and as binary markers};
+    % Forms20: the 20 values of this message
+    \node[anchor=north west,font=\small] (forms) at
+      ([yshift=-0.5cm]msg.south west) {\textbf{Forms20}: 20 values};
     \foreach \v [count=\k from 0] in {0.176,0,0.059,0,0,0.118,0,0.059,0,0,
         0.5,0,1,1,1,1,0,1,0,0} {
       \pgfmathsetmacro{\tone}{100*\v}
-      \pgfmathsetmacro{\gap}{\k<10 ? 0 : (\k<13 ? 0.3 : 0.6)}
+      \pgfmathsetmacro{\shift}{\k<10 ? 0 : (\k<13 ? 0.3 : 0.6)}
       \node[cell,fill=nyu!\tone!white] at
-        ([xshift={(0.4+\k*0.36+\gap)*1cm},yshift=-0.8cm]forms.south west)
+        ([xshift={(0.4+\k*0.36+\shift)*1cm},yshift=-0.6cm]forms.south west)
         {};
     }
-    \node[group] at ([xshift=2.02cm,yshift=-1.3cm]forms.south west)
+    \node[group] at ([xshift=2.02cm,yshift=-1.1cm]forms.south west)
       {function words};
-    \node[group] at ([xshift=4.66cm,yshift=-1.3cm]forms.south west)
+    \node[group] at ([xshift=4.66cm,yshift=-1.1cm]forms.south west)
       {choices};
-    \node[group] at ([xshift=6.82cm,yshift=-1.3cm]forms.south west)
+    \node[group] at ([xshift=6.76cm,yshift=-1.1cm]forms.south west)
       {markers};
-    % Style encoders: tokens, frozen transformer, mean pooling
-    \node[box,fill=source!8,text width=7cm,anchor=north east,font=\small]
-      (enc) at ([yshift=-0.8cm]msg.south east)
-      {\textbf{CISR, StyleDistance}: names replaced by \masked{unit} and
-      \masked{Place}};
-    \node[token,anchor=north west] (t0) at
-      ([xshift=0.1cm,yshift=-0.5cm]enc.south west) {lol};
-    \node[token,right=1mm of t0] (t1) {ok};
-    \node[token,right=1mm of t1] (t2) {fine};
-    \node[token,right=1mm of t2] (t3) {...};
-    \node[token,right=1mm of t3] (t4) {I};
-    \node[token,right=1mm of t4] (t5) {’ll};
-    \node[right=1mm of t5,font=\footnotesize] {\dots};
-    \node[box,fill=source!22,text width=7cm,align=flush center,
-      anchor=north,font=\small] (bert) at ([yshift=-2.1cm]enc.south)
-      {\textbf{RoBERTa-base}, weights frozen};
-    \foreach \k in {0,...,5}
-      \draw[pipe,source] (t\k) -- (t\k |- bert.north);
+    % Style encoders: names masked, one unit vector per message
+    \node[anchor=north east,font=\small,align=flush right] (enc) at
+      ([yshift=-0.5cm]msg.south east) {\textbf{Encoders}: names $\to$
+      \masked{unit}, \masked{Place}};
     \foreach \k in {0,...,11}
-      \node[vec] (v\k) at ([xshift={(0.2+\k*0.36)*1cm},yshift=-1.4cm]
-        bert.south west) {};
-    \node[anchor=west,font=\footnotesize] at ([xshift=1mm]v11.east)
-      {\dots\ 768, $\lVert v\rVert=1$};
-    \draw[pipe,source] (bert.south -| v5.north) -- node[right,
-      font=\scriptsize,text=ink] {mean over tokens} (v5.north);
-    % Both measures feed the models
-    \node[box,fill=nyu!12,text width=15.2cm,align=flush center,
-      anchor=north,font=\small] (out) at ([yshift=-0.9cm]v5.south -|
-      msg.south) {Style of each message: 20 values or a 768-number
-      vector, the input to the 13 models};
-    \draw[pipe] ([yshift=-1.9cm]forms.south) -- (forms.south |- out.north);
-    \draw[pipe] (v5.south) -- (v5.south |- out.north);
+      \node[vec] (v\k) at ([xshift={(-4.96+\k*0.36)*1cm},yshift=-0.6cm]
+        enc.south east) {};
+    \node[anchor=west,text=muted,font=\small] at (v11.east) {\dots};
+    \node[group,anchor=north east] at ([yshift=-1.1cm]enc.south east)
+      {768 numbers, $\lVert v\rVert=1$};
   \end{tikzpicture}
 \end{block}
 
-\vskip0.8cm
+\gap
 \begin{block}{3\quad The convergence slope}
-  \A{} is the most frequent sender to P in warm-up W. The slope $\beta$
-  regresses $Y$ on $X$ over 1,276 blocks per marker.
+  \A{} sends P the most messages in warm-up W (England: 9 of France's
+  23). Per block of 10 sends, $\beta$ regresses P's change $Y$ on the
+  source gap $X$.
   \vskip0.3cm
   \centering
-  \includegraphics[width=\linewidth]{poster-windows}
+  \includegraphics[width=\linewidth]{poster-slope}
 \end{block}
 
+\end{stack}
 \end{column}
 
 % ------------------------------------------------------------------
 \begin{column}{16.5cm}
+\begin{stack}
+\theme{II\enspace Human behavior}
 
 \begin{block}{4\quad Players converge toward \A}
   Per marker, the player whose messages to others closed most of the
@@ -222,7 +176,7 @@
   \includegraphics[width=\linewidth]{poster-examples}
 \end{block}
 
-\vskip0.8cm
+\gap
 \begin{block}{5\quad The slope lies between players}
   In $\beta = w_\mathrm{W}\beta_\mathrm{W} + (1-w_\mathrm{W})
   \beta_\mathrm{B}$, only $w_\mathrm{W} = $ 1.3\textendash4.7\% of the
@@ -234,24 +188,15 @@
   \includegraphics[width=\linewidth]{slides-within}
 \end{block}
 
+\end{stack}
 \end{column}
 
 % ------------------------------------------------------------------
 \begin{column}{16.5cm}
+\begin{stack}
+\theme{III\enspace Model replay}
 
-\begin{block}{6\quad Shrinkage generates the slope}
-  If \A{} writes at $\mu$ and P moves a fraction $s$ from baseline $b$
-  toward $\mu$, then $X = \mu - b$ and $Y = sX$. Static shrinkage (M9)
-  reads no partner and replays a laughter slope of 0.371; global uptake
-  (M11) replays 0.376. Both erase the 0.297 gap between laughter and
-  the final period.
-  \vskip0.4cm
-  \centering
-  \includegraphics[width=\linewidth]{replay-slopes}
-\end{block}
-
-\vskip0.8cm
-\begin{block}{7\quad Thirteen models, three layers}
+\begin{block}{6\quad Thirteen models, three layers}
   The models differ in which layer feeds the forecast: M1 uses $h$
   alone, M9 moves $b$ toward $\mu$ by $s$, and the models that read
   partners step toward each incoming message by $\alpha = $
@@ -313,36 +258,48 @@
     \node[note,anchor=west] at (9.9cm,6.9cm)
       {$h \leftarrow h + \frac{x-h}{n+6}$\\after every send};
     % Forecast and observation
-    \node[box,draw=nyu,line width=0.8mm,fill=white,text width=13.2cm]
-      (f) at (9.2cm,2.2cm)
+    \node[box,anchor=west,draw=nyu,line width=0.8mm,fill=white,
+      text width=15cm] (f) at (0,2.2cm)
       {\textbf{Forecast} for P $\to$ \B:\enspace
       $p = h + \lambda\,(\mathit{input} - h)$};
-    \node[box,fill=recipient!15,text width=13.2cm] (y) at (9.2cm,0)
+    \node[box,anchor=west,fill=recipient!15,text width=15cm]
+      (y) at (0,0)
       {P's next message to \B: Bernoulli, beta or Gaussian};
     \draw[feed,ink,line width=0.8mm] (f) -- (y);
     \draw[feed,nyu,line width=2mm] (h.south) -- (h.south |- f.north);
     \node[anchor=west,text=nyu,font=\footnotesize\bfseries]
       at (9.4cm,4.1cm) {M1: best in 18 of 18};
     \draw[feed,population!80!black,line width=1.2mm]
-      (mu.east) -| ([xshift=-0.7cm]f.north east);
+      (mu.east) -| ([xshift=-0.4cm]f.north east);
     \node[anchor=south,font=\footnotesize,text=population!70!black]
-      at (11.4cm,21.7cm) {$s = 0.65$,\ $\lambda_\mu = 0.10$};
+      at (11.5cm,21.8cm) {$s = 0.65$,\ $\lambda_\mu = 0.10$};
     \draw[feed,source,line width=1mm,dashed]
-      (ta.east) -| ([xshift=-1.7cm]f.north east);
+      (ta.east) -| ([xshift=-1cm]f.north east);
     \node[anchor=south west,font=\footnotesize,text=source]
-      at (11.8cm,14.95cm) {$\lambda_A{=}0.05$};
+      at (11.9cm,15cm) {$\lambda_A{=}0.05$};
   \end{tikzpicture}
 \end{block}
 
+\gap
+\begin{block}{7\quad Shrinkage generates the slope}
+  If \A{} writes at $\mu$ and P moves a fraction $s$ from baseline $b$
+  toward $\mu$, then $X = \mu - b$ and $Y = sX$. Static shrinkage (M9)
+  reads no partner and replays a laughter slope of 0.371; global uptake
+  (M11) replays 0.376. Both erase the 0.297 gap between laughter and
+  the final period.
+  \vskip0.4cm
+  \centering
+  \includegraphics[width=\linewidth]{replay-slopes}
+\end{block}
+
+\end{stack}
 \end{column}
 
 % ------------------------------------------------------------------
 \begin{column}{34.3cm}
-% Fixed height, so that the conclusion and the references end level
-% with the first column
-\begin{minipage}[t][47.6cm][t]{\linewidth}
-\begin{columns}[T,totalwidth=\linewidth]
-\begin{column}{16.5cm}
+\begin{stack}
+\begin{minipage}[t]{16.5cm}
+\theme{IV\enspace Predictive value}
 
 \begin{block}{8\quad Personal history predicts best}
   Personal history (M1) has the lowest sCRPS in all 18 comparisons.
@@ -354,7 +311,7 @@
   \includegraphics[width=\linewidth]{slides-history}
 \end{block}
 
-\vskip0.8cm
+\gap
 \begin{block}{9\quad \A{} adds no more than $\mu$}
   With $\lambda_A = 0.05$, adding \A's rate lowers Brier7 by
   0.41\unit{} (0.056\%); shrinking toward $\mu$ lowers it by 0.90\unit,
@@ -364,21 +321,11 @@
   \includegraphics[width=\linewidth]{slides-source}
 \end{block}
 
-\end{column}
-\begin{column}{16.5cm}
+\end{minipage}\hfill
+\begin{minipage}[t]{16.5cm}
+\theme{V\enspace Source identity}
 
-\begin{block}{10\quad The lower forecast wins}
-  On the 19,055 message\textendash marker pairs where \A{} and $\mu$
-  pull the forecast in opposite directions, \A{} leads in 2 of 12 games.
-  Split by direction, the lower forecast wins whichever source supplies
-  it.
-  \vskip0.4cm
-  \centering
-  \includegraphics[width=\linewidth]{slides-opposition}
-\end{block}
-
-\vskip0.8cm
-\begin{block}{11\quad \A{} lifts every slope alike}
+\begin{block}{10\quad \A{} lifts every slope alike}
   Personal history underestimates all seven marker slopes, and adding
   \A{} raises all seven: the slope error falls (RMSE 0.0750 $\to$
   0.0548) while the error in the marker profile grows (0.0356 $\to$
@@ -388,11 +335,23 @@
   \includegraphics[width=\linewidth]{slope-profile}
 \end{block}
 
-\end{column}
-\end{columns}
+\gap
+\begin{block}{11\quad The lower forecast wins}
+  On the 19,055 message\textendash marker pairs where \A{} and $\mu$
+  pull the forecast in opposite directions, \A{} leads in 2 of 12 games.
+  Split by direction, the lower forecast wins whichever source supplies
+  it.
+  \vskip0.4cm
+  \centering
+  \includegraphics[width=\linewidth]{slides-opposition}
+\end{block}
+
+\end{minipage}
 
 \vfill
-\begin{beamercolorbox}[rounded=true,wd=\linewidth,sep=0.8cm]{block title}
+\begin{beamercolorbox}[rounded=true,wd=\linewidth,sep=0.6cm]{block title}
+  \renewcommand{\A}{\textcolor{source!35!white}{\textbf{A}}}
+  \renewcommand{\B}{\textcolor{recipient!45!white}{\textbf{B}}}
   {\LARGE\bfseries\raggedright Players come to write like their primary
   correspondent because each keeps a personal style and moves toward
   the game's typical usage.\par}
@@ -403,8 +362,8 @@
       matched C; loses where it opposes $\mu$ &
     \account{recipient}{2} & Audience design: extra weight on \B's own
       messages fits to 0 in 11 of 12 folds \\[8mm]
-    \account{nyu!40}{3} & Personal history: best forecast; follows which
-      markers converge &
+    \account{nyu!45!white}{3} & Personal history: best forecast; follows
+      which markers converge &
     \account{population}{4} & Population norm: generates the slope
       without reading partners
   \end{tabular}
@@ -419,7 +378,7 @@ Bell 1984, \emph{Lang.\ Soc.} \textbullet{} Pickering \& Garrod 2004,
 \textbullet{} Curran \& Bauer 2011, \emph{Annu.\ Rev.\ Psychol.}
 \textbullet{} Wegmann et al.\ 2022, \emph{RepL4NLP} \textbullet{} Patel et
 al.\ 2025, \emph{NAACL}\par}
-\end{minipage}
+\end{stack}
 
 \end{column}
 \end{columns}
