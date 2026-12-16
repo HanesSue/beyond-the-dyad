@@ -17,6 +17,7 @@
 | [论文中文版](docs/paper/main.zh.tex) | 论文的中文译本，版式与英文版相同 |
 | [展示 slide](docs/slides/main.tex) | 与论文配套的英文展示，beamer，16:9，NYU 紫色版式 |
 | [Poster](docs/poster/main.tex) | 论文主线的英文 poster，beamerposter，36 × 24 英寸横版，NYU 紫色版式 |
+| [Poster 案例版](docs/poster/story.tex) | 英文，36 × 24 英寸横版。第一栏用四局私信对照四种语言标记，再用第 4 局消息 668 说明风格测量和趋同斜率 |
 | [课程提案](docs/proposal/proposal.tex) | 研究问题与预测的最初表述 |
 
 仓库的约束见 [AGENTS.md](AGENTS.md)，文档的撰写规范见 [WRITING.md](WRITING.md)。探索阶段的脚本、材料和记录保存在标签 [`exploration-2026-12`](https://github.com/HanesSue/beyond-the-dyad/tree/exploration-2026-12)。研究中阅读过的文献原文放在被 git 忽略的 `literature/`，文件名为第一作者姓氏、年份和题名关键词。
@@ -60,6 +61,8 @@ xelatex main.zh
 
 Poster 在 `docs/poster/` 中用 pdfLaTeX 编译一次（`pdflatex main`），尺寸为 36 × 24 英寸（91.44 × 60.96 cm）横版，标志和配色与展示 slide 相同。数据图取自 `docs/assets/figures/`；研究问题、风格测量和模型结构三张示意图用 TikZ 画在源文件里，测量示意中的消息是虚构的例句，其 forms20 取值由 `forms.extract` 算出，模型结构图中的拟合值取自 04 第 4 节；右上角的二维码指向本仓库。
 
+案例版在 `docs/poster/` 中用 `pdflatex story` 编译。第 1 块的[关系图](docs/assets/figures/figure1-aligned.svg)每行展示一局中不相邻的两条消息。海报引用去掉标题栏的矢量文件 `figure1-aligned-body.pdf`，所有分区共用 `story.tex` 中的圆角标题栏。第 2、3 块中的消息编号为第 4 局局内序号，发送块从 1 开始编号。`scripts/poster_story.py` 读取 Diplomacy 原文、Forms20 和 `style_vectors.py` 导出的两组作者文本向量，生成 `poster-story-data.tex` 和 `poster-story-slope`。编译海报时无需加载编码器。
+
 ## 运行
 
 结果写到被 git 忽略的 `outputs/<名称>/`，图写到 `docs/assets/figures/`。每个脚本用命令行参数配置，`--help` 列出全部选项，`--name` 改结果目录名，`--no-figure` 不重新生成图。`--corpus` 选择语料（`enron` 或 `diplomacy`，默认 `enron`），默认的结果目录名带语料名。下面的命令依次完成数据分析、编码与向量分析和 forms20 风格观测（只用于 Diplomacy）、配对改写、人类数据上的认知模型和生成数据上的检验、导出每条消息的风格观测，再在 Diplomacy 上比较候选机制，再做个人历史截断和社会输入的增量预测、跨对象斜率的玩家内分解和来源与总体均值方向相反时的预测比较，最后作出论文、展示 slide 和 poster 的图。`simulation_study.py` 的图与人类数据比较，需要先运行同一语料的 `cognitive_model.py`。
@@ -93,6 +96,7 @@ uv run python scripts/within_opposition.py run
 uv run python scripts/paper_figures.py
 uv run python scripts/slide_figures.py
 uv run python scripts/poster_figures.py
+uv run python scripts/poster_story.py
 ```
 
 `embed.py` 可以只编码部分编码器或文本版本（`--encoders cisr luar --text masked`，`author` 是 forms20 的作者文本）；`style_vectors.py` 的 `--encoders` 不给名称时只计算 forms20；`--export DIR` 把每组向量连同消息键和编码器版本写成 npz，再加 `--pca K` 另写一个 CSV，含消息键和前 K 个标准化主成分得分。`rewrite_validation.py` 的 `--messages` 改抽取的消息数；`cognitive_model.py` 的 `--bootstrap` 改重抽样的次数，`--chunk` 改每批同时计算的重抽样次数（受显存限制），`--seed` 改随机种子；`simulation_study.py` 的 `--worlds` 改每个真值生成的世界数，`--chunk` 改每批估计的世界数。三个 `mechanism_*` 脚本只用于 Diplomacy，没有 `--corpus` 和 `--no-figure`：`mechanism_comparison.py` 的 `--representation` 选择风格表示，CISR 和 StyleDistance 的作者文本向量取自 `.cache/embeddings/`，`--models` 和 `--schemes` 只运行部分机制或留出方式，结果目录默认为 `mechanisms_<表示>`；`mechanism_recovery.py` 的 `--replicates` 改每个生成机制的数据份数；`mechanism_figures.py` 读取前两个脚本的默认结果目录，作出全部图。`history_social.py` 只用于 Diplomacy 的 forms20，需要先运行 `mechanism_comparison.py --representation forms20`：`audit` 核对输入，并把逐条 M1 与 `--reference`（默认 `outputs/mechanisms_forms20`）存档的预测对照；`smoke` 只在整局留出的第一折上跑通两项检验，结果写到 `smoke/`；`run-a`、`run-b` 完成个人历史截断和社会输入的增量预测，`--schemes` 只运行部分留出方式，`--seed` 改随机种子；四个子命令写入同一结果目录，`checks.json` 和 `manifest.json` 按子命令分节，`run.log` 追加每一步的记录。`history_social_figures.py` 读取它的结果目录，写报告并作图。`paper_figures.py` 读取 `mechanism_comparison.py --representation forms20`、`mechanism_recovery.py`、`history_social.py` 和 `within_opposition.py` 的默认结果目录（`--forms20`、`--recovery`、`--history-social`、`--within-opposition` 可改），图 1 的消息和角色取自 Diplomacy 原始语料，作出论文英文版和中文版的全部图，中文版的文件名加 `-zh`；图中的 Linux Biolinum、Inconsolata 和 FandolHei 字体经 `kpsewhich` 取自 TeX Live，运行前需要装好编译论文用的 TeX Live。`slide_figures.py` 用 `paper_figures.py` 的作图函数和字体，把论文图 1、图 3 和附录图 S2 的各个面板分开作成展示 slide 的单面板图，S2 右图另加等距步幅下按 A 的预测高于或低于个人预测拆分的两行，读取 `history_social.py` 和 `within_opposition.py` 的默认结果目录（`--history-social`、`--within-opposition` 可改），消息和角色同样取自 Diplomacy 原始语料。`poster_figures.py` 没有参数，从 Diplomacy 原始语料和 forms20 中为四个二元标记各选一名 P 写给其他收信人的标记率向 A 靠拢最多的玩家，作出 poster 的轨迹图，并按 poster 的栏宽重画论文图 1b 的观测窗口示意，选择规则写在脚本的文档字符串里，字体同 `paper_figures.py`。`within_opposition.py` 只用于 Diplomacy 的 forms20，读取 `mechanism_comparison.py --representation forms20` 和 `history_social.py` 的默认结果目录（`--forms20`、`--history-social` 可改），不重新拟合模型：`audit` 核对共同样本、人类斜率、实验 B 的逐条预测与 λ，`--checks` 是旧结果的精简校验表（每行含记录号、实验、模型、指标和值），`--results` 是它所摘自的完整结果表，两者都不随仓库提供；结果目录里已有 `audit.json` 时 `audit` 拒绝写入，需要换 `--name`。`run` 只运行核对状态为 verified 的分析，`--analyses` 选择 `C`、`D`，`--seed`、`--draws` 改按局重抽的种子和次数（默认 20261215 和 5000）；它在结果目录里另存的图 `diagnostic` 与论文附录图 S2 相同，只运行 C 时只有左图。
