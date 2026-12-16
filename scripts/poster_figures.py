@@ -1,4 +1,5 @@
-"""poster 的数据图：四个二元标记上玩家 P 与主要来源 A 的风格轨迹。
+"""poster 的图：四个二元标记上玩家 P 与主要来源 A 的风格轨迹，以及
+按 poster 栏宽重画的观测窗口示意（论文图 1b）。
 
 玩家与 A 沿用 ``cognitive.windows`` 的定义，消息风格是 forms20
 （``forms``），消息取自 Diplomacy 原始语料。P 写给 A 以外收信人的有效
@@ -11,9 +12,9 @@
 横轴是 P 写给其他收信人的有效消息的序号。P 的轨迹是这些消息的标记率
 经 41 条、标准差 10 条的高斯窗口平滑的结果；A 的轨迹是 P 每次发信时
 A 此前写给 P 的累计标记率（A 已写满 10 条起）；虚线是全部消息的
-标记率。字体与配色取自 ``paper_figures.py``，图写到
-``docs/assets/figures/``，文件名以 ``poster-`` 开头。poster 的其余
-数据图直接使用论文与 slide 的图。
+标记率。四个标记上下排成四行。字体、配色和窗口示意的作图函数取自
+``paper_figures.py``，图写到 ``docs/assets/figures/``，文件名以
+``poster-`` 开头。poster 的其余数据图直接使用论文与 slide 的图。
 """
 
 from __future__ import annotations
@@ -163,7 +164,7 @@ def panel(ax, case: Case) -> None:
         NAMES[case.marker],
         (0, 1),
         xycoords="axes fraction",
-        xytext=(0, 17),
+        xytext=(0, 5),
         textcoords="offset points",
         fontsize=8,
         fontweight="bold",
@@ -171,10 +172,11 @@ def panel(ax, case: Case) -> None:
     ax.annotate(
         f"P = {case.owner.title()},  A = {case.source.title()},  "
         f"game {case.game}",
-        (0, 1),
+        (1, 1),
         xycoords="axes fraction",
-        xytext=(0, 6),
+        xytext=(0, 5),
         textcoords="offset points",
+        ha="right",
         fontsize=7,
         color=pf.TICK,
     )
@@ -183,8 +185,13 @@ def panel(ax, case: Case) -> None:
 def main() -> None:
     parse_args()
     pf.style()
+    fig, ax = plt.subplots(figsize=(4.0, 1.75), constrained_layout=True)
+    pf.scheme(ax, pf.EN)
+    plot.save(fig, "poster-windows")
     chosen = cases()
-    fig, axes = plt.subplots(2, 2, figsize=(3.8, 3.4), constrained_layout=True)
+    fig, axes = plt.subplots(
+        4, 1, figsize=(3.3, 5.45), constrained_layout=True
+    )
     for ax, case in zip(axes.flat, chosen, strict=True):
         panel(ax, case)
     fig.supxlabel("P's messages to other recipients", fontsize=8)
