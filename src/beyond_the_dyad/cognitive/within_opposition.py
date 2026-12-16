@@ -44,7 +44,7 @@ from . import history, social, windows
 from . import history_social as hs
 from .mechanisms import EPS as EPS_CLIP
 
-# 论文第 2.2 节的次序
+# 论文“风格测量”一节的次序
 MARKERS = (
     "laughter_message",
     "emoticon_message",

@@ -1,6 +1,8 @@
 # LaTeX 编译产物
 *.aux
 *.bbl
+*.bcf
+*.run.xml
 *.blg
 *.log
 *.out

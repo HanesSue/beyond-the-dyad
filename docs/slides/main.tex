@@ -104,7 +104,7 @@
 
 \begin{frame}{The design separates the source from the recipient}
   \centering
-  \includegraphics[width=0.8\linewidth]{slides-windows}
+  \includegraphics[width=0.74\linewidth]{slides-windows}
   \vskip1mm
   \begin{columns}[T]
     \begin{column}{0.5\textwidth}
@@ -122,7 +122,8 @@
         Y_t = \beta_0 + \beta X_t + \varepsilon_t
       \]
       $\beta > 0$: P's change toward \B{} points in the direction of the
-      earlier gap between \A{} and P.
+      earlier gap between \A{} and P. France's 13th block: $X = 2/42 =
+      0.048$, $Y = 1/8 = 0.125$.
     \end{column}
   \end{columns}
 \end{frame}
@@ -136,11 +137,13 @@
       \small
       \begin{itemize}
         \item Only 1.3\textendash4.7\% of the variance of $X$ lies within
-          players.
-        \item Each pooled slope is within 0.02 of its between-player
+          players; each pooled slope is within 0.02 of its between-player
           slope.
-        \item Within players, the two most convergent markers have
-          negative slopes: laughter $-0.147$, emoji $-0.317$.
+        \item Laughter: of the pooled 0.312, the between-player part
+          gives 0.318 and the within-player part $-0.006$; within players
+          the slope is $-0.147$ (emoji $-0.317$).
+        \item Only the final period has a within-player slope above zero,
+          0.331 [0.064, 0.611]; it adds 0.004 to a pooled 0.015.
         \item The pooled slope contrasts players; it does not trace
           players following their correspondents.
       \end{itemize}
@@ -162,8 +165,10 @@
           which never reads \A, replays 0.371.
         \item Global uptake (M11), which reads every partner, replays
           0.376.
-        \item Final period: observed 0.015, M9 0.366. Players move
-          toward typical usage in laughter, not in final periods.
+        \item Final period: observed 0.015, M9 0.366, M11 0.379. Players
+          move toward typical usage in laughter, not in final periods.
+        \item The observed gap between the two slopes, 0.297, is what
+          both rules miss: 0.005 for M9, $-0.003$ for M11.
       \end{itemize}
     \end{column}
   \end{columns}
@@ -200,15 +205,16 @@
       \small
       \begin{itemize}
         \item M1, a running estimate of P's own sends, was best in all
-          18 combinations of representation, evaluation and recipients.
+          18 combinations.
         \item Partner-specific models (M4, M5, M12) predicted worse.
         \item Observing P's messages, M1 gave all seven marker slopes
           their observed sign (laughter 0.222, final period 0.011).
       \end{itemize}
       \vskip3mm
       \begin{block}{M1 follows the change}
-        \small With its own simulated sends, M1's laughter slope fell to
-        0.067: the change is in the player's own messages.
+        \small M1 moves by $(x-h)/(n+6)$ per send. With its own sends
+        simulated, its laughter slope fell to 0.067: the change is in the
+        player's own messages.
       \end{block}
     \end{column}
   \end{columns}
@@ -244,14 +250,39 @@
     \begin{column}{0.46\textwidth}
       \small
       \begin{itemize}
-        \item $p = h + \lambda(a - h)$ with $\lambda = 0.05$: Brier7 falls
-          by 0.056\% in held-out games and 0.170\% in held-out future.
-        \item Shrinking toward the population mean does as well; without
-          the final period it beats \A{} by 0.94 [0.19, 1.90]\unit.
+        \item $p_A = h + \lambda_A(a - h)$ with $\lambda_A = 0.05$:
+          Brier7 falls by 0.41\unit{} (0.056\%) in held-out games and
+          1.20\unit{} (0.170\%) in held-out future.
+        \item Shrinking toward the population mean, $\lambda_\mu = 0.10$,
+          does as well: Brier7 0.072963 for $h$, 0.072922 with \A,
+          0.072873 with $\mu$.
+        \item Without the final period, the one marker with a positive
+          within-player slope, the gain from \A{} doubles to 0.85; the
+          population mean then beats \A{} by 0.94 [0.19, 1.90]\unit.
         \item \A{} beat a matched correspondent C in 6 of 12 games in
           each evaluation.
-        \item Where \A{} and the population point in opposite directions,
-          \A{} led in 2 of 12 games.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Where \A{} and the population disagree, the lower forecast wins}
+  \begin{columns}[c]
+    \begin{column}{0.52\textwidth}
+      \includegraphics[width=\linewidth]{slides-opposition}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \small
+      \begin{itemize}
+        \item $p_A - h$ and $p_\mu - h$ have opposite signs on 19,055 of
+          68,390 message--marker pairs (27.9\%).
+        \item Fitted steps: the population beats \A{} by 2.21 [$-$0.68,
+          5.83]\unit; \A{} leads in 2 of 12 games.
+        \item Equal steps $d$ give $4du(x-h)$: the population leads by
+          0.46 [$-$0.93, 2.14].
+        \item \A{} higher: the lower population forecast wins by 5.91
+          [1.90, 11.76]. \A{} lower: the lower \A{} forecast leads by 0.46
+          [$-$0.41, 1.47].
       \end{itemize}
     \end{column}
   \end{columns}
@@ -294,7 +325,8 @@
     and personal history records which markers converge.\par}
   \vskip4mm
   {\color{nyu!25!white}\large The primary correspondent adds no more than
-    the population mean or a matched correspondent.\par}
+    the population mean or a matched correspondent, and its direction does
+    not win where the two disagree.\par}
 \end{frame}}
 
 \appendix
@@ -311,9 +343,9 @@
       \begin{itemize}
         \item Messages to recipients other than \A: 14 of 20 slopes were
           positive in held-out games, 16 in held-out future.
-        \item Laughter had the smallest one-sided $P$ in held-out games,
-          0.0062; after Holm correction across 20 features it was 0.124.
-        \item No feature reached 0.05 after correction in either
+        \item Laughter had the smallest one-sided $p$ in held-out games,
+          .0062; after Holm correction across 20 features it was .124.
+        \item No feature reached .05 after correction in either
           evaluation.
       \end{itemize}
     \end{column}
@@ -332,31 +364,13 @@
         \item Held-out likelihood selected the generating model in every
           condition but one.
         \item Data from static shrinkage (M9) went to global uptake (M11),
-          whose mean held-out loss was lower by only 0.000031: global
-          uptake with a rate near zero is a static forecast.
+          whose mean held-out loss was lower by only 0.000031 at a mean
+          fitted $\alpha$ of 0.000137: global uptake with a rate near zero
+          is a static forecast.
         \item With no source weight, adding \A{} gave a positive gain in
           41 of 100 simulations in held-out games; with a weight of 0.05,
           in 94.
       \end{itemize}
-    \end{column}
-  \end{columns}
-\end{frame}
-
-\begin{frame}{Backup: within-player slopes and opposed forecasts}
-  \centering
-  \includegraphics[width=0.86\linewidth]{within-opposition}
-  \vskip1mm
-  \begin{columns}[T]
-    \begin{column}{0.48\textwidth}
-      \small Within players, five of seven slopes are negative. Only the
-      final period's interval lies above zero (0.331 [0.064, 0.611]),
-      and it contributes 0.004 to a pooled slope of 0.015.
-    \end{column}
-    \begin{column}{0.48\textwidth}
-      \small On the 19,055 coordinates where \A{} and the population
-      point in opposite directions, personal + \A{} trailed personal +
-      population by 2.21 [$-$0.68, 5.83]\unit, and by 0.46 [$-$0.93,
-      2.14] with equal steps.
     \end{column}
   \end{columns}
 \end{frame}
@@ -368,6 +382,7 @@
       holds it fixed; a static forecast has no within-player slope.
     \item M10 moves toward the mean whenever P receives a message,
       whatever its content.
+    \item Global uptake (M11) with $\alpha = 0$ is M9.
     \item Personal + population shrinks a personal forecast, updated
       after every send, toward the training mean with its own weight.
   \end{itemize}

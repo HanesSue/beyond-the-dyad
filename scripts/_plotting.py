@@ -22,8 +22,8 @@ SERIES = (BLUE, ORANGE, AQUA)
 NEUTRAL = "#9a9a9a"
 INK, INK_SECONDARY = "#191919", "#666666"
 GRID, AXIS = "#e7e7e7", "#c2c2c2"
-# 单栏与通栏宽度（英寸），对应 ACM sigconf 版面
-COLUMN, FULL = 3.33, 7.0
+# 单栏与通栏宽度（英寸），对应 CogSci 论文模板的版面
+COLUMN, FULL = 3.375, 7.0
 
 
 def setup() -> None:
