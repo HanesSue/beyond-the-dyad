@@ -1,0 +1,376 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[T1]{fontenc}
+\usepackage{libertine}
+\usepackage[libertine]{newtxmath}
+\usepackage{booktabs}
+\usepackage{appendixnumberbeamer}
+
+\usefonttheme{professionalfonts}
+\graphicspath{{../assets/figures/}{../assets/logos/}}
+
+% NYU Violet (PMS 2597); ink and the role colors follow scripts/_plotting.py
+\definecolor{nyu}{HTML}{57068C}
+\definecolor{ink}{HTML}{191919}
+\definecolor{muted}{HTML}{666666}
+\definecolor{source}{HTML}{257DE0}
+\definecolor{recipient}{HTML}{F47230}
+
+\setbeamersize{text margin left=7mm,text margin right=7mm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=nyu}
+\setbeamercolor{alerted text}{fg=nyu}
+\setbeamercolor{frametitle bar}{fg=white,bg=nyu}
+\setbeamercolor{block title}{fg=white,bg=nyu}
+\setbeamercolor{block body}{fg=ink,bg=nyu!6}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{block title}{size=\small,series=\bfseries}
+\setbeamerfont{footline}{size=\tiny}
+\setbeamertemplate{itemize item}{\color{nyu}\rule[0.3ex]{0.75ex}{0.75ex}}
+\setbeamertemplate{itemize subitem}{\color{nyu}\rule[0.4ex]{0.55ex}{0.55ex}}
+
+% Violet title bar with the white NYU logo on the right
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=10.5mm,dp=0mm]{frametitle bar}%
+    \vbox to 10.5mm{\vfil\hbox to \paperwidth{\hskip7mm%
+      \usebeamerfont{frametitle}\insertframetitle\hfill
+      \raisebox{-0.9mm}{\includegraphics[height=4.4mm]{nyu-short-white}}%
+      \hskip7mm}\vfil}%
+  \end{beamercolorbox}%
+  \vskip2mm}
+\setbeamertemplate{footline}{%
+  \hbox to \paperwidth{\hskip7mm\usebeamerfont{footline}\color{muted}%
+    Wu, Su and Zhang\enspace|\enspace Linguistic convergence and
+    interpersonal learning\hfill
+    \color{nyu}\insertframenumber\,/\,\inserttotalframenumber\hskip7mm}%
+  \vskip2.5mm}
+
+\newcommand{\A}{\textcolor{source}{\textbf{A}}}
+\newcommand{\B}{\textcolor{recipient}{\textbf{B}}}
+\newcommand{\unit}{\ensuremath{\times10^{-4}}}
+
+\title{Cross-Partner Linguistic Convergence Reflects Personal History and
+  Population Norms}
+\subtitle{Evidence from Multiparty Conversation in \emph{Diplomacy}}
+\author{Eric Wu \and Hao Su \and Luis Zhang}
+\institute{New York University}
+\date{December 2026}
+
+\begin{document}
+
+{\setbeamercolor{background canvas}{bg=nyu}
+\begin{frame}[plain]
+  \vskip2mm
+  \includegraphics[width=50mm]{nyu-long-white}
+  \vskip16mm
+  {\color{white}\Large\bfseries Cross-Partner Linguistic Convergence
+    Reflects\\ Personal History and Population Norms\par}
+  \vskip3mm
+  {\color{nyu!25!white}\large Evidence from Multiparty Conversation in
+    \emph{Diplomacy}\par}
+  \vskip12mm
+  {\color{white}Eric Wu\qquad Hao Su\qquad Luis Zhang\par}
+  \vskip1.5mm
+  {\color{nyu!25!white}\small Computational Cognitive Modeling\enspace
+    |\enspace Final project\enspace|\enspace December 2026\par}
+\end{frame}}
+
+\begin{frame}{France's laughter looks like transfer from England}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \includegraphics[width=\linewidth]{slides-case}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \begin{itemize}
+        \item In game 4, France sent 174 messages without written
+          laughter.
+        \item England had already written ``lmao'' and ``Lol'' to
+          France.
+        \item France's 175th message, addressed to Russia, contained
+          ``Haha''.
+      \end{itemize}
+      \vskip4mm
+      \begin{block}{Three accounts fit the sequence}
+        \small France picked up the habit from England, responded to
+        Russia's tone, or moved on its own toward the informal style
+        common in the game.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{The design separates the source from the recipient}
+  \centering
+  \includegraphics[width=0.8\linewidth]{slides-windows}
+  \vskip1mm
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \small
+      \begin{itemize}
+        \item 12 seven-player games of \emph{Diplomacy}, 17,289 private
+          messages, 67 players.
+        \item \A{} is the most frequent sender to P during warm-up W;
+          \B{} is any other recipient.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \small
+      \[
+        Y_t = \beta_0 + \beta X_t + \varepsilon_t
+      \]
+      $\beta > 0$: P's change toward \B{} points in the direction of the
+      earlier gap between \A{} and P.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Convergence is a difference between players}
+  \begin{columns}[c]
+    \begin{column}{0.52\textwidth}
+      \includegraphics[width=\linewidth]{slides-within}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \small
+      \begin{itemize}
+        \item Only 1.3\textendash4.7\% of the variance of $X$ lies within
+          players.
+        \item Each pooled slope is within 0.02 of its between-player
+          slope.
+        \item Within players, the two most convergent markers have
+          negative slopes: laughter $-0.147$, emoji $-0.317$.
+        \item The pooled slope contrasts players; it does not trace
+          players following their correspondents.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Shrinkage toward the population mean generates the slope}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \includegraphics[width=\linewidth]{replay-slopes}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \small
+      \begin{itemize}
+        \item If \A{} writes like the population mean $\mu$ and P moves a
+          fraction $s$ toward $\mu$, then $Y = sX$.
+        \item Laughter: observed $\beta = 0.312$; static shrinkage (M9),
+          which never reads \A, replays 0.371.
+        \item Global uptake (M11), which reads every partner, replays
+          0.376.
+        \item Final period: observed 0.015, M9 0.366. Players move
+          toward typical usage in laughter, not in final periods.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Personal history predicts every message best}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \scriptsize
+      \setlength{\tabcolsep}{4pt}
+      \begin{tabular}{@{}lrrr@{}}
+        \toprule
+        \multicolumn{4}{@{}l}{sCRPS, held-out games, lower is better} \\
+        Model & Forms20 & CISR & StyleDist. \\
+        \midrule
+        \textbf{M1 Personal history} & \textbf{0.38208} & \textbf{0.52336}
+          & \textbf{0.53153} \\
+        M2 Autonomous drift & 0.40671 & 0.54189 & 0.54774 \\
+        M3 Shared updating & 0.38994 & 0.54359 & 0.54888 \\
+        M4 Partner updating & 0.38989 & 0.54353 & 0.54887 \\
+        M5 Hierarchical updating & 0.39106 & \textendash{} & \textendash{} \\
+        M6 Fast and slow habits & 0.38985 & 0.54349 & 0.54864 \\
+        M7 Episodic retrieval & 0.39092 & 0.54368 & 0.54898 \\
+        M8 Relative audience & 0.39798 & 0.54370 & 0.55004 \\
+        M9 Static shrinkage & 0.38987 & 0.54348 & 0.54870 \\
+        M10 Mean reversion & 0.39024 & 0.54352 & 0.54854 \\
+        M11 Global uptake & 0.38986 & 0.54383 & 0.54878 \\
+        M12 Partner uptake & 0.38983 & 0.54372 & 0.54884 \\
+        M13 Partial transfer & 0.38984 & 0.54381 & 0.54899 \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \small
+      \begin{itemize}
+        \item M1, a running estimate of P's own sends, was best in all
+          18 combinations of representation, evaluation and recipients.
+        \item Partner-specific models (M4, M5, M12) predicted worse.
+        \item Observing P's messages, M1 gave all seven marker slopes
+          their observed sign (laughter 0.222, final period 0.011).
+      \end{itemize}
+      \vskip3mm
+      \begin{block}{M1 follows the change}
+        \small With its own simulated sends, M1's laughter slope fell to
+        0.067: the change is in the player's own messages.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Continuing to observe the speaker improves forecasts}
+  \begin{columns}[c]
+    \begin{column}{0.52\textwidth}
+      \includegraphics[width=\linewidth]{slides-history}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \small
+      \begin{itemize}
+        \item Forecasts fixed at the start of each block, scored on all
+          recipients.
+        \item All prior sends instead of a history frozen at R: Brier7
+          0.07635 $\to$ 0.07262, a 4.9\% reduction; all 12 games improved.
+        \item The advantage of the 20 most recent sends falls from 10.60
+          to 0.61 [$-$12.55, 9.64]\unit{} once both windows follow R.
+        \item With the 20 most recent sends, personal-history forecasts
+          reproduce the 20 convergence slopes with a mean absolute error
+          of 0.032.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Correspondent A adds no more than the population mean}
+  \begin{columns}[c]
+    \begin{column}{0.52\textwidth}
+      \includegraphics[width=\linewidth]{slides-source}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \small
+      \begin{itemize}
+        \item $p = h + \lambda(a - h)$ with $\lambda = 0.05$: Brier7 falls
+          by 0.056\% in held-out games and 0.170\% in held-out future.
+        \item Shrinking toward the population mean does as well; without
+          the final period it beats \A{} by 0.94 [0.19, 1.90]\unit.
+        \item \A{} beat a matched correspondent C in 6 of 12 games in
+          each evaluation.
+        \item Where \A{} and the population point in opposite directions,
+          \A{} led in 2 of 12 games.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Adding the primary correspondent acts as a uniform pull}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \includegraphics[width=\linewidth]{slope-profile}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \small
+      \begin{itemize}
+        \item The personal predictor underestimated all seven marker
+          slopes; adding \A{} raised all seven, as the population mean
+          did.
+        \item Laughter rose from 0.222 to 0.252 (observed 0.312); the
+          final period rose from 0.011 to 0.057 (observed 0.015).
+        \item Held-out games: total RMSE 0.0750 $\to$ 0.0548, centered
+          RMSE 0.0356 $\to$ 0.0419.
+      \end{itemize}
+      \vskip3mm
+      \begin{block}{Better level, worse profile}
+        \small Adding \A{} corrected a common underestimate and became
+        worse at telling which markers converge more.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+{\setbeamercolor{background canvas}{bg=nyu}
+\begin{frame}[plain]
+  \vskip2mm
+  \includegraphics[width=50mm]{nyu-long-white}
+  \vskip14mm
+  {\color{white}\Large\bfseries Cross-partner convergence is a difference
+    between players.\par}
+  \vskip4mm
+  {\color{white}\large Shrinkage toward the population mean generates it,
+    and personal history records which markers converge.\par}
+  \vskip4mm
+  {\color{nyu!25!white}\large The primary correspondent adds no more than
+    the population mean or a matched correspondent.\par}
+\end{frame}}
+
+\appendix
+
+\begin{frame}{Backup: all 20 Forms20 features}
+  \begin{columns}[c]
+    \begin{column}{0.42\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=0.78\textheight,
+        keepaspectratio]{human-slopes}
+    \end{column}
+    \begin{column}{0.54\textwidth}
+      \small
+      \begin{itemize}
+        \item Messages to recipients other than \A: 14 of 20 slopes were
+          positive in held-out games, 16 in held-out future.
+        \item Laughter had the smallest one-sided $P$ in held-out games,
+          0.0062; after Holm correction across 20 features it was 0.124.
+        \item No feature reached 0.05 after correction in either
+          evaluation.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Backup: recovery checks}
+  \begin{columns}[c]
+    \begin{column}{0.42\textwidth}
+      \centering
+      \includegraphics[height=0.78\textheight]{recovery-checks}
+    \end{column}
+    \begin{column}{0.54\textwidth}
+      \small
+      \begin{itemize}
+        \item Held-out likelihood selected the generating model in every
+          condition but one.
+        \item Data from static shrinkage (M9) went to global uptake (M11),
+          whose mean held-out loss was lower by only 0.000031: global
+          uptake with a rate near zero is a static forecast.
+        \item With no source weight, adding \A{} gave a positive gain in
+          41 of 100 simulations in held-out games; with a weight of 0.05,
+          in 94.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Backup: within-player slopes and opposed forecasts}
+  \centering
+  \includegraphics[width=0.86\linewidth]{within-opposition}
+  \vskip1mm
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \small Within players, five of seven slopes are negative. Only the
+      final period's interval lies above zero (0.331 [0.064, 0.611]),
+      and it contributes 0.004 to a pooled slope of 0.015.
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \small On the 19,055 coordinates where \A{} and the population
+      point in opposite directions, personal + \A{} trailed personal +
+      population by 2.21 [$-$0.68, 5.83]\unit, and by 0.46 [$-$0.93,
+      2.14] with equal steps.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Backup: three reference models}
+  \small
+  \begin{itemize}
+    \item M9 shrinks P's early estimate toward the training mean and then
+      holds it fixed; a static forecast has no within-player slope.
+    \item M10 moves toward the mean whenever P receives a message,
+      whatever its content.
+    \item Personal + population shrinks a personal forecast, updated
+      after every send, toward the training mean with its own weight.
+  \end{itemize}
+\end{frame}
+
+\end{document}

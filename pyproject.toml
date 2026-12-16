@@ -8,36 +8,49 @@ dependencies = [
     "pandas>=3.0.5",
     "scikit-learn>=1.9.1",
     "scipy>=1.18.1",
-    "seaborn>=0.13.2",
-    "statsmodels>=0.15.0",
+    "sentence-transformers>=6.3.0",
+    "torch>=2.15.0",
 ]
 
-[project.optional-dependencies]
-embed = [
-    "sentence-transformers>=6.3.0",
-]
-convokit = [
-    "convokit>=5.0",
-    "en-core-web-sm",
-]
+# Windows 和 Linux 用 CUDA 版 torch，macOS 用 PyPI 的默认版本
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu134", marker = "sys_platform != 'darwin'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu134"
+url = "https://download.pytorch.org/whl/cu134"
+explicit = true
 
 [dependency-groups]
 dev = [
-    "ipykernel>=7.3.0",
     "pytest>=9.2.0",
+    "ruff>=0.17.6",
 ]
 
 [build-system]
 requires = ["uv_build>=0.11.30,<0.12"]
 build-backend = "uv_build"
 
-[tool.uv.build-backend]
-module-root = "project/src"
-
-[tool.uv.sources]
-en-core-web-sm = { url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" }
-
 [tool.pytest.ini_options]
-testpaths = ["project/tests"]
-pythonpath = ["project/experiments"]   # 让测试能导入实验共用的 _shared、_consistency 和 cognitive_model
-markers = ["embed: 需要 embed 可选依赖并下载编码器模型"]
+testpaths = ["tests"]
+markers = [
+    "embed: 下载编码器模型（第一次运行各约 500 MB）",
+    "enron: 需要 Enron 邮件归档（约 440 MB，见 README）",
+]
+
+# PEP 8：代码行宽 79，注释和文档字符串 72
+[tool.ruff]
+line-length = 79
+target-version = "py312"
+src = ["src", "scripts", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "B", "UP"]
+
+[tool.ruff.lint.pycodestyle]
+max-doc-length = 72
+
+[tool.ruff.lint.per-file-ignores]
+# 认知模型的变量名沿用论文的数学记号（W、S、V、G、d_B）
+"src/beyond_the_dyad/cognitive/*" = ["N803", "N806", "N815"]
+"tests/test_cognitive.py" = ["N803", "N806"]
